@@ -32,6 +32,7 @@ class GameplaySettingController extends Controller
             'streak_coins_per_day' => ['required', 'integer', 'between:0,100000'],
             'streak_coins_max' => ['required', 'integer', 'between:0,100000'],
             'level_up_coins' => ['required', 'integer', 'between:0,100000'],
+            'welcome_coins' => ['required', 'integer', 'between:0,100000'],
         ]);
         $values = $validated + [
             'hint_enabled' => $request->boolean('hint_enabled'),

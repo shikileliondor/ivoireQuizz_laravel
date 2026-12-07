@@ -70,6 +70,22 @@ class RewardService
         });
     }
 
+    /** Cadeau de bienvenue, versé une seule fois par compte, à sa création. */
+    public function addWelcomeCoins(User $user): int
+    {
+        return DB::transaction(function () use ($user): int {
+            User::query()->lockForUpdate()->findOrFail($user->id);
+            $amount = (int) GameplaySetting::valueOf('welcome_coins');
+            $alreadyPaid = RewardTransaction::query()->where('user_id', $user->id)->where('type', GameConstants::REWARD_COIN)->where('source_type', 'welcome')->exists();
+            if ($amount <= 0 || $alreadyPaid) {
+                return 0;
+            }
+            $this->addCoins($user, $amount, 'welcome', null, 'Welcome coins');
+
+            return $amount;
+        });
+    }
+
     /** Bonus versé une seule fois par jour pour cette source (quiz du jour). */
     public function addDailyCoins(User $user, string $setting, string $sourceType, ?int $sourceId = null): int
     {

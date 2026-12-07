@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\UserLife;
 use App\Models\UserStreak;
 use App\Services\Game\ProgressionService;
+use App\Services\Game\RewardService;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -16,7 +17,7 @@ use Throwable;
 
 class AuthService
 {
-    public function __construct(private ProgressionService $progression) {}
+    public function __construct(private ProgressionService $progression, private RewardService $rewards) {}
 
     /**
      * @param  array{name?: string|null, pseudo?: string|null, username: string, email: string, phone?: string|null, password: string}  $data
@@ -43,6 +44,7 @@ class AuthService
             $this->progression->initializeForUser($user);
             UserLife::query()->firstOrCreate(['user_id' => $user->id], ['lives' => 5, 'max_lives' => 5]);
             UserStreak::query()->firstOrCreate(['user_id' => $user->id], ['current_streak' => 0, 'longest_streak' => 0, 'streak_freezes' => 0]);
+            $this->rewards->addWelcomeCoins($user);
 
             return [
                 'user' => $user->refresh(),

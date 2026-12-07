@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\UserLife;
 use App\Models\UserStreak;
 use App\Services\Game\ProgressionService;
+use App\Services\Game\RewardService;
 use App\Support\Pseudo;
 use Firebase\JWT\JWK;
 use Firebase\JWT\JWT;
@@ -21,7 +22,7 @@ use Throwable;
 
 class GoogleAuthService
 {
-    public function __construct(private ProgressionService $progression) {}
+    public function __construct(private ProgressionService $progression, private RewardService $rewards) {}
 
     /** @return array{user: User, token: string, created: bool} */
     public function authenticate(string $idToken): array
@@ -77,6 +78,7 @@ class GoogleAuthService
                     'longest_streak' => 0,
                     'streak_freezes' => 0,
                 ]);
+                $this->rewards->addWelcomeCoins($user);
                 $created = true;
             } elseif ($user->google_id === null) {
                 $user->forceFill(['google_id' => $claims['sub'], 'email_verified_at' => $user->email_verified_at ?? now()])->save();

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Game\RewardService;
 use App\Support\Pseudo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -18,7 +19,7 @@ class AuthController extends Controller
     /**
      * Register a new user.
      */
-    public function register(Request $request): JsonResponse
+    public function register(Request $request, RewardService $rewards): JsonResponse
     {
         $validated = $request->validate([
             // Les anciennes versions de l'app envoient seulement « name ».
@@ -39,6 +40,8 @@ class AuthController extends Controller
                 'password' => Hash::make($validated['password']),
                 'friend_code' => User::generateFriendCode(),
             ]);
+            $rewards->addWelcomeCoins($user);
+            $user->refresh();
 
             $token = $user->createToken('auth_token')->plainTextToken;
             try {

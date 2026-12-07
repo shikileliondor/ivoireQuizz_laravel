@@ -6,6 +6,7 @@ use App\Models\Friendship;
 use App\Models\User;
 use App\Services\Auth\GoogleAuthService;
 use App\Services\Game\ProgressionService;
+use App\Services\Game\RewardService;
 use App\Support\Pseudo;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -321,7 +322,7 @@ class PseudoTest extends TestCase
     {
         config(['services.google.client_id' => 'test-client-id']);
 
-        $service = Mockery::mock(GoogleAuthService::class, [app(ProgressionService::class)])
+        $service = Mockery::mock(GoogleAuthService::class, [app(ProgressionService::class), app(RewardService::class)])
             ->makePartial()
             ->shouldAllowMockingProtectedMethods();
         $service->shouldReceive('verifyIdToken')->andReturn((object) [

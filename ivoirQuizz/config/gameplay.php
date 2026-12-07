@@ -19,5 +19,6 @@ return [
         'streak_coins_per_day' => 10,
         'streak_coins_max' => 70,
         'level_up_coins' => 50,
+        'welcome_coins' => 300,
     ],
 ];
