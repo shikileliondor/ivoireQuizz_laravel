@@ -1,0 +1,842 @@
+[
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En plus du cacao, de quel produit la Côte d’Ivoire est-elle le premier producteur mondial ?",
+        "options": [
+            {
+                "text": "Le café",
+                "correct": false
+            },
+            {
+                "text": "L’huile de palme",
+                "correct": false
+            },
+            {
+                "text": "Le coton",
+                "correct": false
+            },
+            {
+                "text": "La noix de cajou",
+                "correct": true
+            }
+        ],
+        "explanation": "La Côte d’Ivoire est devenue le premier producteur mondial de noix de cajou brute.",
+        "hint": "Elle pousse dans le Nord.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel arbre fournit le caoutchouc naturel cultivé en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "L’hévéa",
+                "correct": true
+            },
+            {
+                "text": "Le teck",
+                "correct": false
+            },
+            {
+                "text": "Le fromager",
+                "correct": false
+            },
+            {
+                "text": "L’iroko",
+                "correct": false
+            }
+        ],
+        "explanation": "La Côte d’Ivoire est le premier producteur africain de caoutchouc naturel.",
+        "hint": "On le saigne pour récolter le latex.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on la récolte du latex sur l’hévéa ?",
+        "options": [
+            {
+                "text": "L’écabossage",
+                "correct": false
+            },
+            {
+                "text": "La saignée",
+                "correct": true
+            },
+            {
+                "text": "Le décorticage",
+                "correct": false
+            },
+            {
+                "text": "L’égrenage",
+                "correct": false
+            }
+        ],
+        "explanation": "Le planteur incise l’écorce pour laisser couler le latex.",
+        "hint": "On entaille l’écorce.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel organisme régule les filières coton et anacarde ?",
+        "options": [
+            {
+                "text": "L’ANADER",
+                "correct": false
+            },
+            {
+                "text": "Le Conseil du Café-Cacao",
+                "correct": false
+            },
+            {
+                "text": "Le Conseil du coton et de l’anacarde",
+                "correct": true
+            },
+            {
+                "text": "Le CNRA",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Conseil du coton et de l’anacarde encadre la commercialisation de ces deux produits.",
+        "hint": "Son nom cite les deux produits.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle ANADER ?",
+        "options": [
+            {
+                "text": "Agence nationale de l’eau rurale",
+                "correct": false
+            },
+            {
+                "text": "Association nationale des exportateurs ruraux",
+                "correct": false
+            },
+            {
+                "text": "Agence nationale d’appui au développement rural",
+                "correct": true
+            },
+            {
+                "text": "Autorité nationale des entreprises rurales",
+                "correct": false
+            }
+        ],
+        "explanation": "L’ANADER conseille et forme les agriculteurs dans tout le pays.",
+        "hint": "Elle appuie le monde rural.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle CNRA ?",
+        "options": [
+            {
+                "text": "Centre national de recherche agronomique",
+                "correct": true
+            },
+            {
+                "text": "Conseil national des ressources agricoles",
+                "correct": false
+            },
+            {
+                "text": "Comité national des riziculteurs associés",
+                "correct": false
+            },
+            {
+                "text": "Centre national du riz et de l’arachide",
+                "correct": false
+            }
+        ],
+        "explanation": "Le CNRA met au point des variétés améliorées de cacao, de palmier ou d’hévéa.",
+        "hint": "Il fait de la recherche.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle partie du pays la culture du coton est-elle surtout pratiquée ?",
+        "options": [
+            {
+                "text": "Le Nord",
+                "correct": true
+            },
+            {
+                "text": "L’Est forestier",
+                "correct": false
+            },
+            {
+                "text": "Le littoral",
+                "correct": false
+            },
+            {
+                "text": "Le Sud-Ouest",
+                "correct": false
+            }
+        ],
+        "explanation": "Le coton pousse dans les savanes du Nord et du Centre-Nord.",
+        "hint": "Zone de savane.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle compagnie a longtemps encadré la filière coton en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "La CIDT",
+                "correct": true
+            },
+            {
+                "text": "La SODECI",
+                "correct": false
+            },
+            {
+                "text": "La SOTRA",
+                "correct": false
+            },
+            {
+                "text": "La SODEFOR",
+                "correct": false
+            }
+        ],
+        "explanation": "La Compagnie ivoirienne pour le développement des textiles a structuré la culture du coton dans le Nord.",
+        "hint": "Le T de son sigle signifie textiles.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Près de quelle ville du Nord se trouvent de grands complexes sucriers ?",
+        "options": [
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Ferkessédougou",
+                "correct": true
+            },
+            {
+                "text": "Bouna",
+                "correct": false
+            },
+            {
+                "text": "Odienné",
+                "correct": false
+            }
+        ],
+        "explanation": "Les complexes de Ferké produisent une grande partie du sucre ivoirien.",
+        "hint": "On l’appelle souvent Ferké.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quelle plante sert à fabriquer le sucre en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "La betterave",
+                "correct": false
+            },
+            {
+                "text": "Le maïs",
+                "correct": false
+            },
+            {
+                "text": "La canne à sucre",
+                "correct": true
+            },
+            {
+                "text": "Le sorgho",
+                "correct": false
+            }
+        ],
+        "explanation": "Le sucre ivoirien est tiré de la canne cultivée dans le Nord et le Centre.",
+        "hint": "Une grande tige sucrée.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quels fruits la Côte d’Ivoire exporte-t-elle massivement vers l’Europe ?",
+        "options": [
+            {
+                "text": "La banane et l’ananas",
+                "correct": true
+            },
+            {
+                "text": "La pomme et la poire",
+                "correct": false
+            },
+            {
+                "text": "Le raisin et la fraise",
+                "correct": false
+            },
+            {
+                "text": "La datte et la figue",
+                "correct": false
+            }
+        ],
+        "explanation": "Les plantations du Sud exportent bananes dessert et ananas.",
+        "hint": "Des fruits tropicaux.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel palmier fournit l’huile rouge utilisée dans la cuisine ivoirienne ?",
+        "options": [
+            {
+                "text": "Le cocotier",
+                "correct": false
+            },
+            {
+                "text": "Le rônier",
+                "correct": false
+            },
+            {
+                "text": "Le palmier à huile",
+                "correct": true
+            },
+            {
+                "text": "Le palmier dattier",
+                "correct": false
+            }
+        ],
+        "explanation": "Le palmier à huile donne l’huile de palme et l’huile de palmiste.",
+        "hint": "Son nom dit ce qu’il produit.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel groupe agro-industriel ivoirien est un acteur majeur du palmier à huile et de l’hévéa ?",
+        "options": [
+            {
+                "text": "CIE",
+                "correct": false
+            },
+            {
+                "text": "SOTRA",
+                "correct": false
+            },
+            {
+                "text": "SIR",
+                "correct": false
+            },
+            {
+                "text": "SIFCA",
+                "correct": true
+            }
+        ],
+        "explanation": "Le groupe SIFCA est présent dans l’huile de palme, le caoutchouc et le sucre.",
+        "hint": "Son sigle commence par S.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on la transformation des fèves de cacao en masse, beurre et poudre ?",
+        "options": [
+            {
+                "text": "La saignée",
+                "correct": false
+            },
+            {
+                "text": "Le décorticage",
+                "correct": false
+            },
+            {
+                "text": "Le broyage",
+                "correct": true
+            },
+            {
+                "text": "L’écabossage",
+                "correct": false
+            }
+        ],
+        "explanation": "La Côte d’Ivoire est devenue l’un des premiers pays broyeurs de cacao au monde.",
+        "hint": "On écrase les fèves.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "La Côte d’Ivoire est l’un des plus grands producteurs mondiaux de quel tubercule ?",
+        "options": [
+            {
+                "text": "La betterave",
+                "correct": false
+            },
+            {
+                "text": "Le topinambour",
+                "correct": false
+            },
+            {
+                "text": "La pomme de terre",
+                "correct": false
+            },
+            {
+                "text": "L’igname",
+                "correct": true
+            }
+        ],
+        "explanation": "L’igname, base du foutou, est très cultivée dans le Centre et le Nord.",
+        "hint": "Sa récolte est fêtée chez les Akan.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quelle céréale est la plus consommée en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le blé",
+                "correct": false
+            },
+            {
+                "text": "Le riz",
+                "correct": true
+            },
+            {
+                "text": "Le sorgho",
+                "correct": false
+            },
+            {
+                "text": "Le mil",
+                "correct": false
+            }
+        ],
+        "explanation": "Le riz est l’aliment de base ; le pays en importe encore une grande partie.",
+        "hint": "On le mange avec la sauce graine.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ancienne société d’État s’occupait du développement du riz ?",
+        "options": [
+            {
+                "text": "La SODEFOR",
+                "correct": false
+            },
+            {
+                "text": "La SODERIZ",
+                "correct": true
+            },
+            {
+                "text": "La SODESUCRE",
+                "correct": false
+            },
+            {
+                "text": "La SODECI",
+                "correct": false
+            }
+        ],
+        "explanation": "La SODERIZ a encadré la riziculture dans les années 1970.",
+        "hint": "Son nom contient « RIZ ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle SODEFOR ?",
+        "options": [
+            {
+                "text": "Société de développement des forêts",
+                "correct": true
+            },
+            {
+                "text": "Société d’exploitation forestière régionale",
+                "correct": false
+            },
+            {
+                "text": "Société des fermiers organisés",
+                "correct": false
+            },
+            {
+                "text": "Société de distribution des fournitures",
+                "correct": false
+            }
+        ],
+        "explanation": "La SODEFOR gère les forêts classées de l’État.",
+        "hint": "Elle s’occupe des forêts.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle ville de l’Est est réputée pour sa production d’œufs ?",
+        "options": [
+            {
+                "text": "Agnibilékrou",
+                "correct": true
+            },
+            {
+                "text": "Bouaké",
+                "correct": false
+            },
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Daloa",
+                "correct": false
+            }
+        ],
+        "explanation": "Agnibilékrou est considérée comme une capitale ivoirienne de l’aviculture.",
+        "hint": "Ville de l’Indénié-Djuablin.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on l’élevage de poissons ?",
+        "options": [
+            {
+                "text": "L’apiculture",
+                "correct": false
+            },
+            {
+                "text": "La pisciculture",
+                "correct": true
+            },
+            {
+                "text": "La sériciculture",
+                "correct": false
+            },
+            {
+                "text": "L’aviculture",
+                "correct": false
+            }
+        ],
+        "explanation": "La pisciculture se développe en Côte d’Ivoire pour réduire les importations de poisson.",
+        "hint": "« Pisci » veut dire poisson.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel poisson d’eau douce est le plus élevé en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le saumon",
+                "correct": false
+            },
+            {
+                "text": "Le thon",
+                "correct": false
+            },
+            {
+                "text": "La truite",
+                "correct": false
+            },
+            {
+                "text": "Le tilapia",
+                "correct": true
+            }
+        ],
+        "explanation": "Le tilapia s’adapte bien aux étangs et cages en lagune.",
+        "hint": "On le mange souvent braisé.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel arbre fournit la noix de kola ?",
+        "options": [
+            {
+                "text": "Le karité",
+                "correct": false
+            },
+            {
+                "text": "L’anacardier",
+                "correct": false
+            },
+            {
+                "text": "Le néré",
+                "correct": false
+            },
+            {
+                "text": "Le kolatier",
+                "correct": true
+            }
+        ],
+        "explanation": "La kola, offerte lors des salutations et cérémonies, est produite dans les zones forestières.",
+        "hint": "Son nom ressemble au fruit.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "De quelle noix tire-t-on le beurre de karité ?",
+        "options": [
+            {
+                "text": "La noix de kola",
+                "correct": false
+            },
+            {
+                "text": "La noix de cajou",
+                "correct": false
+            },
+            {
+                "text": "La noix de coco",
+                "correct": false
+            },
+            {
+                "text": "La noix de karité",
+                "correct": true
+            }
+        ],
+        "explanation": "Le karité pousse dans les savanes du Nord ; son beurre est surtout produit par les femmes.",
+        "hint": "La réponse est dans la question.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel produit a fait, avec le cacao, la prospérité ivoirienne des années 1960-1970 ?",
+        "options": [
+            {
+                "text": "Le café",
+                "correct": true
+            },
+            {
+                "text": "Le riz",
+                "correct": false
+            },
+            {
+                "text": "Le maïs",
+                "correct": false
+            },
+            {
+                "text": "Le coton",
+                "correct": false
+            }
+        ],
+        "explanation": "On parle souvent du binôme café-cacao, pilier du « miracle ivoirien ».",
+        "hint": "Une boisson chaude.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel type de café la Côte d’Ivoire produit-elle surtout ?",
+        "options": [
+            {
+                "text": "Le liberica",
+                "correct": false
+            },
+            {
+                "text": "Le moka",
+                "correct": false
+            },
+            {
+                "text": "L’arabica",
+                "correct": false
+            },
+            {
+                "text": "Le robusta",
+                "correct": true
+            }
+        ],
+        "explanation": "Le robusta pousse bien en basse altitude dans les zones forestières.",
+        "hint": "Un nom qui évoque la robustesse.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle maladie virale menace les cacaoyers en faisant gonfler leurs rameaux ?",
+        "options": [
+            {
+                "text": "Le swollen shoot",
+                "correct": true
+            },
+            {
+                "text": "La mosaïque",
+                "correct": false
+            },
+            {
+                "text": "La rouille",
+                "correct": false
+            },
+            {
+                "text": "Le mildiou",
+                "correct": false
+            }
+        ],
+        "explanation": "Le swollen shoot oblige à arracher les arbres malades pour stopper sa propagation.",
+        "hint": "Un nom anglais.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel fruit, récolté autour de Korhogo, est exporté chaque saison vers l’Europe ?",
+        "options": [
+            {
+                "text": "La fraise",
+                "correct": false
+            },
+            {
+                "text": "La pomme",
+                "correct": false
+            },
+            {
+                "text": "La cerise",
+                "correct": false
+            },
+            {
+                "text": "La mangue",
+                "correct": true
+            }
+        ],
+        "explanation": "Les mangues du Nord sont exportées au printemps.",
+        "hint": "Un fruit à noyau orange.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle région du Sud-Ouest est aujourd’hui l’un des premiers bassins cacaoyers ?",
+        "options": [
+            {
+                "text": "Le Poro",
+                "correct": false
+            },
+            {
+                "text": "La Nawa",
+                "correct": true
+            },
+            {
+                "text": "La Bagoué",
+                "correct": false
+            },
+            {
+                "text": "Le Folon",
+                "correct": false
+            }
+        ],
+        "explanation": "La Nawa, autour de Soubré, concentre de vastes plantations de cacao.",
+        "hint": "Chef-lieu : Soubré.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel arbre fournit la noix de coco cultivée sur le littoral ?",
+        "options": [
+            {
+                "text": "Le palmier à huile",
+                "correct": false
+            },
+            {
+                "text": "Le rônier",
+                "correct": false
+            },
+            {
+                "text": "Le baobab",
+                "correct": false
+            },
+            {
+                "text": "Le cocotier",
+                "correct": true
+            }
+        ],
+        "explanation": "Les cocoteraies bordent les plages de Jacqueville, Assinie ou Grand-Lahou.",
+        "hint": "Il pousse près des plages.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "agriculture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on la culture qui défriche un terrain par le feu avant de semer ?",
+        "options": [
+            {
+                "text": "La culture hydroponique",
+                "correct": false
+            },
+            {
+                "text": "La culture sur brûlis",
+                "correct": true
+            },
+            {
+                "text": "La culture en terrasses",
+                "correct": false
+            },
+            {
+                "text": "La culture sous serre",
+                "correct": false
+            }
+        ],
+        "explanation": "Cette pratique ancienne réduit le couvert forestier.",
+        "hint": "Le feu est utilisé.",
+        "points": 15,
+        "time_limit": 20
+    }
+]

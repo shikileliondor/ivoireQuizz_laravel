@@ -1,0 +1,1962 @@
+[
+    {
+        "category": "geographie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Combien de pays partagent une frontière avec la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Trois",
+                "correct": false
+            },
+            {
+                "text": "Six",
+                "correct": false
+            },
+            {
+                "text": "Cinq",
+                "correct": true
+            },
+            {
+                "text": "Quatre",
+                "correct": false
+            }
+        ],
+        "explanation": "La Côte d’Ivoire est bordée par le Liberia, la Guinée, le Mali, le Burkina Faso et le Ghana.",
+        "hint": "Comptez les voisins du nord, de l’est et de l’ouest.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel pays borde la Côte d’Ivoire au sud-ouest ?",
+        "options": [
+            {
+                "text": "Le Ghana",
+                "correct": false
+            },
+            {
+                "text": "Le Mali",
+                "correct": false
+            },
+            {
+                "text": "La Guinée",
+                "correct": false
+            },
+            {
+                "text": "Le Liberia",
+                "correct": true
+            }
+        ],
+        "explanation": "Le fleuve Cavally marque une grande partie de la frontière avec le Liberia.",
+        "hint": "Pays anglophone à l’ouest.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quels pays bordent la Côte d’Ivoire au nord ?",
+        "options": [
+            {
+                "text": "La Guinée et le Ghana",
+                "correct": false
+            },
+            {
+                "text": "Le Mali et le Burkina Faso",
+                "correct": true
+            },
+            {
+                "text": "Le Burkina Faso et le Togo",
+                "correct": false
+            },
+            {
+                "text": "Le Niger et le Mali",
+                "correct": false
+            }
+        ],
+        "explanation": "Au nord, la Côte d’Ivoire touche le Mali et le Burkina Faso, deux pays sans accès à la mer.",
+        "hint": "Deux pays enclavés.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel est le plus long fleuve de Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "La Comoé",
+                "correct": true
+            },
+            {
+                "text": "Le Cavally",
+                "correct": false
+            },
+            {
+                "text": "Le Sassandra",
+                "correct": false
+            },
+            {
+                "text": "Le Bandama",
+                "correct": false
+            }
+        ],
+        "explanation": "La Comoé mesure environ 1 160 km et traverse l’Est du pays.",
+        "hint": "Il atteint la mer près de Grand-Bassam.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Près de quelle ville la Comoé rejoint-elle l’océan ?",
+        "options": [
+            {
+                "text": "Sassandra",
+                "correct": false
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": true
+            },
+            {
+                "text": "Fresco",
+                "correct": false
+            },
+            {
+                "text": "San-Pédro",
+                "correct": false
+            }
+        ],
+        "explanation": "La Comoé débouche sur l’Atlantique au niveau de Grand-Bassam.",
+        "hint": "Ancienne capitale coloniale.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quel pays la Comoé prend-elle sa source ?",
+        "options": [
+            {
+                "text": "La Guinée",
+                "correct": false
+            },
+            {
+                "text": "Le Ghana",
+                "correct": false
+            },
+            {
+                "text": "Le Mali",
+                "correct": false
+            },
+            {
+                "text": "Le Burkina Faso",
+                "correct": true
+            }
+        ],
+        "explanation": "La Comoé naît au Burkina Faso, près de Banfora, avant de traverser la Côte d’Ivoire du nord au sud.",
+        "hint": "Pays voisin au nord-est.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel fleuve forme une grande partie de la frontière avec le Liberia ?",
+        "options": [
+            {
+                "text": "Le Sassandra",
+                "correct": false
+            },
+            {
+                "text": "La Comoé",
+                "correct": false
+            },
+            {
+                "text": "Le Cavally",
+                "correct": true
+            },
+            {
+                "text": "Le Bandama",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Cavally sépare la Côte d’Ivoire du Liberia sur une grande partie de son cours.",
+        "hint": "Il se jette dans la mer près de Tabou.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Dans quelle ville le fleuve Sassandra se jette-t-il dans l’océan ?",
+        "options": [
+            {
+                "text": "Tabou",
+                "correct": false
+            },
+            {
+                "text": "Grand-Lahou",
+                "correct": false
+            },
+            {
+                "text": "San-Pédro",
+                "correct": false
+            },
+            {
+                "text": "Sassandra",
+                "correct": true
+            }
+        ],
+        "explanation": "Le fleuve et la ville portuaire portent le même nom.",
+        "hint": "Le fleuve et la ville ont le même nom.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville se trouve à l’embouchure du Bandama ?",
+        "options": [
+            {
+                "text": "Grand-Bassam",
+                "correct": false
+            },
+            {
+                "text": "Grand-Lahou",
+                "correct": true
+            },
+            {
+                "text": "Sassandra",
+                "correct": false
+            },
+            {
+                "text": "Jacqueville",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Bandama atteint l’océan à Grand-Lahou.",
+        "hint": "Son nom commence par « Grand ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle est l’altitude du mont Nimba, point culminant ivoirien ?",
+        "options": [
+            {
+                "text": "1 189 m",
+                "correct": false
+            },
+            {
+                "text": "985 m",
+                "correct": false
+            },
+            {
+                "text": "2 450 m",
+                "correct": false
+            },
+            {
+                "text": "1 752 m",
+                "correct": true
+            }
+        ],
+        "explanation": "Le sommet ivoirien du mont Nimba, appelé mont Richard-Molard, culmine à 1 752 m.",
+        "hint": "Un peu plus de 1 700 m.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel mont domine la ville de Man et offre un panorama sur la région ?",
+        "options": [
+            {
+                "text": "Le mont Péko",
+                "correct": false
+            },
+            {
+                "text": "Le mont Sangbé",
+                "correct": false
+            },
+            {
+                "text": "Le mont Nimba",
+                "correct": false
+            },
+            {
+                "text": "Le mont Tonkoui",
+                "correct": true
+            }
+        ],
+        "explanation": "Le mont Tonkoui, près de Man, est l’un des plus hauts sommets du pays.",
+        "hint": "Il est tout près de Man.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment surnomme-t-on la ville de Man ?",
+        "options": [
+            {
+                "text": "La ville aux dix-huit montagnes",
+                "correct": true
+            },
+            {
+                "text": "La ville lumière",
+                "correct": false
+            },
+            {
+                "text": "La porte du Nord",
+                "correct": false
+            },
+            {
+                "text": "La cité du cacao",
+                "correct": false
+            }
+        ],
+        "explanation": "Man est entourée de nombreux sommets, d’où son surnom.",
+        "hint": "Il y a beaucoup de sommets autour.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel sommet en forme de dent est un symbole de Man ?",
+        "options": [
+            {
+                "text": "La Tête de Man",
+                "correct": false
+            },
+            {
+                "text": "Le Pic de Man",
+                "correct": false
+            },
+            {
+                "text": "La Dent de Man",
+                "correct": true
+            },
+            {
+                "text": "Le Doigt de Man",
+                "correct": false
+            }
+        ],
+        "explanation": "La Dent de Man, rocher abrupt, domine la ville.",
+        "hint": "Comme une dent.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel est le plus grand lac artificiel de Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le lac de Buyo",
+                "correct": false
+            },
+            {
+                "text": "Le lac de Kossou",
+                "correct": true
+            },
+            {
+                "text": "Le lac de Taabo",
+                "correct": false
+            },
+            {
+                "text": "Le lac d’Ayamé",
+                "correct": false
+            }
+        ],
+        "explanation": "Formé par le barrage de Kossou en 1972, c’est la plus grande retenue du pays.",
+        "hint": "Il est proche de Yamoussoukro.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel type de climat règne dans le sud de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le climat tempéré",
+                "correct": false
+            },
+            {
+                "text": "Le climat équatorial (attiéen)",
+                "correct": true
+            },
+            {
+                "text": "Le climat désertique",
+                "correct": false
+            },
+            {
+                "text": "Le climat méditerranéen",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Sud connaît un climat chaud et humide, avec deux saisons des pluies.",
+        "hint": "Chaud et très humide.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on le climat tropical de transition du centre ivoirien ?",
+        "options": [
+            {
+                "text": "Le climat soudanien",
+                "correct": false
+            },
+            {
+                "text": "Le climat de montagne",
+                "correct": false
+            },
+            {
+                "text": "Le climat attiéen",
+                "correct": false
+            },
+            {
+                "text": "Le climat baouléen",
+                "correct": true
+            }
+        ],
+        "explanation": "Le climat baouléen alterne saisons sèches et humides, moins arrosées que dans le Sud.",
+        "hint": "Il porte le nom d’un peuple du Centre.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel climat caractérise le nord de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le climat baouléen",
+                "correct": false
+            },
+            {
+                "text": "Le climat soudanien",
+                "correct": true
+            },
+            {
+                "text": "Le climat attiéen",
+                "correct": false
+            },
+            {
+                "text": "Le climat équatorial",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Nord a une seule saison des pluies et une longue saison sèche.",
+        "hint": "Il évoque l’ancien nom du Mali.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Combien de saisons compte-t-on dans le sud de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Une",
+                "correct": false
+            },
+            {
+                "text": "Deux",
+                "correct": false
+            },
+            {
+                "text": "Quatre",
+                "correct": true
+            },
+            {
+                "text": "Trois",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Sud alterne grande saison sèche, grande saison des pluies, petite saison sèche et petite saison des pluies.",
+        "hint": "Deux sèches et deux pluvieuses.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quand se situe la grande saison des pluies dans le sud ivoirien ?",
+        "options": [
+            {
+                "text": "D’août à septembre",
+                "correct": false
+            },
+            {
+                "text": "D’octobre à novembre",
+                "correct": false
+            },
+            {
+                "text": "De décembre à mars",
+                "correct": false
+            },
+            {
+                "text": "D’avril à juillet",
+                "correct": true
+            }
+        ],
+        "explanation": "La grande saison des pluies s’étend en général d’avril à mi-juillet, avec un pic en juin.",
+        "hint": "Elle culmine en juin.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "À quelle période l’harmattan souffle-t-il en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "De juin à août",
+                "correct": false
+            },
+            {
+                "text": "De septembre à novembre",
+                "correct": false
+            },
+            {
+                "text": "De décembre à février",
+                "correct": true
+            },
+            {
+                "text": "De mars à mai",
+                "correct": false
+            }
+        ],
+        "explanation": "Ce vent sec et poussiéreux venu du Sahara rafraîchit les matinées en début d’année.",
+        "hint": "Autour de la fin de l’année.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel type de végétation domine dans le sud de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le désert",
+                "correct": false
+            },
+            {
+                "text": "La forêt dense humide",
+                "correct": true
+            },
+            {
+                "text": "La savane",
+                "correct": false
+            },
+            {
+                "text": "La steppe",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Sud, plus arrosé, est le domaine de la forêt, aujourd’hui en partie remplacée par les plantations.",
+        "hint": "Des arbres très hauts et serrés.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle forêt protégée se trouve en pleine ville d’Abidjan ?",
+        "options": [
+            {
+                "text": "Le parc du mont Péko",
+                "correct": false
+            },
+            {
+                "text": "Le parc de la Comoé",
+                "correct": false
+            },
+            {
+                "text": "Le parc national de Taï",
+                "correct": false
+            },
+            {
+                "text": "Le parc national du Banco",
+                "correct": true
+            }
+        ],
+        "explanation": "Le Banco est une forêt tropicale au cœur d’Abidjan, connue aussi pour ses blanchisseurs, les « fanicos ».",
+        "hint": "On y lave le linge au bord d’une rivière.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle est la longueur approximative du littoral ivoirien ?",
+        "options": [
+            {
+                "text": "Environ 550 km",
+                "correct": true
+            },
+            {
+                "text": "Environ 2 000 km",
+                "correct": false
+            },
+            {
+                "text": "Environ 150 km",
+                "correct": false
+            },
+            {
+                "text": "Environ 1 200 km",
+                "correct": false
+            }
+        ],
+        "explanation": "La côte ivoirienne s’étend sur environ 550 km, du Ghana au Liberia.",
+        "hint": "Un peu plus de 500 km.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle forme de relief domine sur le littoral ivoirien ?",
+        "options": [
+            {
+                "text": "Les plaines",
+                "correct": true
+            },
+            {
+                "text": "Les plateaux",
+                "correct": false
+            },
+            {
+                "text": "Les dunes",
+                "correct": false
+            },
+            {
+                "text": "Les montagnes",
+                "correct": false
+            }
+        ],
+        "explanation": "Le littoral est une bande de plaines basses bordée de lagunes.",
+        "hint": "Un relief bas et plat.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle forme de relief domine dans le Centre et le Nord ?",
+        "options": [
+            {
+                "text": "Les montagnes",
+                "correct": false
+            },
+            {
+                "text": "Les plateaux",
+                "correct": true
+            },
+            {
+                "text": "Les vallées profondes",
+                "correct": false
+            },
+            {
+                "text": "Les plaines côtières",
+                "correct": false
+            }
+        ],
+        "explanation": "L’intérieur du pays est formé de plateaux étagés.",
+        "hint": "Une surface plane en altitude.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quelle est la capitale économique de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Abidjan",
+                "correct": true
+            },
+            {
+                "text": "San-Pédro",
+                "correct": false
+            },
+            {
+                "text": "Yamoussoukro",
+                "correct": false
+            },
+            {
+                "text": "Bouaké",
+                "correct": false
+            }
+        ],
+        "explanation": "Abidjan concentre le port, les sièges d’entreprises et l’essentiel de l’activité économique.",
+        "hint": "La plus grande ville.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quelle est la deuxième ville du pays par sa population ?",
+        "options": [
+            {
+                "text": "Daloa",
+                "correct": false
+            },
+            {
+                "text": "Bouaké",
+                "correct": true
+            },
+            {
+                "text": "San-Pédro",
+                "correct": false
+            },
+            {
+                "text": "Yamoussoukro",
+                "correct": false
+            }
+        ],
+        "explanation": "Bouaké, au centre, est la deuxième agglomération après Abidjan.",
+        "hint": "Grande ville du Centre.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville abrite le deuxième port de Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "San-Pédro",
+                "correct": true
+            },
+            {
+                "text": "Tabou",
+                "correct": false
+            },
+            {
+                "text": "Sassandra",
+                "correct": false
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": false
+            }
+        ],
+        "explanation": "Le port de San-Pédro, ouvert au début des années 1970, exporte surtout du cacao.",
+        "hint": "Ville du Sud-Ouest.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "De quelle région Korhogo est-elle le chef-lieu ?",
+        "options": [
+            {
+                "text": "Le Haut-Sassandra",
+                "correct": false
+            },
+            {
+                "text": "Le Poro",
+                "correct": true
+            },
+            {
+                "text": "L’Indénié-Djuablin",
+                "correct": false
+            },
+            {
+                "text": "Le Gbêkê",
+                "correct": false
+            }
+        ],
+        "explanation": "Korhogo est le chef-lieu du Poro et la grande ville sénoufo du Nord.",
+        "hint": "Région du Nord.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "De quelle région Bouaké est-elle le chef-lieu ?",
+        "options": [
+            {
+                "text": "Le Bélier",
+                "correct": false
+            },
+            {
+                "text": "Le Gbêkê",
+                "correct": true
+            },
+            {
+                "text": "La Marahoué",
+                "correct": false
+            },
+            {
+                "text": "Le Poro",
+                "correct": false
+            }
+        ],
+        "explanation": "Bouaké est le chef-lieu de la région du Gbêkê.",
+        "hint": "Son nom commence par G.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "De quelle région Daloa est-elle le chef-lieu ?",
+        "options": [
+            {
+                "text": "Le Tonkpi",
+                "correct": false
+            },
+            {
+                "text": "Le Cavally",
+                "correct": false
+            },
+            {
+                "text": "Le Gôh",
+                "correct": false
+            },
+            {
+                "text": "Le Haut-Sassandra",
+                "correct": true
+            }
+        ],
+        "explanation": "Daloa est le chef-lieu du Haut-Sassandra, dans le Centre-Ouest.",
+        "hint": "Elle porte le nom d’un fleuve.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "De quelle région Man est-elle le chef-lieu ?",
+        "options": [
+            {
+                "text": "Le Guémon",
+                "correct": false
+            },
+            {
+                "text": "Le Cavally",
+                "correct": false
+            },
+            {
+                "text": "Le Tonkpi",
+                "correct": true
+            },
+            {
+                "text": "Le Bafing",
+                "correct": false
+            }
+        ],
+        "explanation": "Man est le chef-lieu de la région montagneuse du Tonkpi.",
+        "hint": "Son nom commence par T.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Gôh ?",
+        "options": [
+            {
+                "text": "Divo",
+                "correct": false
+            },
+            {
+                "text": "Gagnoa",
+                "correct": true
+            },
+            {
+                "text": "Soubré",
+                "correct": false
+            },
+            {
+                "text": "Daloa",
+                "correct": false
+            }
+        ],
+        "explanation": "Gagnoa, en pays bété, est le chef-lieu du Gôh.",
+        "hint": "Grande ville du pays bété.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Gontougo ?",
+        "options": [
+            {
+                "text": "Abengourou",
+                "correct": false
+            },
+            {
+                "text": "Bondoukou",
+                "correct": true
+            },
+            {
+                "text": "Tanda",
+                "correct": false
+            },
+            {
+                "text": "Bouna",
+                "correct": false
+            }
+        ],
+        "explanation": "Bondoukou, dans le Nord-Est, est le chef-lieu du Gontougo.",
+        "hint": "La ville aux mille mosquées.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Bounkani ?",
+        "options": [
+            {
+                "text": "Ferkessédougou",
+                "correct": false
+            },
+            {
+                "text": "Bouna",
+                "correct": true
+            },
+            {
+                "text": "Kong",
+                "correct": false
+            },
+            {
+                "text": "Bondoukou",
+                "correct": false
+            }
+        ],
+        "explanation": "Bouna est le chef-lieu du Bounkani, à l’extrême nord-est.",
+        "hint": "Porte d’entrée du parc de la Comoé.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Tchologo ?",
+        "options": [
+            {
+                "text": "Ferkessédougou",
+                "correct": true
+            },
+            {
+                "text": "Kong",
+                "correct": false
+            },
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Boundiali",
+                "correct": false
+            }
+        ],
+        "explanation": "Ferkessédougou, surnommée Ferké, est le chef-lieu du Tchologo.",
+        "hint": "On l’appelle souvent Ferké.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région de la Bagoué ?",
+        "options": [
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Boundiali",
+                "correct": true
+            },
+            {
+                "text": "Odienné",
+                "correct": false
+            },
+            {
+                "text": "Tengréla",
+                "correct": false
+            }
+        ],
+        "explanation": "Boundiali est le chef-lieu de la Bagoué, dans le Nord.",
+        "hint": "Ville natale d’Ahmadou Kourouma.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Worodougou ?",
+        "options": [
+            {
+                "text": "Vavoua",
+                "correct": false
+            },
+            {
+                "text": "Mankono",
+                "correct": false
+            },
+            {
+                "text": "Touba",
+                "correct": false
+            },
+            {
+                "text": "Séguéla",
+                "correct": true
+            }
+        ],
+        "explanation": "Séguéla est le chef-lieu du Worodougou, dans le Nord-Ouest.",
+        "hint": "Son nom commence par S.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Hambol ?",
+        "options": [
+            {
+                "text": "Bouaké",
+                "correct": false
+            },
+            {
+                "text": "Dabakala",
+                "correct": false
+            },
+            {
+                "text": "Niakaramandougou",
+                "correct": false
+            },
+            {
+                "text": "Katiola",
+                "correct": true
+            }
+        ],
+        "explanation": "Katiola, connue pour sa poterie, est le chef-lieu du Hambol.",
+        "hint": "Réputée pour ses poteries.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région de la Mé ?",
+        "options": [
+            {
+                "text": "Adzopé",
+                "correct": true
+            },
+            {
+                "text": "Alépé",
+                "correct": false
+            },
+            {
+                "text": "Akoupé",
+                "correct": false
+            },
+            {
+                "text": "Agboville",
+                "correct": false
+            }
+        ],
+        "explanation": "Adzopé est le chef-lieu de la région de la Mé, au nord d’Abidjan.",
+        "hint": "Son nom commence par A.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région de l’Agnéby-Tiassa ?",
+        "options": [
+            {
+                "text": "Sikensi",
+                "correct": false
+            },
+            {
+                "text": "Tiassalé",
+                "correct": false
+            },
+            {
+                "text": "Adzopé",
+                "correct": false
+            },
+            {
+                "text": "Agboville",
+                "correct": true
+            }
+        ],
+        "explanation": "Agboville est le chef-lieu de l’Agnéby-Tiassa.",
+        "hint": "Elle porte une partie du nom de la région.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Sud-Comoé ?",
+        "options": [
+            {
+                "text": "Grand-Bassam",
+                "correct": false
+            },
+            {
+                "text": "Adiaké",
+                "correct": false
+            },
+            {
+                "text": "Bonoua",
+                "correct": false
+            },
+            {
+                "text": "Aboisso",
+                "correct": true
+            }
+        ],
+        "explanation": "Aboisso est le chef-lieu du Sud-Comoé, dans le Sud-Est.",
+        "hint": "Proche du royaume du Sanwi.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région des Grands-Ponts ?",
+        "options": [
+            {
+                "text": "Jacqueville",
+                "correct": false
+            },
+            {
+                "text": "Grand-Lahou",
+                "correct": false
+            },
+            {
+                "text": "Songon",
+                "correct": false
+            },
+            {
+                "text": "Dabou",
+                "correct": true
+            }
+        ],
+        "explanation": "Dabou, en pays adjoukrou, est le chef-lieu des Grands-Ponts.",
+        "hint": "Ville des Adjoukrou.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région de la Nawa ?",
+        "options": [
+            {
+                "text": "Méagui",
+                "correct": false
+            },
+            {
+                "text": "Gueyo",
+                "correct": false
+            },
+            {
+                "text": "Buyo",
+                "correct": false
+            },
+            {
+                "text": "Soubré",
+                "correct": true
+            }
+        ],
+        "explanation": "Soubré, connue pour son barrage, est le chef-lieu de la Nawa.",
+        "hint": "Ville d’un grand barrage.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Cavally ?",
+        "options": [
+            {
+                "text": "Toulepleu",
+                "correct": false
+            },
+            {
+                "text": "Guiglo",
+                "correct": true
+            },
+            {
+                "text": "Bloléquin",
+                "correct": false
+            },
+            {
+                "text": "Taï",
+                "correct": false
+            }
+        ],
+        "explanation": "Guiglo est le chef-lieu de la région du Cavally, dans l’Ouest.",
+        "hint": "Son nom commence par G.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Bélier ?",
+        "options": [
+            {
+                "text": "Yamoussoukro",
+                "correct": false
+            },
+            {
+                "text": "Toumodi",
+                "correct": true
+            },
+            {
+                "text": "Didiévi",
+                "correct": false
+            },
+            {
+                "text": "Tiébissou",
+                "correct": false
+            }
+        ],
+        "explanation": "Toumodi est le chef-lieu du Bélier ; Yamoussoukro forme un district autonome à part.",
+        "hint": "Ce n’est pas la capitale politique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région de la Marahoué ?",
+        "options": [
+            {
+                "text": "Zuénoula",
+                "correct": false
+            },
+            {
+                "text": "Sinfra",
+                "correct": false
+            },
+            {
+                "text": "Bouaflé",
+                "correct": true
+            },
+            {
+                "text": "Daloa",
+                "correct": false
+            }
+        ],
+        "explanation": "Bouaflé est le chef-lieu de la Marahoué, qui a donné son nom à un parc national.",
+        "hint": "Ville du pays gouro.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Lôh-Djiboua ?",
+        "options": [
+            {
+                "text": "Divo",
+                "correct": true
+            },
+            {
+                "text": "Lakota",
+                "correct": false
+            },
+            {
+                "text": "Gagnoa",
+                "correct": false
+            },
+            {
+                "text": "Guitry",
+                "correct": false
+            }
+        ],
+        "explanation": "Divo est le chef-lieu du Lôh-Djiboua.",
+        "hint": "Son nom commence par D.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région de l’Indénié-Djuablin ?",
+        "options": [
+            {
+                "text": "Abengourou",
+                "correct": true
+            },
+            {
+                "text": "Bettié",
+                "correct": false
+            },
+            {
+                "text": "Agnibilékrou",
+                "correct": false
+            },
+            {
+                "text": "Aboisso",
+                "correct": false
+            }
+        ],
+        "explanation": "Abengourou est le chef-lieu de l’Indénié-Djuablin, dans l’Est.",
+        "hint": "Capitale d’un royaume agni.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Guémon ?",
+        "options": [
+            {
+                "text": "Bangolo",
+                "correct": false
+            },
+            {
+                "text": "Duékoué",
+                "correct": true
+            },
+            {
+                "text": "Guiglo",
+                "correct": false
+            },
+            {
+                "text": "Man",
+                "correct": false
+            }
+        ],
+        "explanation": "Duékoué est le chef-lieu du Guémon, dans l’Ouest.",
+        "hint": "Son nom commence par D.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du N’Zi ?",
+        "options": [
+            {
+                "text": "Kouassi-Kouassikro",
+                "correct": false
+            },
+            {
+                "text": "Bocanda",
+                "correct": false
+            },
+            {
+                "text": "Toumodi",
+                "correct": false
+            },
+            {
+                "text": "Dimbokro",
+                "correct": true
+            }
+        ],
+        "explanation": "Dimbokro est le chef-lieu du N’Zi, du nom du fleuve qui la traverse.",
+        "hint": "Son nom commence par D.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est le chef-lieu de la région du Gbôklé ?",
+        "options": [
+            {
+                "text": "San-Pédro",
+                "correct": false
+            },
+            {
+                "text": "Fresco",
+                "correct": false
+            },
+            {
+                "text": "Divo",
+                "correct": false
+            },
+            {
+                "text": "Sassandra",
+                "correct": true
+            }
+        ],
+        "explanation": "Sassandra est le chef-lieu du Gbôklé, sur le littoral.",
+        "hint": "Elle porte le nom d’un fleuve.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Combien de régions compte la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "49",
+                "correct": false
+            },
+            {
+                "text": "108",
+                "correct": false
+            },
+            {
+                "text": "14",
+                "correct": false
+            },
+            {
+                "text": "31",
+                "correct": true
+            }
+        ],
+        "explanation": "Depuis la réforme de 2011, le territoire est découpé en 31 régions regroupées en districts.",
+        "hint": "Un peu plus de trente.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel district regroupe les régions du Poro, du Tchologo et de la Bagoué ?",
+        "options": [
+            {
+                "text": "Le district du Woroba",
+                "correct": false
+            },
+            {
+                "text": "Le district du Denguélé",
+                "correct": false
+            },
+            {
+                "text": "Le district du Zanzan",
+                "correct": false
+            },
+            {
+                "text": "Le district des Savanes",
+                "correct": true
+            }
+        ],
+        "explanation": "Le district des Savanes, dans le Nord, a Korhogo pour chef-lieu.",
+        "hint": "Le paysage du Nord.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel district regroupe les régions du Gontougo et du Bounkani ?",
+        "options": [
+            {
+                "text": "Le district des Lacs",
+                "correct": false
+            },
+            {
+                "text": "Le district des Savanes",
+                "correct": false
+            },
+            {
+                "text": "Le district de la Comoé",
+                "correct": false
+            },
+            {
+                "text": "Le district du Zanzan",
+                "correct": true
+            }
+        ],
+        "explanation": "Le district du Zanzan couvre le Nord-Est, autour de Bondoukou.",
+        "hint": "Son nom commence par Z.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quel district se trouvent les régions du Tonkpi, du Guémon et du Cavally ?",
+        "options": [
+            {
+                "text": "Le district des Montagnes",
+                "correct": true
+            },
+            {
+                "text": "Le district du Sassandra-Marahoué",
+                "correct": false
+            },
+            {
+                "text": "Le district du Woroba",
+                "correct": false
+            },
+            {
+                "text": "Le district du Bas-Sassandra",
+                "correct": false
+            }
+        ],
+        "explanation": "Le district des Montagnes couvre l’Ouest, autour de Man.",
+        "hint": "Le relief de l’Ouest.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel district regroupe les régions de San-Pédro, de la Nawa et du Gbôklé ?",
+        "options": [
+            {
+                "text": "Le district du Gôh-Djiboua",
+                "correct": false
+            },
+            {
+                "text": "Le district du Bas-Sassandra",
+                "correct": true
+            },
+            {
+                "text": "Le district des Montagnes",
+                "correct": false
+            },
+            {
+                "text": "Le district des Lagunes",
+                "correct": false
+            }
+        ],
+        "explanation": "Le district du Bas-Sassandra couvre le Sud-Ouest, autour de San-Pédro.",
+        "hint": "Il porte le nom d’un fleuve.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle commune d’Abidjan abrite le quartier des affaires et les ministères ?",
+        "options": [
+            {
+                "text": "Yopougon",
+                "correct": false
+            },
+            {
+                "text": "Marcory",
+                "correct": false
+            },
+            {
+                "text": "Le Plateau",
+                "correct": true
+            },
+            {
+                "text": "Cocody",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Plateau, avec ses tours, est le centre administratif et financier d’Abidjan.",
+        "hint": "Son nom évoque un relief plat.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quelle est la commune la plus peuplée d’Abidjan ?",
+        "options": [
+            {
+                "text": "Koumassi",
+                "correct": false
+            },
+            {
+                "text": "Yopougon",
+                "correct": true
+            },
+            {
+                "text": "Cocody",
+                "correct": false
+            },
+            {
+                "text": "Abobo",
+                "correct": false
+            }
+        ],
+        "explanation": "Yopougon, à l’ouest d’Abidjan, est la commune la plus peuplée du pays.",
+        "hint": "On la surnomme « Yop City ».",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle station balnéaire se trouve entre la lagune Aby et l’océan ?",
+        "options": [
+            {
+                "text": "Grand-Lahou",
+                "correct": false
+            },
+            {
+                "text": "Assinie",
+                "correct": true
+            },
+            {
+                "text": "Jacqueville",
+                "correct": false
+            },
+            {
+                "text": "Vridi",
+                "correct": false
+            }
+        ],
+        "explanation": "Assinie est une station balnéaire prisée à l’est d’Abidjan.",
+        "hint": "Près d’Adiaké.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Sur quelle île se trouvent Treichville et Marcory ?",
+        "options": [
+            {
+                "text": "L’île de Petit-Bassam",
+                "correct": true
+            },
+            {
+                "text": "L’île de Bioko",
+                "correct": false
+            },
+            {
+                "text": "L’île de Gorée",
+                "correct": false
+            },
+            {
+                "text": "L’île Boulay",
+                "correct": false
+            }
+        ],
+        "explanation": "L’île de Petit-Bassam, dans la lagune Ébrié, accueille plusieurs communes du sud d’Abidjan.",
+        "hint": "Son nom rappelle une ville historique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle est la superficie approximative de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Environ 120 000 km²",
+                "correct": false
+            },
+            {
+                "text": "Environ 322 000 km²",
+                "correct": true
+            },
+            {
+                "text": "Environ 1 240 000 km²",
+                "correct": false
+            },
+            {
+                "text": "Environ 590 000 km²",
+                "correct": false
+            }
+        ],
+        "explanation": "La Côte d’Ivoire couvre 322 462 km², un peu moins que l’Allemagne.",
+        "hint": "Plus de 300 000 km².",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Combien d’habitants la Côte d’Ivoire comptait-elle au recensement de 2021 ?",
+        "options": [
+            {
+                "text": "Environ 45 millions",
+                "correct": false
+            },
+            {
+                "text": "Environ 29 millions",
+                "correct": true
+            },
+            {
+                "text": "Environ 15 millions",
+                "correct": false
+            },
+            {
+                "text": "Environ 8 millions",
+                "correct": false
+            }
+        ],
+        "explanation": "Le recensement de 2021 a dénombré environ 29,4 millions d’habitants.",
+        "hint": "Entre 25 et 30 millions.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Combien d’habitants comptait le district d’Abidjan au recensement de 2021 ?",
+        "options": [
+            {
+                "text": "Environ 15 millions",
+                "correct": false
+            },
+            {
+                "text": "Environ 5,6 millions",
+                "correct": true
+            },
+            {
+                "text": "Environ 10 millions",
+                "correct": false
+            },
+            {
+                "text": "Environ 1,2 million",
+                "correct": false
+            }
+        ],
+        "explanation": "Le district autonome d’Abidjan rassemblait environ 5,6 millions d’habitants en 2021.",
+        "hint": "Entre 5 et 6 millions.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle RGPH ?",
+        "options": [
+            {
+                "text": "Rapport général sur la population humaine",
+                "correct": false
+            },
+            {
+                "text": "Recensement global des personnes et des hameaux",
+                "correct": false
+            },
+            {
+                "text": "Recensement général de la population et de l’habitat",
+                "correct": true
+            },
+            {
+                "text": "Registre général des propriétés et de l’habitat",
+                "correct": false
+            }
+        ],
+        "explanation": "Le RGPH, conduit par l’Institut national de la statistique, compte la population et les logements.",
+        "hint": "Il compte la population et les logements.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel parc national de l’Ouest porte le nom d’un mont ?",
+        "options": [
+            {
+                "text": "Le parc du mont Péko",
+                "correct": true
+            },
+            {
+                "text": "Le parc du Banco",
+                "correct": false
+            },
+            {
+                "text": "Le parc de la Marahoué",
+                "correct": false
+            },
+            {
+                "text": "Le parc d’Azagny",
+                "correct": false
+            }
+        ],
+        "explanation": "Le parc national du mont Péko protège une forêt montagneuse de l’Ouest.",
+        "hint": "Son nom commence par P.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel parc national côtier, près de Grand-Lahou, protège des zones humides ?",
+        "options": [
+            {
+                "text": "Le parc national de Taï",
+                "correct": false
+            },
+            {
+                "text": "Le parc national d’Azagny",
+                "correct": true
+            },
+            {
+                "text": "Le parc national de la Comoé",
+                "correct": false
+            },
+            {
+                "text": "Le parc national du Banco",
+                "correct": false
+            }
+        ],
+        "explanation": "Le parc d’Azagny abrite mangroves, marécages et lamantins.",
+        "hint": "Il est proche de l’embouchure du Bandama.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Sur quel golfe s’ouvre la côte ivoirienne ?",
+        "options": [
+            {
+                "text": "Le golfe du Mexique",
+                "correct": false
+            },
+            {
+                "text": "Le golfe de Guinée",
+                "correct": true
+            },
+            {
+                "text": "Le golfe Persique",
+                "correct": false
+            },
+            {
+                "text": "Le golfe d’Aden",
+                "correct": false
+            }
+        ],
+        "explanation": "La côte ivoirienne borde le golfe de Guinée, dans l’Atlantique.",
+        "hint": "Il porte le nom d’un pays voisin.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel fuseau horaire la Côte d’Ivoire utilise-t-elle ?",
+        "options": [
+            {
+                "text": "UTC+1",
+                "correct": false
+            },
+            {
+                "text": "UTC−1",
+                "correct": false
+            },
+            {
+                "text": "UTC+2",
+                "correct": false
+            },
+            {
+                "text": "GMT (UTC+0)",
+                "correct": true
+            }
+        ],
+        "explanation": "La Côte d’Ivoire vit à l’heure de Greenwich toute l’année, sans heure d’été.",
+        "hint": "L’heure universelle.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "geographie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville côtière est la plus proche de la frontière libérienne ?",
+        "options": [
+            {
+                "text": "Tabou",
+                "correct": true
+            },
+            {
+                "text": "Fresco",
+                "correct": false
+            },
+            {
+                "text": "San-Pédro",
+                "correct": false
+            },
+            {
+                "text": "Sassandra",
+                "correct": false
+            }
+        ],
+        "explanation": "Tabou se trouve à l’extrême sud-ouest, près de l’embouchure du Cavally.",
+        "hint": "Tout au sud-ouest.",
+        "points": 15,
+        "time_limit": 20
+    }
+]

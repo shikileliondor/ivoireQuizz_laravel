@@ -1,0 +1,982 @@
+[
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Après l’inscription de 2021, combien de sites ivoiriens figuraient sur la Liste du patrimoine mondial ?",
+        "options": [
+            {
+                "text": "Huit",
+                "correct": false
+            },
+            {
+                "text": "Cinq",
+                "correct": true
+            },
+            {
+                "text": "Deux",
+                "correct": false
+            },
+            {
+                "text": "Dix",
+                "correct": false
+            }
+        ],
+        "explanation": "Le mont Nimba, Taï, la Comoé, Grand-Bassam et les mosquées soudanaises du Nord sont inscrits.",
+        "hint": "Comptez parcs, ville et mosquées.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année le parc national de Taï a-t-il été inscrit au patrimoine mondial ?",
+        "options": [
+            {
+                "text": "1982",
+                "correct": true
+            },
+            {
+                "text": "2001",
+                "correct": false
+            },
+            {
+                "text": "1960",
+                "correct": false
+            },
+            {
+                "text": "2012",
+                "correct": false
+            }
+        ],
+        "explanation": "Taï protège l’un des derniers grands massifs de forêt primaire d’Afrique de l’Ouest.",
+        "hint": "Au début des années 1980.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année le parc national de la Comoé a-t-il été inscrit au patrimoine mondial ?",
+        "options": [
+            {
+                "text": "2012",
+                "correct": false
+            },
+            {
+                "text": "1999",
+                "correct": false
+            },
+            {
+                "text": "1983",
+                "correct": true
+            },
+            {
+                "text": "1972",
+                "correct": false
+            }
+        ],
+        "explanation": "Le parc de la Comoé est inscrit depuis 1983.",
+        "hint": "Un an après Taï.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "De quelle liste le parc de la Comoé a-t-il été retiré en 2017 ?",
+        "options": [
+            {
+                "text": "La liste des réserves de chasse",
+                "correct": false
+            },
+            {
+                "text": "La liste des sites Ramsar",
+                "correct": false
+            },
+            {
+                "text": "La liste du patrimoine mondial en péril",
+                "correct": true
+            },
+            {
+                "text": "La liste des parcs fermés",
+                "correct": false
+            }
+        ],
+        "explanation": "Après des efforts de protection, la Comoé n’était plus considérée comme menacée.",
+        "hint": "Une bonne nouvelle.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle est la plus grande aire protégée de Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le parc national de Taï",
+                "correct": false
+            },
+            {
+                "text": "Le parc national de la Comoé",
+                "correct": true
+            },
+            {
+                "text": "Le parc d’Azagny",
+                "correct": false
+            },
+            {
+                "text": "Le parc du Banco",
+                "correct": false
+            }
+        ],
+        "explanation": "Le parc de la Comoé, au nord-est, couvre plus de 11 000 km².",
+        "hint": "Elle porte le nom d’un fleuve.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel grand singe du parc de Taï est célèbre pour casser des noix avec des pierres ?",
+        "options": [
+            {
+                "text": "Le chimpanzé",
+                "correct": true
+            },
+            {
+                "text": "L’orang-outan",
+                "correct": false
+            },
+            {
+                "text": "Le babouin",
+                "correct": false
+            },
+            {
+                "text": "Le gorille",
+                "correct": false
+            }
+        ],
+        "explanation": "Les chimpanzés de Taï utilisent des outils, un comportement très étudié.",
+        "hint": "Grand singe d’Afrique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel animal rare, cousin forestier de l’hippopotame, vit dans le parc de Taï ?",
+        "options": [
+            {
+                "text": "Le potamochère",
+                "correct": false
+            },
+            {
+                "text": "Le céphalophe",
+                "correct": false
+            },
+            {
+                "text": "L’hippopotame pygmée",
+                "correct": true
+            },
+            {
+                "text": "Le lamantin",
+                "correct": false
+            }
+        ],
+        "explanation": "L’hippopotame pygmée est une espèce menacée des forêts d’Afrique de l’Ouest.",
+        "hint": "Il est petit.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle antilope rare au pelage rayé vit dans le parc de Taï ?",
+        "options": [
+            {
+                "text": "Le céphalophe zébré",
+                "correct": true
+            },
+            {
+                "text": "L’élan de Derby",
+                "correct": false
+            },
+            {
+                "text": "Le bongo",
+                "correct": false
+            },
+            {
+                "text": "Le cob de Buffon",
+                "correct": false
+            }
+        ],
+        "explanation": "Le céphalophe zébré est une petite antilope forestière menacée.",
+        "hint": "Rayé comme un zèbre.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel mammifère aquatique protégé vit dans les lagunes ivoiriennes ?",
+        "options": [
+            {
+                "text": "Le lamantin",
+                "correct": true
+            },
+            {
+                "text": "Le dauphin",
+                "correct": false
+            },
+            {
+                "text": "Le phoque",
+                "correct": false
+            },
+            {
+                "text": "La loutre de mer",
+                "correct": false
+            }
+        ],
+        "explanation": "Le lamantin d’Afrique fréquente les lagunes et embouchures, notamment à Azagny.",
+        "hint": "On l’appelle aussi « vache de mer ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle commune d’Abidjan se trouve le Musée des civilisations de Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le Plateau",
+                "correct": true
+            },
+            {
+                "text": "Yopougon",
+                "correct": false
+            },
+            {
+                "text": "Abobo",
+                "correct": false
+            },
+            {
+                "text": "Port-Bouët",
+                "correct": false
+            }
+        ],
+        "explanation": "Le musée conserve masques, statues et objets de toutes les régions du pays.",
+        "hint": "Le centre administratif.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel musée de Grand-Bassam est installé dans l’ancien palais du gouverneur ?",
+        "options": [
+            {
+                "text": "Le Musée Charles Combes",
+                "correct": false
+            },
+            {
+                "text": "Le Musée national du costume",
+                "correct": true
+            },
+            {
+                "text": "Le Musée de la musique",
+                "correct": false
+            },
+            {
+                "text": "Le Musée des civilisations",
+                "correct": false
+            }
+        ],
+        "explanation": "Le musée présente costumes et parures des peuples ivoiriens.",
+        "hint": "Il parle de vêtements.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel ancien bâtiment colonial de Bingerville abrite aujourd’hui un orphelinat ?",
+        "options": [
+            {
+                "text": "L’ancienne poste",
+                "correct": false
+            },
+            {
+                "text": "L’ancien palais du gouverneur",
+                "correct": true
+            },
+            {
+                "text": "L’ancienne gare",
+                "correct": false
+            },
+            {
+                "text": "L’ancienne douane",
+                "correct": false
+            }
+        ],
+        "explanation": "Le palais des gouverneurs de Bingerville accueille un orphelinat.",
+        "hint": "Résidence de l’ancien chef de la colonie.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ancienne capitale abrite un jardin botanique créé à l’époque coloniale ?",
+        "options": [
+            {
+                "text": "Dabou",
+                "correct": false
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": false
+            },
+            {
+                "text": "Aboisso",
+                "correct": false
+            },
+            {
+                "text": "Bingerville",
+                "correct": true
+            }
+        ],
+        "explanation": "Le jardin botanique de Bingerville rassemble de nombreuses espèces tropicales.",
+        "hint": "Deuxième capitale coloniale.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel musée de Bingerville est consacré à un sculpteur français ?",
+        "options": [
+            {
+                "text": "Le musée Binger",
+                "correct": false
+            },
+            {
+                "text": "Le musée Angoulvant",
+                "correct": false
+            },
+            {
+                "text": "Le musée Charles Combes",
+                "correct": true
+            },
+            {
+                "text": "Le musée du costume",
+                "correct": false
+            }
+        ],
+        "explanation": "Le musée Charles Combes expose les œuvres de cet artiste installé en Côte d’Ivoire.",
+        "hint": "Il porte le nom d’un artiste.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel parc national se trouve dans la région de Bouaflé ?",
+        "options": [
+            {
+                "text": "Le parc de Taï",
+                "correct": false
+            },
+            {
+                "text": "Le parc du Banco",
+                "correct": false
+            },
+            {
+                "text": "Le parc de la Marahoué",
+                "correct": true
+            },
+            {
+                "text": "Le parc d’Azagny",
+                "correct": false
+            }
+        ],
+        "explanation": "Le parc de la Marahoué porte le nom de la région où il se trouve.",
+        "hint": "Même nom que la région.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel parc national de l’Ouest montagneux porte le nom du mont Sangbé ?",
+        "options": [
+            {
+                "text": "Le parc du mont Tonkoui",
+                "correct": false
+            },
+            {
+                "text": "Le parc de la Dent de Man",
+                "correct": false
+            },
+            {
+                "text": "Le parc du mont Sangbé",
+                "correct": true
+            },
+            {
+                "text": "Le parc du mont Nimba",
+                "correct": false
+            }
+        ],
+        "explanation": "Le parc du mont Sangbé protège des savanes et forêts de montagne près de Touba et Biankouma.",
+        "hint": "Son nom est dans la question.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel parc national protège un ensemble d’îles de la lagune Aby ?",
+        "options": [
+            {
+                "text": "Le parc de Taï",
+                "correct": false
+            },
+            {
+                "text": "Le parc du Banco",
+                "correct": false
+            },
+            {
+                "text": "Le parc des îles Ehotilé",
+                "correct": true
+            },
+            {
+                "text": "Le parc d’Azagny",
+                "correct": false
+            }
+        ],
+        "explanation": "Les îles Ehotilé abritent des sites archéologiques et des tombes royales.",
+        "hint": "Peuple ehotilé.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle réserve scientifique du Centre est célèbre pour l’étude de la savane ?",
+        "options": [
+            {
+                "text": "Lamto",
+                "correct": true
+            },
+            {
+                "text": "Taï",
+                "correct": false
+            },
+            {
+                "text": "Banco",
+                "correct": false
+            },
+            {
+                "text": "Azagny",
+                "correct": false
+            }
+        ],
+        "explanation": "La station de Lamto, près de Taabo, est un grand centre de recherche écologique.",
+        "hint": "Son nom commence par L.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle cathédrale d’Abidjan, à l’architecture audacieuse, a été consacrée en 1985 ?",
+        "options": [
+            {
+                "text": "La cathédrale Saint-Pierre",
+                "correct": false
+            },
+            {
+                "text": "La basilique Notre-Dame de la Paix",
+                "correct": false
+            },
+            {
+                "text": "La cathédrale Sainte-Anne",
+                "correct": false
+            },
+            {
+                "text": "La cathédrale Saint-Paul",
+                "correct": true
+            }
+        ],
+        "explanation": "La cathédrale Saint-Paul du Plateau évoque un saint tendant les bras vers la ville.",
+        "hint": "Elle porte le nom d’un apôtre.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel architecte italien a conçu la cathédrale Saint-Paul d’Abidjan ?",
+        "options": [
+            {
+                "text": "Le Corbusier",
+                "correct": false
+            },
+            {
+                "text": "Pierre Fakhoury",
+                "correct": false
+            },
+            {
+                "text": "Aldo Spirito",
+                "correct": true
+            },
+            {
+                "text": "Renzo Piano",
+                "correct": false
+            }
+        ],
+        "explanation": "Aldo Spirito a imaginé une silhouette en forme de personnage aux bras ouverts.",
+        "hint": "Son prénom est Aldo.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel pape a consacré la cathédrale Saint-Paul d’Abidjan en 1985 ?",
+        "options": [
+            {
+                "text": "Benoît XVI",
+                "correct": false
+            },
+            {
+                "text": "Paul VI",
+                "correct": false
+            },
+            {
+                "text": "Jean-Paul II",
+                "correct": true
+            },
+            {
+                "text": "François",
+                "correct": false
+            }
+        ],
+        "explanation": "Jean-Paul II a consacré la cathédrale lors de sa visite en Côte d’Ivoire en 1985.",
+        "hint": "Pape polonais.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle commune d’Abidjan se trouve la cathédrale Saint-Paul ?",
+        "options": [
+            {
+                "text": "Abobo",
+                "correct": false
+            },
+            {
+                "text": "Le Plateau",
+                "correct": true
+            },
+            {
+                "text": "Yopougon",
+                "correct": false
+            },
+            {
+                "text": "Treichville",
+                "correct": false
+            }
+        ],
+        "explanation": "La cathédrale domine la lagune depuis le Plateau.",
+        "hint": "Le quartier des affaires.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville siège la Fondation Félix Houphouët-Boigny pour la recherche de la paix ?",
+        "options": [
+            {
+                "text": "Bouaké",
+                "correct": false
+            },
+            {
+                "text": "Yamoussoukro",
+                "correct": true
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": false
+            },
+            {
+                "text": "Abidjan",
+                "correct": false
+            }
+        ],
+        "explanation": "La fondation occupe un vaste bâtiment de la capitale politique.",
+        "hint": "Ville natale d’Houphouët-Boigny.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel grand hôtel de Yamoussoukro a été construit sous Houphouët-Boigny ?",
+        "options": [
+            {
+                "text": "L’hôtel du Plateau",
+                "correct": false
+            },
+            {
+                "text": "L’hôtel de la Lagune",
+                "correct": false
+            },
+            {
+                "text": "L’hôtel Ivoire",
+                "correct": false
+            },
+            {
+                "text": "L’hôtel Président",
+                "correct": true
+            }
+        ],
+        "explanation": "L’hôtel Président est un symbole de l’architecture des années Houphouët à Yamoussoukro.",
+        "hint": "Son nom évoque le chef de l’État.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville peut-on voir les caïmans sacrés des lacs du palais présidentiel ?",
+        "options": [
+            {
+                "text": "Abidjan",
+                "correct": false
+            },
+            {
+                "text": "Yamoussoukro",
+                "correct": true
+            },
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Bouaké",
+                "correct": false
+            }
+        ],
+        "explanation": "Les caïmans des lacs de Yamoussoukro sont une attraction célèbre.",
+        "hint": "Capitale politique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Près de quelle ville trouve-t-on les célèbres ponts de lianes ?",
+        "options": [
+            {
+                "text": "Aboisso",
+                "correct": false
+            },
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Danané",
+                "correct": true
+            },
+            {
+                "text": "Bondoukou",
+                "correct": false
+            }
+        ],
+        "explanation": "Les ponts de lianes de l’Ouest sont tressés selon un savoir traditionnel.",
+        "hint": "Ville de l’Ouest, près de Man.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel village près de Korhogo est réputé pour ses tisserands ?",
+        "options": [
+            {
+                "text": "Waraniéné",
+                "correct": true
+            },
+            {
+                "text": "Fakaha",
+                "correct": false
+            },
+            {
+                "text": "Koni",
+                "correct": false
+            },
+            {
+                "text": "Niofoin",
+                "correct": false
+            }
+        ],
+        "explanation": "À Waraniéné, les tisserands produisent des bandes de coton sur des métiers traditionnels.",
+        "hint": "Son nom commence par W.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel village près de Korhogo est réputé pour ses peintres de toiles sénoufo ?",
+        "options": [
+            {
+                "text": "Waraniéné",
+                "correct": false
+            },
+            {
+                "text": "Fakaha",
+                "correct": true
+            },
+            {
+                "text": "Koni",
+                "correct": false
+            },
+            {
+                "text": "Kong",
+                "correct": false
+            }
+        ],
+        "explanation": "Les artistes de Fakaha peignent les toiles dites de Korhogo.",
+        "hint": "Son nom commence par F.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel village de la région de Korhogo est connu pour ses forgerons traditionnels ?",
+        "options": [
+            {
+                "text": "Fakaha",
+                "correct": false
+            },
+            {
+                "text": "Koni",
+                "correct": true
+            },
+            {
+                "text": "Assinie",
+                "correct": false
+            },
+            {
+                "text": "Waraniéné",
+                "correct": false
+            }
+        ],
+        "explanation": "À Koni, les forgerons travaillent encore le fer selon des méthodes anciennes.",
+        "hint": "Un nom court.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel grand arbre à contreforts est souvent sacré dans les villages ivoiriens ?",
+        "options": [
+            {
+                "text": "Le cocotier",
+                "correct": false
+            },
+            {
+                "text": "Le teck",
+                "correct": false
+            },
+            {
+                "text": "Le manguier",
+                "correct": false
+            },
+            {
+                "text": "Le fromager",
+                "correct": true
+            }
+        ],
+        "explanation": "Le fromager, ou kapokier, sert souvent de lieu de culte ou de palabre.",
+        "hint": "Son fruit donne le kapok.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Comment s’appellent les masques-portraits baoulé ?",
+        "options": [
+            {
+                "text": "Les masques Kpélié",
+                "correct": false
+            },
+            {
+                "text": "Les masques Goli",
+                "correct": false
+            },
+            {
+                "text": "Les masques Zaouli",
+                "correct": false
+            },
+            {
+                "text": "Les masques Mblo",
+                "correct": true
+            }
+        ],
+        "explanation": "Les masques Mblo représentent une personne réelle honorée par la communauté.",
+        "hint": "Son nom commence par M.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Comment appelle-t-on les statuettes baoulé de l’« époux de l’au-delà » ?",
+        "options": [
+            {
+                "text": "Nkisi",
+                "correct": false
+            },
+            {
+                "text": "Tchitcheri",
+                "correct": false
+            },
+            {
+                "text": "Blolo bian et blolo bla",
+                "correct": true
+            },
+            {
+                "text": "Akuaba",
+                "correct": false
+            }
+        ],
+        "explanation": "Ces statuettes représentent le conjoint spirituel d’une personne.",
+        "hint": "Le mot « blolo » désigne l’au-delà.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quels petits objets en laiton les Akan utilisaient-ils pour peser la poudre d’or ?",
+        "options": [
+            {
+                "text": "Des poids à peser l’or",
+                "correct": true
+            },
+            {
+                "text": "Des perles de verre",
+                "correct": false
+            },
+            {
+                "text": "Des cauris",
+                "correct": false
+            },
+            {
+                "text": "Des manilles",
+                "correct": false
+            }
+        ],
+        "explanation": "Ces poids figuratifs représentent animaux, objets et proverbes.",
+        "hint": "Ils servent à peser.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est surnommée « la ville aux mille mosquées » ?",
+        "options": [
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Kong",
+                "correct": false
+            },
+            {
+                "text": "Odienné",
+                "correct": false
+            },
+            {
+                "text": "Bondoukou",
+                "correct": true
+            }
+        ],
+        "explanation": "Bondoukou, grand centre commerçant du Nord-Est, compte de très nombreuses mosquées.",
+        "hint": "Chef-lieu du Gontougo.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "patrimoine",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "À quelle date la Côte d’Ivoire célèbre-t-elle la Journée nationale de la paix ?",
+        "options": [
+            {
+                "text": "Le 7 décembre",
+                "correct": false
+            },
+            {
+                "text": "Le 7 août",
+                "correct": false
+            },
+            {
+                "text": "Le 15 novembre",
+                "correct": true
+            },
+            {
+                "text": "Le 1er mai",
+                "correct": false
+            }
+        ],
+        "explanation": "Le 15 novembre est un jour férié consacré à la paix.",
+        "hint": "Au mois de novembre.",
+        "points": 15,
+        "time_limit": 20
+    }
+]

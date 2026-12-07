@@ -1,0 +1,6 @@
+;/*FB_PKG_DELIM*/
+
+__d("CometFeedProfileActionInvalidation",["cr:18890","cr:18891"],(function(t,n,r,o,a,i,l){"use strict";var e=n("cr:18890")!=null?n("cr:18890"):n("cr:18891");l.default=e}),98);
+__d("EventsActionsSrCoreFalcoEvent",["FalcoLoggerInternal","getFalcoLogPolicy_DO_NOT_USE"],(function(t,n,r,o,a,i,l){"use strict";var e=r("getFalcoLogPolicy_DO_NOT_USE")("1845787"),s=o("FalcoLoggerInternal").create("events_actions_sr_core",e),u=s;l.default=u}),98);
+__d("GroupClickActionFalcoEvent",["FalcoLoggerInternal","getFalcoLogPolicy_DO_NOT_USE"],(function(t,n,r,o,a,i,l){"use strict";var e=r("getFalcoLogPolicy_DO_NOT_USE")("780"),s=o("FalcoLoggerInternal").create("group_click_action",e),u=s;l.default=u}),98);
+__d("GroupsCometLeaveForumDialogQuery_facebookRelayOperation",[],(function(t,n,r,o,a,i){a.exports="29054568927538474"}),null);

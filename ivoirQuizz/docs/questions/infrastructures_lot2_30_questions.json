@@ -1,0 +1,842 @@
+[
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel pont d’Abidjan, inauguré en 2014, relie Riviera à Marcory ?",
+        "options": [
+            {
+                "text": "Le pont Félix Houphouët-Boigny",
+                "correct": false
+            },
+            {
+                "text": "Le pont Alassane Ouattara",
+                "correct": false
+            },
+            {
+                "text": "Le pont Henri Konan Bédié",
+                "correct": true
+            },
+            {
+                "text": "Le pont Charles-de-Gaulle",
+                "correct": false
+            }
+        ],
+        "explanation": "Le pont HKB a été le troisième pont d’Abidjan.",
+        "hint": "Il porte le nom du deuxième président.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle commune le quatrième pont d’Abidjan relie-t-il au Plateau ?",
+        "options": [
+            {
+                "text": "Port-Bouët",
+                "correct": false
+            },
+            {
+                "text": "Yopougon",
+                "correct": true
+            },
+            {
+                "text": "Marcory",
+                "correct": false
+            },
+            {
+                "text": "Cocody",
+                "correct": false
+            }
+        ],
+        "explanation": "Mis en service en 2023, le pont Alassane Ouattara facilite les trajets entre Yopougon et le centre.",
+        "hint": "La commune la plus peuplée.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel est le plus ancien des deux grands ponts entre le Plateau et Treichville ?",
+        "options": [
+            {
+                "text": "Le pont Alassane Ouattara",
+                "correct": false
+            },
+            {
+                "text": "Le pont Charles-de-Gaulle",
+                "correct": false
+            },
+            {
+                "text": "Le pont Félix Houphouët-Boigny",
+                "correct": true
+            },
+            {
+                "text": "Le pont Henri Konan Bédié",
+                "correct": false
+            }
+        ],
+        "explanation": "Le pont Houphouët-Boigny a précédé le pont Charles-de-Gaulle, ouvert en 1967.",
+        "hint": "Il porte le nom du premier président.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle commune d’Abidjan se trouve l’aéroport international Félix Houphouët-Boigny ?",
+        "options": [
+            {
+                "text": "Treichville",
+                "correct": false
+            },
+            {
+                "text": "Marcory",
+                "correct": false
+            },
+            {
+                "text": "Port-Bouët",
+                "correct": true
+            },
+            {
+                "text": "Koumassi",
+                "correct": false
+            }
+        ],
+        "explanation": "L’aéroport est situé à Port-Bouët, au bord de l’océan.",
+        "hint": "Commune du littoral.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Environ combien de places compte le stade olympique d’Ebimpé ?",
+        "options": [
+            {
+                "text": "100 000",
+                "correct": false
+            },
+            {
+                "text": "35 000",
+                "correct": false
+            },
+            {
+                "text": "20 000",
+                "correct": false
+            },
+            {
+                "text": "60 000",
+                "correct": true
+            }
+        ],
+        "explanation": "Inauguré en 2020, le stade a accueilli la finale de la CAN 2023.",
+        "hint": "Plus de 50 000.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle commune d’Abidjan se trouve le stade Félix Houphouët-Boigny ?",
+        "options": [
+            {
+                "text": "Yopougon",
+                "correct": false
+            },
+            {
+                "text": "Port-Bouët",
+                "correct": false
+            },
+            {
+                "text": "Abobo",
+                "correct": false
+            },
+            {
+                "text": "Le Plateau",
+                "correct": true
+            }
+        ],
+        "explanation": "Le stade historique des Éléphants se trouve au Plateau.",
+        "hint": "Le centre-ville.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Laquelle de ces villes a accueilli des matchs de la CAN 2023 ?",
+        "options": [
+            {
+                "text": "Man",
+                "correct": false
+            },
+            {
+                "text": "Daloa",
+                "correct": false
+            },
+            {
+                "text": "Korhogo",
+                "correct": true
+            },
+            {
+                "text": "Abengourou",
+                "correct": false
+            }
+        ],
+        "explanation": "Abidjan, Yamoussoukro, Bouaké, Korhogo et San-Pédro ont accueilli la compétition.",
+        "hint": "Grande ville du Nord.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel moyen de transport la SOTRA propose-t-elle sur la lagune ?",
+        "options": [
+            {
+                "text": "Les bateaux-bus",
+                "correct": true
+            },
+            {
+                "text": "Les téléphériques",
+                "correct": false
+            },
+            {
+                "text": "Les tramways",
+                "correct": false
+            },
+            {
+                "text": "Les hydravions",
+                "correct": false
+            }
+        ],
+        "explanation": "Les bateaux-bus de la SOTRA relient plusieurs communes par la lagune Ébrié.",
+        "hint": "Un bus sur l’eau.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle SOTRA ?",
+        "options": [
+            {
+                "text": "Société des travaux routiers d’Abidjan",
+                "correct": false
+            },
+            {
+                "text": "Service officiel des transports",
+                "correct": false
+            },
+            {
+                "text": "Société de transport rural africain",
+                "correct": false
+            },
+            {
+                "text": "Société des transports abidjanais",
+                "correct": true
+            }
+        ],
+        "explanation": "Créée en 1960, la SOTRA exploite bus et bateaux-bus à Abidjan.",
+        "hint": "Elle transporte les Abidjanais.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Comment appelle-t-on les minibus de transport collectif à Abidjan ?",
+        "options": [
+            {
+                "text": "Les wôrô-wôrô",
+                "correct": false
+            },
+            {
+                "text": "Les gbakas",
+                "correct": true
+            },
+            {
+                "text": "Les mototaxis",
+                "correct": false
+            },
+            {
+                "text": "Les bâchés",
+                "correct": false
+            }
+        ],
+        "explanation": "Les gbakas relient les communes, souvent bondés et rapides.",
+        "hint": "Son nom commence par G.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Comment appelle-t-on les taxis collectifs qui circulent dans une commune d’Abidjan ?",
+        "options": [
+            {
+                "text": "Les wôrô-wôrô",
+                "correct": true
+            },
+            {
+                "text": "Les gbakas",
+                "correct": false
+            },
+            {
+                "text": "Les bâchés",
+                "correct": false
+            },
+            {
+                "text": "Les taxis-compteurs",
+                "correct": false
+            }
+        ],
+        "explanation": "Les wôrô-wôrô suivent des trajets fixes à l’intérieur des communes.",
+        "hint": "Un nom qui se répète.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel projet de transport doit relier Anyama à Port-Bouët à travers Abidjan ?",
+        "options": [
+            {
+                "text": "Le métro d’Abidjan",
+                "correct": true
+            },
+            {
+                "text": "Le tramway de Cocody",
+                "correct": false
+            },
+            {
+                "text": "Le téléphérique du Plateau",
+                "correct": false
+            },
+            {
+                "text": "Le monorail de Yopougon",
+                "correct": false
+            }
+        ],
+        "explanation": "La ligne 1 du métro doit traverser Abidjan du nord au sud.",
+        "hint": "Un train urbain.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle société exploite la ligne ferroviaire Abidjan-Ouagadougou ?",
+        "options": [
+            {
+                "text": "La SOTRA",
+                "correct": false
+            },
+            {
+                "text": "La SNCF",
+                "correct": false
+            },
+            {
+                "text": "Air Côte d’Ivoire",
+                "correct": false
+            },
+            {
+                "text": "Sitarail",
+                "correct": true
+            }
+        ],
+        "explanation": "Sitarail assure le transport de voyageurs et de marchandises entre les deux pays.",
+        "hint": "Son nom contient « rail ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel nom portait historiquement le chemin de fer qui part d’Abidjan vers le nord ?",
+        "options": [
+            {
+                "text": "La Régie Abidjan-Niger",
+                "correct": true
+            },
+            {
+                "text": "Le Dakar-Niger",
+                "correct": false
+            },
+            {
+                "text": "Le Congo-Océan",
+                "correct": false
+            },
+            {
+                "text": "Le Transsaharien",
+                "correct": false
+            }
+        ],
+        "explanation": "La RAN visait à relier la côte au fleuve Niger.",
+        "hint": "Son sigle est RAN.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Jusqu’à quelle capitale étrangère le chemin de fer ivoirien se prolonge-t-il ?",
+        "options": [
+            {
+                "text": "Niamey",
+                "correct": false
+            },
+            {
+                "text": "Accra",
+                "correct": false
+            },
+            {
+                "text": "Ouagadougou",
+                "correct": true
+            },
+            {
+                "text": "Bamako",
+                "correct": false
+            }
+        ],
+        "explanation": "La ligne relie Abidjan au Burkina Faso.",
+        "hint": "Capitale du Burkina Faso.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Environ quelle longueur mesure la voie ferrée Abidjan-Ouagadougou ?",
+        "options": [
+            {
+                "text": "2 500 km",
+                "correct": false
+            },
+            {
+                "text": "600 km",
+                "correct": false
+            },
+            {
+                "text": "1 150 km",
+                "correct": true
+            },
+            {
+                "text": "300 km",
+                "correct": false
+            }
+        ],
+        "explanation": "La ligne traverse la Côte d’Ivoire du sud au nord sur plus de 1 100 km.",
+        "hint": "Plus de 1 000 km.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle autoroute relie Abidjan à Yamoussoukro ?",
+        "options": [
+            {
+                "text": "L’autoroute du Nord",
+                "correct": true
+            },
+            {
+                "text": "L’autoroute de l’Ouest",
+                "correct": false
+            },
+            {
+                "text": "L’autoroute de l’Est",
+                "correct": false
+            },
+            {
+                "text": "L’autoroute côtière",
+                "correct": false
+            }
+        ],
+        "explanation": "L’autoroute du Nord file vers Yamoussoukro et au-delà.",
+        "hint": "Elle part vers le nord.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville historique est reliée à Abidjan par une autoroute longeant la côte vers l’est ?",
+        "options": [
+            {
+                "text": "Dabou",
+                "correct": false
+            },
+            {
+                "text": "Jacqueville",
+                "correct": false
+            },
+            {
+                "text": "Grand-Lahou",
+                "correct": false
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": true
+            }
+        ],
+        "explanation": "L’autoroute Abidjan-Grand-Bassam dessert l’aéroport et le littoral est.",
+        "hint": "Ancienne capitale coloniale.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle compagnie aérienne nationale ivoirienne a été lancée en 2012 ?",
+        "options": [
+            {
+                "text": "Air Ivoire",
+                "correct": false
+            },
+            {
+                "text": "Ivoire Airways",
+                "correct": false
+            },
+            {
+                "text": "Air Côte d’Ivoire",
+                "correct": true
+            },
+            {
+                "text": "Air Afrique",
+                "correct": false
+            }
+        ],
+        "explanation": "Air Côte d’Ivoire a pris la suite d’Air Ivoire.",
+        "hint": "Le nom du pays.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle compagnie aérienne multinationale avait son siège à Abidjan jusqu’en 2002 ?",
+        "options": [
+            {
+                "text": "Air Mali",
+                "correct": false
+            },
+            {
+                "text": "Air Burkina",
+                "correct": false
+            },
+            {
+                "text": "Air Afrique",
+                "correct": true
+            },
+            {
+                "text": "Air Sénégal",
+                "correct": false
+            }
+        ],
+        "explanation": "Air Afrique, créée en 1961, appartenait à plusieurs États africains.",
+        "hint": "Le nom d’un continent.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle PAA ?",
+        "options": [
+            {
+                "text": "Plateau administratif d’Abidjan",
+                "correct": false
+            },
+            {
+                "text": "Parc aérien d’Abidjan",
+                "correct": false
+            },
+            {
+                "text": "Programme d’assainissement d’Abidjan",
+                "correct": false
+            },
+            {
+                "text": "Port autonome d’Abidjan",
+                "correct": true
+            }
+        ],
+        "explanation": "Le Port autonome d’Abidjan est l’un des plus grands ports d’Afrique de l’Ouest.",
+        "hint": "Il concerne les navires.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle BNETD ?",
+        "options": [
+            {
+                "text": "Bureau national de l’emploi et du travail",
+                "correct": false
+            },
+            {
+                "text": "Bureau national d’études techniques et de développement",
+                "correct": true
+            },
+            {
+                "text": "Bureau des normes et des techniques de distribution",
+                "correct": false
+            },
+            {
+                "text": "Banque nationale d’épargne et de développement",
+                "correct": false
+            }
+        ],
+        "explanation": "Le BNETD conçoit et suit de grands projets d’infrastructures de l’État.",
+        "hint": "Un bureau d’études.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle SODECI ?",
+        "options": [
+            {
+                "text": "Société de développement de la Côte d’Ivoire",
+                "correct": false
+            },
+            {
+                "text": "Société de distribution d’eau de la Côte d’Ivoire",
+                "correct": true
+            },
+            {
+                "text": "Société d’électricité de Côte d’Ivoire",
+                "correct": false
+            },
+            {
+                "text": "Société des données et de l’informatique",
+                "correct": false
+            }
+        ],
+        "explanation": "La SODECI distribue l’eau potable et gère l’assainissement.",
+        "hint": "Elle concerne l’eau.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle agence gère les grands travaux routiers de l’État ?",
+        "options": [
+            {
+                "text": "L’AGEROUTE",
+                "correct": true
+            },
+            {
+                "text": "La SOTRA",
+                "correct": false
+            },
+            {
+                "text": "La SODECI",
+                "correct": false
+            },
+            {
+                "text": "L’ARTCI",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Agence de gestion des routes pilote construction et entretien du réseau routier.",
+        "hint": "Son sigle contient « ROUTE ».",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel est l’indicatif téléphonique international de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "+221",
+                "correct": false
+            },
+            {
+                "text": "+233",
+                "correct": false
+            },
+            {
+                "text": "+225",
+                "correct": true
+            },
+            {
+                "text": "+226",
+                "correct": false
+            }
+        ],
+        "explanation": "Pour appeler la Côte d’Ivoire depuis l’étranger, on compose le +225.",
+        "hint": "Il commence par 22.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Combien de chiffres comptent les numéros de téléphone ivoiriens depuis 2021 ?",
+        "options": [
+            {
+                "text": "10",
+                "correct": true
+            },
+            {
+                "text": "9",
+                "correct": false
+            },
+            {
+                "text": "12",
+                "correct": false
+            },
+            {
+                "text": "8",
+                "correct": false
+            }
+        ],
+        "explanation": "Le 31 janvier 2021, les numéros sont passés de 8 à 10 chiffres.",
+        "hint": "Un nombre rond.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle autorité régule les télécommunications en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "La BCEAO",
+                "correct": false
+            },
+            {
+                "text": "L’ANARE-CI",
+                "correct": false
+            },
+            {
+                "text": "L’INS",
+                "correct": false
+            },
+            {
+                "text": "L’ARTCI",
+                "correct": true
+            }
+        ],
+        "explanation": "L’Autorité de régulation des télécommunications/TIC contrôle opérateurs et fréquences.",
+        "hint": "Son sigle commence par ART.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle commune d’Abidjan abrite la grande gare routière interurbaine ?",
+        "options": [
+            {
+                "text": "Cocody",
+                "correct": false
+            },
+            {
+                "text": "Adjamé",
+                "correct": true
+            },
+            {
+                "text": "Plateau",
+                "correct": false
+            },
+            {
+                "text": "Marcory",
+                "correct": false
+            }
+        ],
+        "explanation": "Adjamé est le grand carrefour des cars vers l’intérieur du pays.",
+        "hint": "Grand marché et gare.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel immeuble du Plateau à la forme pyramidale a été conçu par l’architecte Rinaldo Olivieri ?",
+        "options": [
+            {
+                "text": "La tour F",
+                "correct": false
+            },
+            {
+                "text": "La Pyramide",
+                "correct": true
+            },
+            {
+                "text": "La tour Postel 2001",
+                "correct": false
+            },
+            {
+                "text": "L’immeuble CCIA",
+                "correct": false
+            }
+        ],
+        "explanation": "La Pyramide, achevée dans les années 1970, est un repère du Plateau.",
+        "hint": "Sa forme donne son nom.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "infrastructures",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel hôtel emblématique de Cocody possédait une patinoire ?",
+        "options": [
+            {
+                "text": "L’hôtel Tiama",
+                "correct": false
+            },
+            {
+                "text": "L’hôtel Ivoire",
+                "correct": true
+            },
+            {
+                "text": "Le Novotel Plateau",
+                "correct": false
+            },
+            {
+                "text": "L’hôtel Président",
+                "correct": false
+            }
+        ],
+        "explanation": "L’hôtel Ivoire, bâti dans les années 1960-1970, était célèbre pour sa patinoire.",
+        "hint": "Il porte le nom du pays.",
+        "points": 15,
+        "time_limit": 20
+    }
+]

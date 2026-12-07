@@ -1,0 +1,3 @@
+;/*FB_PKG_DELIM*/
+
+__d("isCometBadgeRenderCapEnabled",["qex"],(function(t,n,r,o,a,i,l){"use strict";var e=21;function s(){var e;return(e=r("qex")._("5679"))!=null?e:!1}l.COMET_BADGE_RENDER_CAP=e,l.isCometBadgeRenderCapEnabled=s}),98);

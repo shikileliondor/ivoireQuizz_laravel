@@ -15,10 +15,10 @@ class QuickPlayQuestionsSeederTest extends TestCase
     {
         Storage::fake('public');
         $this->artisan('db:seed', ['--force' => true])->assertExitCode(0);
-        $this->assertSame(200, Question::query()->whereNull('level_id')->where('is_active', true)->count());
+        $this->assertSame(600, Question::query()->whereNull('level_id')->where('is_active', true)->count());
         $this->assertDatabaseHas('categories', ['slug' => 'geographie', 'name' => 'Géographie', 'is_active' => true]);
 
         $this->artisan('db:seed', ['--force' => true])->assertExitCode(0);
-        $this->assertSame(200, Question::query()->whereNull('level_id')->withoutLogos()->count());
+        $this->assertSame(600, Question::query()->whereNull('level_id')->withoutLogos()->count());
     }
 }

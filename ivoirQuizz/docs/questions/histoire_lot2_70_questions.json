@@ -1,0 +1,1962 @@
+[
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "En quelle année le PDCI a-t-il été fondé ?",
+        "options": [
+            {
+                "text": "1960",
+                "correct": false
+            },
+            {
+                "text": "1944",
+                "correct": false
+            },
+            {
+                "text": "1946",
+                "correct": true
+            },
+            {
+                "text": "1958",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Parti démocratique de Côte d’Ivoire a été fondé en avril 1946 autour de Félix Houphouët-Boigny.",
+        "hint": "L’année de la loi abolissant le travail forcé.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville le Rassemblement démocratique africain (RDA) est-il né en 1946 ?",
+        "options": [
+            {
+                "text": "Conakry",
+                "correct": false
+            },
+            {
+                "text": "Bamako",
+                "correct": true
+            },
+            {
+                "text": "Abidjan",
+                "correct": false
+            },
+            {
+                "text": "Dakar",
+                "correct": false
+            }
+        ],
+        "explanation": "Le RDA a été fondé au congrès de Bamako en octobre 1946 et présidé par Houphouët-Boigny.",
+        "hint": "Aujourd’hui capitale du Mali.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle organisation Houphouët-Boigny a-t-il fondée en 1944 pour défendre les planteurs africains ?",
+        "options": [
+            {
+                "text": "Le Syndicat agricole africain",
+                "correct": true
+            },
+            {
+                "text": "La CIDT",
+                "correct": false
+            },
+            {
+                "text": "L’ANADER",
+                "correct": false
+            },
+            {
+                "text": "Le Conseil du Café-Cacao",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Syndicat agricole africain réclamait l’égalité de traitement entre planteurs africains et colons.",
+        "hint": "C’est un syndicat.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Qui a succédé à Félix Houphouët-Boigny à la tête de l’État en décembre 1993 ?",
+        "options": [
+            {
+                "text": "Robert Guéï",
+                "correct": false
+            },
+            {
+                "text": "Alassane Ouattara",
+                "correct": false
+            },
+            {
+                "text": "Laurent Gbagbo",
+                "correct": false
+            },
+            {
+                "text": "Henri Konan Bédié",
+                "correct": true
+            }
+        ],
+        "explanation": "Président de l’Assemblée nationale, Henri Konan Bédié a assuré la succession prévue par la Constitution.",
+        "hint": "Il présidait l’Assemblée nationale.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel militaire a dirigé la Côte d’Ivoire après le coup d’État de décembre 1999 ?",
+        "options": [
+            {
+                "text": "Philippe Mangou",
+                "correct": false
+            },
+            {
+                "text": "Robert Guéï",
+                "correct": true
+            },
+            {
+                "text": "Mathias Doué",
+                "correct": false
+            },
+            {
+                "text": "Seydou Diarra",
+                "correct": false
+            }
+        ],
+        "explanation": "Le général Robert Guéï a pris le pouvoir le 24 décembre 1999 et l’a gardé jusqu’à la présidentielle d’octobre 2000.",
+        "hint": "Il était général.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "En quelle année Laurent Gbagbo est-il devenu président de la République ?",
+        "options": [
+            {
+                "text": "2002",
+                "correct": false
+            },
+            {
+                "text": "2005",
+                "correct": false
+            },
+            {
+                "text": "2000",
+                "correct": true
+            },
+            {
+                "text": "1995",
+                "correct": false
+            }
+        ],
+        "explanation": "Laurent Gbagbo a été investi en octobre 2000.",
+        "hint": "Le début du nouveau millénaire.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Lors de quelle présidentielle Alassane Ouattara a-t-il été élu pour la première fois ?",
+        "options": [
+            {
+                "text": "2000",
+                "correct": false
+            },
+            {
+                "text": "2005",
+                "correct": false
+            },
+            {
+                "text": "2010",
+                "correct": true
+            },
+            {
+                "text": "2015",
+                "correct": false
+            }
+        ],
+        "explanation": "Alassane Ouattara a remporté le second tour de novembre 2010, puis a été réélu à plusieurs reprises.",
+        "hint": "Dix ans après l’élection de Laurent Gbagbo.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année le multipartisme a-t-il été rétabli en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "1990",
+                "correct": true
+            },
+            {
+                "text": "1980",
+                "correct": false
+            },
+            {
+                "text": "2000",
+                "correct": false
+            },
+            {
+                "text": "1993",
+                "correct": false
+            }
+        ],
+        "explanation": "En 1990, l’ouverture politique a permis la première présidentielle avec plusieurs candidats.",
+        "hint": "Trois ans avant la mort du premier président.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel candidat a affronté Houphouët-Boigny à la présidentielle pluraliste de 1990 ?",
+        "options": [
+            {
+                "text": "Henri Konan Bédié",
+                "correct": false
+            },
+            {
+                "text": "Laurent Gbagbo",
+                "correct": true
+            },
+            {
+                "text": "Francis Wodié",
+                "correct": false
+            },
+            {
+                "text": "Alassane Ouattara",
+                "correct": false
+            }
+        ],
+        "explanation": "Leader du FPI, Laurent Gbagbo a été le premier candidat d’opposition à une présidentielle ivoirienne.",
+        "hint": "Il deviendra président dix ans plus tard.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Qui a été le premier Premier ministre ivoirien, nommé en 1990 ?",
+        "options": [
+            {
+                "text": "Seydou Diarra",
+                "correct": false
+            },
+            {
+                "text": "Charles Konan Banny",
+                "correct": false
+            },
+            {
+                "text": "Daniel Kablan Duncan",
+                "correct": false
+            },
+            {
+                "text": "Alassane Ouattara",
+                "correct": true
+            }
+        ],
+        "explanation": "Le poste de Premier ministre a été créé en 1990 et confié à Alassane Ouattara.",
+        "hint": "Il deviendra président en 2010.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Selon la tradition, quelle reine a conduit les Baoulé jusqu’en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Amina de Zaria",
+                "correct": false
+            },
+            {
+                "text": "Yaa Asantewaa",
+                "correct": false
+            },
+            {
+                "text": "Nzinga",
+                "correct": false
+            },
+            {
+                "text": "Abla Pokou",
+                "correct": true
+            }
+        ],
+        "explanation": "D’après la légende, la reine Abla Pokou a mené son peuple depuis le royaume ashanti au XVIIIe siècle.",
+        "hint": "Une reine akan venue de l’Est.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Selon la légende baoulé, quel fleuve la reine Pokou a-t-elle dû traverser ?",
+        "options": [
+            {
+                "text": "Le Sassandra",
+                "correct": false
+            },
+            {
+                "text": "La Comoé",
+                "correct": true
+            },
+            {
+                "text": "Le Cavally",
+                "correct": false
+            },
+            {
+                "text": "Le Bandama",
+                "correct": false
+            }
+        ],
+        "explanation": "La légende raconte que Pokou sacrifia son fils pour traverser la Comoé ; « ba ouli » signifierait « l’enfant est mort ».",
+        "hint": "C’est le plus long fleuve du pays.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "De quelle région viennent les peuples akan installés en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Du Nigeria actuel",
+                "correct": false
+            },
+            {
+                "text": "De la Guinée actuelle",
+                "correct": false
+            },
+            {
+                "text": "Du Mali actuel",
+                "correct": false
+            },
+            {
+                "text": "Du Ghana actuel",
+                "correct": true
+            }
+        ],
+        "explanation": "Les migrations akan venues de l’Est ont peuplé le Sud-Est et le Centre ivoiriens aux XVIIe et XVIIIe siècles.",
+        "hint": "Le pays voisin à l’est.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est la capitale du royaume agni de l’Indénié ?",
+        "options": [
+            {
+                "text": "Aboisso",
+                "correct": false
+            },
+            {
+                "text": "Bondoukou",
+                "correct": false
+            },
+            {
+                "text": "Krindjabo",
+                "correct": false
+            },
+            {
+                "text": "Abengourou",
+                "correct": true
+            }
+        ],
+        "explanation": "Le royaume de l’Indénié, dans l’Est, a son siège à Abengourou.",
+        "hint": "Grande ville de l’Est, proche du Ghana.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle localité est la capitale du royaume agni du Sanwi ?",
+        "options": [
+            {
+                "text": "Krindjabo",
+                "correct": true
+            },
+            {
+                "text": "Adiaké",
+                "correct": false
+            },
+            {
+                "text": "Assinie",
+                "correct": false
+            },
+            {
+                "text": "Abengourou",
+                "correct": false
+            }
+        ],
+        "explanation": "Le royaume du Sanwi, dans le Sud-Est, est établi à Krindjabo.",
+        "hint": "Elle se trouve près d’Aboisso.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle ville était la capitale de l’ancien royaume malinké du Kabadougou ?",
+        "options": [
+            {
+                "text": "Boundiali",
+                "correct": false
+            },
+            {
+                "text": "Séguéla",
+                "correct": false
+            },
+            {
+                "text": "Odienné",
+                "correct": true
+            },
+            {
+                "text": "Touba",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Kabadougou, fondé au XIXe siècle par Vakaba Touré, avait Odienné pour capitale.",
+        "hint": "Ville du Nord-Ouest.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Chez les Akan, quel objet symbolise le pouvoir du roi ?",
+        "options": [
+            {
+                "text": "Le siège royal",
+                "correct": true
+            },
+            {
+                "text": "Le collier de cauris",
+                "correct": false
+            },
+            {
+                "text": "Le masque sacré",
+                "correct": false
+            },
+            {
+                "text": "La pirogue d’apparat",
+                "correct": false
+            }
+        ],
+        "explanation": "Le siège, ou bia, incarne l’autorité et l’âme du royaume chez les Akan.",
+        "hint": "On s’y assoit.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel mode de filiation pratiquent traditionnellement les Akan ?",
+        "options": [
+            {
+                "text": "Aucune règle",
+                "correct": false
+            },
+            {
+                "text": "Matrilinéaire",
+                "correct": true
+            },
+            {
+                "text": "Bilinéaire",
+                "correct": false
+            },
+            {
+                "text": "Patrilinéaire",
+                "correct": false
+            }
+        ],
+        "explanation": "Chez les Akan, l’héritage et le pouvoir se transmettent par la lignée de la mère.",
+        "hint": "Pensez à la mère.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel mode de filiation pratiquent traditionnellement les peuples krou ?",
+        "options": [
+            {
+                "text": "Bilinéaire",
+                "correct": false
+            },
+            {
+                "text": "Patrilinéaire",
+                "correct": true
+            },
+            {
+                "text": "Aucune règle",
+                "correct": false
+            },
+            {
+                "text": "Matrilinéaire",
+                "correct": false
+            }
+        ],
+        "explanation": "Chez les Krou, comme les Bété ou les Wè, la filiation passe par le père.",
+        "hint": "Contrairement aux Akan.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Sur quoi repose l’organisation politique traditionnelle des peuples lagunaires ?",
+        "options": [
+            {
+                "text": "Un empereur",
+                "correct": false
+            },
+            {
+                "text": "Un conseil religieux",
+                "correct": false
+            },
+            {
+                "text": "Un roi tout-puissant",
+                "correct": false
+            },
+            {
+                "text": "Les classes d’âge",
+                "correct": true
+            }
+        ],
+        "explanation": "Chez les Ébrié, Attié ou Adjoukrou, les hommes sont regroupés en générations qui exercent tour à tour les responsabilités.",
+        "hint": "Tout dépend de la génération.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quelle fête marque traditionnellement le nouvel an chez les Akan ?",
+        "options": [
+            {
+                "text": "Le Bagnon",
+                "correct": false
+            },
+            {
+                "text": "Le Paquinou",
+                "correct": false
+            },
+            {
+                "text": "Le Dipri",
+                "correct": false
+            },
+            {
+                "text": "La fête des ignames",
+                "correct": true
+            }
+        ],
+        "explanation": "La fête des ignames célèbre la nouvelle récolte et ouvre la nouvelle année.",
+        "hint": "C’est un tubercule.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année Samory Touré a-t-il été capturé par l’armée française ?",
+        "options": [
+            {
+                "text": "1898",
+                "correct": true
+            },
+            {
+                "text": "1885",
+                "correct": false
+            },
+            {
+                "text": "1910",
+                "correct": false
+            },
+            {
+                "text": "1893",
+                "correct": false
+            }
+        ],
+        "explanation": "Samory a été capturé en septembre 1898 à Guélémou, dans l’Ouest ivoirien.",
+        "hint": "Deux ans avant 1900.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quel pays Samory Touré est-il mort en exil ?",
+        "options": [
+            {
+                "text": "L’Algérie",
+                "correct": false
+            },
+            {
+                "text": "Le Sénégal",
+                "correct": false
+            },
+            {
+                "text": "Le Gabon",
+                "correct": true
+            },
+            {
+                "text": "La Martinique",
+                "correct": false
+            }
+        ],
+        "explanation": "Déporté par les Français, Samory est mort en 1900 au Gabon.",
+        "hint": "Pays d’Afrique centrale.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville du Nord ivoirien Samory Touré a-t-il détruite en 1897 ?",
+        "options": [
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Bouna",
+                "correct": false
+            },
+            {
+                "text": "Kong",
+                "correct": true
+            },
+            {
+                "text": "Odienné",
+                "correct": false
+            }
+        ],
+        "explanation": "Samory a rasé Kong en 1897, mettant fin à la puissance de cette cité commerçante.",
+        "hint": "Elle a donné son nom à un ancien royaume.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Qui a fondé l’empire de Kong au début du XVIIIe siècle ?",
+        "options": [
+            {
+                "text": "Soundiata Keïta",
+                "correct": false
+            },
+            {
+                "text": "Samory Touré",
+                "correct": false
+            },
+            {
+                "text": "Sékou Ouattara",
+                "correct": true
+            },
+            {
+                "text": "Vakaba Touré",
+                "correct": false
+            }
+        ],
+        "explanation": "Sékou Ouattara a fait de Kong un grand État dioula commerçant vers 1710.",
+        "hint": "Son nom de famille est très répandu dans le Nord.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel explorateur français a atteint Kong en 1888 ?",
+        "options": [
+            {
+                "text": "René Caillié",
+                "correct": false
+            },
+            {
+                "text": "Pierre Savorgnan de Brazza",
+                "correct": false
+            },
+            {
+                "text": "Paul Soleillet",
+                "correct": false
+            },
+            {
+                "text": "Louis-Gustave Binger",
+                "correct": true
+            }
+        ],
+        "explanation": "Binger a traversé la boucle du Niger et atteint Kong en 1888 avant de rejoindre la côte.",
+        "hint": "Il deviendra le premier gouverneur de la colonie.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Qui a été le premier gouverneur de la colonie de Côte d’Ivoire en 1893 ?",
+        "options": [
+            {
+                "text": "Gabriel Angoulvant",
+                "correct": false
+            },
+            {
+                "text": "Louis-Gustave Binger",
+                "correct": true
+            },
+            {
+                "text": "Marcel Treich-Laplène",
+                "correct": false
+            },
+            {
+                "text": "Louis Faidherbe",
+                "correct": false
+            }
+        ],
+        "explanation": "L’explorateur Binger est devenu le premier gouverneur ; Bingerville porte son nom.",
+        "hint": "Une ancienne capitale porte son nom.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel gouverneur a mené la conquête militaire de l’intérieur ivoirien entre 1908 et 1915 ?",
+        "options": [
+            {
+                "text": "Louis-Gustave Binger",
+                "correct": false
+            },
+            {
+                "text": "Gabriel Angoulvant",
+                "correct": true
+            },
+            {
+                "text": "Louis Faidherbe",
+                "correct": false
+            },
+            {
+                "text": "Félix Éboué",
+                "correct": false
+            }
+        ],
+        "explanation": "Le gouverneur Angoulvant a imposé l’autorité coloniale par la force, avec de lourdes répressions.",
+        "hint": "Son nom commence par A.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "La commune de Treichville porte le nom de quel administrateur colonial ?",
+        "options": [
+            {
+                "text": "Louis Faidherbe",
+                "correct": false
+            },
+            {
+                "text": "Louis-Gustave Binger",
+                "correct": false
+            },
+            {
+                "text": "Gabriel Angoulvant",
+                "correct": false
+            },
+            {
+                "text": "Marcel Treich-Laplène",
+                "correct": true
+            }
+        ],
+        "explanation": "Treich-Laplène a signé dans les années 1880 des traités avec les royaumes de l’Est avant de mourir en 1890.",
+        "hint": "Son nom est dans celui de la commune.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Pourquoi la capitale coloniale a-t-elle quitté Grand-Bassam pour Bingerville ?",
+        "options": [
+            {
+                "text": "Une épidémie de fièvre jaune",
+                "correct": true
+            },
+            {
+                "text": "Un raz-de-marée",
+                "correct": false
+            },
+            {
+                "text": "Un grand incendie",
+                "correct": false
+            },
+            {
+                "text": "Une guerre locale",
+                "correct": false
+            }
+        ],
+        "explanation": "L’épidémie de fièvre jaune de 1899 a poussé l’administration à s’installer sur les hauteurs de Bingerville.",
+        "hint": "Une maladie transmise par les moustiques.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année la Côte d’Ivoire est-elle devenue une république au sein de la Communauté française ?",
+        "options": [
+            {
+                "text": "1956",
+                "correct": false
+            },
+            {
+                "text": "1960",
+                "correct": false
+            },
+            {
+                "text": "1958",
+                "correct": true
+            },
+            {
+                "text": "1946",
+                "correct": false
+            }
+        ],
+        "explanation": "La République de Côte d’Ivoire a été proclamée le 4 décembre 1958, avant l’indépendance de 1960.",
+        "hint": "Deux ans avant l’indépendance.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle loi de 1956 a donné une large autonomie aux territoires africains ?",
+        "options": [
+            {
+                "text": "La loi Houphouët-Boigny",
+                "correct": false
+            },
+            {
+                "text": "La loi Lamine Guèye",
+                "correct": false
+            },
+            {
+                "text": "La loi-cadre Defferre",
+                "correct": true
+            },
+            {
+                "text": "Le Code de l’indigénat",
+                "correct": false
+            }
+        ],
+        "explanation": "Préparée avec Houphouët-Boigny, la loi-cadre Defferre a créé des gouvernements locaux élus.",
+        "hint": "Elle porte le nom d’un ministre français.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle loi de 1946 a accordé la citoyenneté française aux habitants des colonies ?",
+        "options": [
+            {
+                "text": "La loi Houphouët-Boigny",
+                "correct": false
+            },
+            {
+                "text": "Le Code de l’indigénat",
+                "correct": false
+            },
+            {
+                "text": "La loi Lamine Guèye",
+                "correct": true
+            },
+            {
+                "text": "La loi-cadre Defferre",
+                "correct": false
+            }
+        ],
+        "explanation": "Votée le 7 mai 1946, la loi Lamine Guèye porte le nom d’un député sénégalais.",
+        "hint": "Elle porte le nom d’un député sénégalais.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En 1949, vers quelle ville des femmes ont-elles marché pour réclamer la libération de militants du RDA ?",
+        "options": [
+            {
+                "text": "Grand-Bassam",
+                "correct": true
+            },
+            {
+                "text": "Daloa",
+                "correct": false
+            },
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Bouaké",
+                "correct": false
+            }
+        ],
+        "explanation": "En décembre 1949, des femmes ont marché sur la prison de Grand-Bassam où étaient détenus des dirigeants du RDA.",
+        "hint": "Première capitale coloniale.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "En 1950, de quel parti français le RDA s’est-il désapparenté ?",
+        "options": [
+            {
+                "text": "Le Parti communiste français",
+                "correct": true
+            },
+            {
+                "text": "Le MRP",
+                "correct": false
+            },
+            {
+                "text": "Le RPF",
+                "correct": false
+            },
+            {
+                "text": "La SFIO",
+                "correct": false
+            }
+        ],
+        "explanation": "Après une période de répression, Houphouët-Boigny a rompu l’alliance parlementaire avec les communistes.",
+        "hint": "Un parti de gauche.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Entre 1932 et 1947, une grande partie de quel territoire a été rattachée à la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le Dahomey",
+                "correct": false
+            },
+            {
+                "text": "Le Soudan français",
+                "correct": false
+            },
+            {
+                "text": "La Haute-Volta",
+                "correct": true
+            },
+            {
+                "text": "La Guinée",
+                "correct": false
+            }
+        ],
+        "explanation": "La Haute-Volta, actuel Burkina Faso, a été partagée entre ses voisins puis reconstituée en 1947.",
+        "hint": "L’actuel Burkina Faso.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelait-on les soldats africains de l’armée coloniale française, recrutés aussi en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Les légionnaires",
+                "correct": false
+            },
+            {
+                "text": "Les tirailleurs sénégalais",
+                "correct": true
+            },
+            {
+                "text": "Les zouaves",
+                "correct": false
+            },
+            {
+                "text": "Les spahis",
+                "correct": false
+            }
+        ],
+        "explanation": "Malgré leur nom, ces tirailleurs venaient de toute l’AOF, dont la Côte d’Ivoire.",
+        "hint": "Leur nom évoque un autre pays.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel ensemble régional a été créé en 1959 par la Côte d’Ivoire, la Haute-Volta, le Niger et le Dahomey ?",
+        "options": [
+            {
+                "text": "L’UEMOA",
+                "correct": false
+            },
+            {
+                "text": "La CEDEAO",
+                "correct": false
+            },
+            {
+                "text": "La Fédération du Mali",
+                "correct": false
+            },
+            {
+                "text": "Le Conseil de l’Entente",
+                "correct": true
+            }
+        ],
+        "explanation": "Le Conseil de l’Entente, lancé à l’initiative d’Houphouët-Boigny, a été fondé à Abidjan en 1959.",
+        "hint": "Son nom évoque la bonne entente.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel territoire de l’AOF a été le seul à voter « non » au référendum de 1958 ?",
+        "options": [
+            {
+                "text": "La Guinée",
+                "correct": true
+            },
+            {
+                "text": "Le Sénégal",
+                "correct": false
+            },
+            {
+                "text": "Le Niger",
+                "correct": false
+            },
+            {
+                "text": "La Côte d’Ivoire",
+                "correct": false
+            }
+        ],
+        "explanation": "Sous Sékou Touré, la Guinée a refusé la Communauté et est devenue indépendante dès 1958.",
+        "hint": "Son président était Sékou Touré.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année le Ghana voisin est-il devenu indépendant ?",
+        "options": [
+            {
+                "text": "1960",
+                "correct": false
+            },
+            {
+                "text": "1962",
+                "correct": false
+            },
+            {
+                "text": "1957",
+                "correct": true
+            },
+            {
+                "text": "1958",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Ghana de Kwame Nkrumah a été l’un des premiers pays d’Afrique subsaharienne à obtenir l’indépendance.",
+        "hint": "Trois ans avant la Côte d’Ivoire.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année la Côte d’Ivoire est-elle devenue membre de l’ONU ?",
+        "options": [
+            {
+                "text": "1958",
+                "correct": false
+            },
+            {
+                "text": "1963",
+                "correct": false
+            },
+            {
+                "text": "1945",
+                "correct": false
+            },
+            {
+                "text": "1960",
+                "correct": true
+            }
+        ],
+        "explanation": "La Côte d’Ivoire a été admise aux Nations unies en septembre 1960, quelques semaines après son indépendance.",
+        "hint": "L’année de l’indépendance.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année l’OUA a-t-elle été fondée, avec la Côte d’Ivoire parmi ses membres ?",
+        "options": [
+            {
+                "text": "1957",
+                "correct": false
+            },
+            {
+                "text": "1963",
+                "correct": true
+            },
+            {
+                "text": "1960",
+                "correct": false
+            },
+            {
+                "text": "1975",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Organisation de l’unité africaine a été créée à Addis-Abeba le 25 mai 1963.",
+        "hint": "Trois ans après les indépendances.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année l’Union africaine a-t-elle remplacé l’OUA ?",
+        "options": [
+            {
+                "text": "2010",
+                "correct": false
+            },
+            {
+                "text": "1994",
+                "correct": false
+            },
+            {
+                "text": "2002",
+                "correct": true
+            },
+            {
+                "text": "1999",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Union africaine a été lancée à Durban en juillet 2002.",
+        "hint": "Au tout début des années 2000.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année la Constitution de la IIIe République ivoirienne a-t-elle été adoptée ?",
+        "options": [
+            {
+                "text": "2000",
+                "correct": false
+            },
+            {
+                "text": "2010",
+                "correct": false
+            },
+            {
+                "text": "2020",
+                "correct": false
+            },
+            {
+                "text": "2016",
+                "correct": true
+            }
+        ],
+        "explanation": "Adoptée par référendum en octobre 2016, elle a ouvert la IIIe République.",
+        "hint": "Quatre ans avant 2020.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle chambre du Parlement la Constitution de 2016 a-t-elle créée ?",
+        "options": [
+            {
+                "text": "Le Conseil économique et social",
+                "correct": false
+            },
+            {
+                "text": "La Haute Cour de justice",
+                "correct": false
+            },
+            {
+                "text": "L’Assemblée nationale",
+                "correct": false
+            },
+            {
+                "text": "Le Sénat",
+                "correct": true
+            }
+        ],
+        "explanation": "Le Sénat a été installé en 2018 et forme le Parlement avec l’Assemblée nationale.",
+        "hint": "Ses membres sont les sénateurs.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Qui a été le premier vice-président de la Côte d’Ivoire, nommé en 2017 ?",
+        "options": [
+            {
+                "text": "Amadou Gon Coulibaly",
+                "correct": false
+            },
+            {
+                "text": "Daniel Kablan Duncan",
+                "correct": true
+            },
+            {
+                "text": "Patrick Achi",
+                "correct": false
+            },
+            {
+                "text": "Guillaume Soro",
+                "correct": false
+            }
+        ],
+        "explanation": "Le poste de vice-président, créé en 2016, a d’abord été confié à Daniel Kablan Duncan.",
+        "hint": "Il avait été Premier ministre.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quel pays ont été signés en 2003 les accords de Linas-Marcoussis sur la crise ivoirienne ?",
+        "options": [
+            {
+                "text": "Le Burkina Faso",
+                "correct": false
+            },
+            {
+                "text": "Le Ghana",
+                "correct": false
+            },
+            {
+                "text": "La France",
+                "correct": true
+            },
+            {
+                "text": "L’Afrique du Sud",
+                "correct": false
+            }
+        ],
+        "explanation": "Les accords de Linas-Marcoussis ont été conclus en janvier 2003 près de Paris.",
+        "hint": "Près de Paris.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville a été signé en 2007 l’accord politique entre les acteurs de la crise ivoirienne ?",
+        "options": [
+            {
+                "text": "Pretoria",
+                "correct": false
+            },
+            {
+                "text": "Accra",
+                "correct": false
+            },
+            {
+                "text": "Lomé",
+                "correct": false
+            },
+            {
+                "text": "Ouagadougou",
+                "correct": true
+            }
+        ],
+        "explanation": "L’Accord politique de Ouagadougou a été signé en mars 2007 sous médiation burkinabè.",
+        "hint": "Capitale du Burkina Faso.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment s’appelait l’opération de l’ONU déployée en Côte d’Ivoire de 2004 à 2017 ?",
+        "options": [
+            {
+                "text": "La MINUAD",
+                "correct": false
+            },
+            {
+                "text": "L’ONUCI",
+                "correct": true
+            },
+            {
+                "text": "La MONUSCO",
+                "correct": false
+            },
+            {
+                "text": "La MINUSMA",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Opération des Nations unies en Côte d’Ivoire a accompagné la sortie de crise jusqu’en 2017.",
+        "hint": "Son sigle contient « CI ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle force militaire française était déployée en Côte d’Ivoire à partir de 2002 ?",
+        "options": [
+            {
+                "text": "La force Licorne",
+                "correct": true
+            },
+            {
+                "text": "L’opération Barkhane",
+                "correct": false
+            },
+            {
+                "text": "L’opération Sangaris",
+                "correct": false
+            },
+            {
+                "text": "L’opération Serval",
+                "correct": false
+            }
+        ],
+        "explanation": "La force Licorne a été remplacée en 2015 par les Forces françaises en Côte d’Ivoire.",
+        "hint": "Elle porte le nom d’un animal légendaire.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel organe militaire a pris le pouvoir en décembre 1999 ?",
+        "options": [
+            {
+                "text": "Le Conseil de l’Entente",
+                "correct": false
+            },
+            {
+                "text": "Le Comité national de salut public",
+                "correct": true
+            },
+            {
+                "text": "Le Front populaire ivoirien",
+                "correct": false
+            },
+            {
+                "text": "La Commission électorale indépendante",
+                "correct": false
+            }
+        ],
+        "explanation": "Le CNSP, dirigé par le général Guéï, a gouverné jusqu’à la présidentielle d’octobre 2000.",
+        "hint": "Son sigle est CNSP.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Qui a fondé l’empire du Mali ?",
+        "options": [
+            {
+                "text": "Kankou Moussa",
+                "correct": false
+            },
+            {
+                "text": "Sonni Ali Ber",
+                "correct": false
+            },
+            {
+                "text": "Samory Touré",
+                "correct": false
+            },
+            {
+                "text": "Soundiata Keïta",
+                "correct": true
+            }
+        ],
+        "explanation": "Soundiata Keïta a fondé l’empire du Mali au XIIIe siècle après sa victoire sur le Sosso.",
+        "hint": "Son épopée est chantée par les griots.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle bataille a opposé Soundiata Keïta à Soumaoro Kanté vers 1235 ?",
+        "options": [
+            {
+                "text": "La bataille de Kirina",
+                "correct": true
+            },
+            {
+                "text": "La bataille de Kong",
+                "correct": false
+            },
+            {
+                "text": "La bataille de Ségou",
+                "correct": false
+            },
+            {
+                "text": "La bataille de Tondibi",
+                "correct": false
+            }
+        ],
+        "explanation": "À Kirina, Soundiata a vaincu le roi du Sosso et posé les bases de l’empire du Mali.",
+        "hint": "Son nom commence par K.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel titre portait l’empereur du Mali ?",
+        "options": [
+            {
+                "text": "Askia",
+                "correct": false
+            },
+            {
+                "text": "Kaya Magan",
+                "correct": false
+            },
+            {
+                "text": "Mansa",
+                "correct": true
+            },
+            {
+                "text": "Almamy",
+                "correct": false
+            }
+        ],
+        "explanation": "Le mansa était le souverain de l’empire ; le plus célèbre est Kankou Moussa.",
+        "hint": "Kankou Moussa portait ce titre.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel empereur du Mali est célèbre pour son pèlerinage à La Mecque en 1324 ?",
+        "options": [
+            {
+                "text": "Soundiata Keïta",
+                "correct": false
+            },
+            {
+                "text": "Kankou Moussa",
+                "correct": true
+            },
+            {
+                "text": "Sonni Ali Ber",
+                "correct": false
+            },
+            {
+                "text": "Askia Mohammed",
+                "correct": false
+            }
+        ],
+        "explanation": "Kankou Moussa a impressionné l’Égypte et l’Arabie par l’or qu’il a distribué en chemin.",
+        "hint": "Il est réputé pour sa richesse en or.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle était la capitale de l’empire songhaï ?",
+        "options": [
+            {
+                "text": "Koumbi Saleh",
+                "correct": false
+            },
+            {
+                "text": "Niani",
+                "correct": false
+            },
+            {
+                "text": "Tombouctou",
+                "correct": false
+            },
+            {
+                "text": "Gao",
+                "correct": true
+            }
+        ],
+        "explanation": "Gao, sur le Niger, était le cœur politique de l’empire songhaï.",
+        "hint": "Ville au bord du fleuve Niger.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle était la capitale de l’empire du Ghana ?",
+        "options": [
+            {
+                "text": "Gao",
+                "correct": false
+            },
+            {
+                "text": "Niani",
+                "correct": false
+            },
+            {
+                "text": "Djenné",
+                "correct": false
+            },
+            {
+                "text": "Koumbi Saleh",
+                "correct": true
+            }
+        ],
+        "explanation": "L’empire du Ghana avait sa capitale à Koumbi Saleh, dans l’actuelle Mauritanie.",
+        "hint": "Elle se trouve dans l’actuelle Mauritanie.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel royaume a fait tomber l’empire songhaï en 1591 ?",
+        "options": [
+            {
+                "text": "Le royaume ashanti",
+                "correct": false
+            },
+            {
+                "text": "L’empire du Mali",
+                "correct": false
+            },
+            {
+                "text": "Le Maroc",
+                "correct": true
+            },
+            {
+                "text": "L’empire peul du Macina",
+                "correct": false
+            }
+        ],
+        "explanation": "L’armée marocaine, équipée d’armes à feu, a vaincu les Songhaï à Tondibi en 1591.",
+        "hint": "Un royaume d’Afrique du Nord.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville était la capitale du royaume ashanti ?",
+        "options": [
+            {
+                "text": "Kong",
+                "correct": false
+            },
+            {
+                "text": "Koumassi",
+                "correct": true
+            },
+            {
+                "text": "Accra",
+                "correct": false
+            },
+            {
+                "text": "Abomey",
+                "correct": false
+            }
+        ],
+        "explanation": "Koumassi, dans l’actuel Ghana, était le siège de l’Asantehene, le roi des Ashanti.",
+        "hint": "Deuxième ville du Ghana actuel.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel roi du Dahomey a résisté à la conquête française ?",
+        "options": [
+            {
+                "text": "Béhanzin",
+                "correct": true
+            },
+            {
+                "text": "Ghézo",
+                "correct": false
+            },
+            {
+                "text": "Lat Dior",
+                "correct": false
+            },
+            {
+                "text": "Samory Touré",
+                "correct": false
+            }
+        ],
+        "explanation": "Béhanzin a combattu les Français jusqu’à sa reddition en 1894 puis a été exilé.",
+        "hint": "Son nom commence par B.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel est l’ancien nom du Burkina Faso ?",
+        "options": [
+            {
+                "text": "L’Oubangui-Chari",
+                "correct": false
+            },
+            {
+                "text": "Le Soudan français",
+                "correct": false
+            },
+            {
+                "text": "La Haute-Volta",
+                "correct": true
+            },
+            {
+                "text": "Le Dahomey",
+                "correct": false
+            }
+        ],
+        "explanation": "Le pays a pris le nom de Burkina Faso en 1984.",
+        "hint": "Il évoque un fleuve.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel est l’ancien nom du Bénin ?",
+        "options": [
+            {
+                "text": "Le Dahomey",
+                "correct": true
+            },
+            {
+                "text": "Le Soudan français",
+                "correct": false
+            },
+            {
+                "text": "La Haute-Volta",
+                "correct": false
+            },
+            {
+                "text": "Le Moyen-Congo",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Dahomey est devenu la République populaire du Bénin en 1975.",
+        "hint": "C’était aussi le nom d’un royaume.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel nom portait le Mali à l’époque coloniale ?",
+        "options": [
+            {
+                "text": "Le Soudan français",
+                "correct": true
+            },
+            {
+                "text": "La Haute-Volta",
+                "correct": false
+            },
+            {
+                "text": "La Mauritanie",
+                "correct": false
+            },
+            {
+                "text": "Le Dahomey",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Soudan français est devenu la République du Mali en 1960.",
+        "hint": "À ne pas confondre avec le Soudan d’Afrique de l’Est.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville était la capitale de l’AOF à partir de 1902 ?",
+        "options": [
+            {
+                "text": "Bamako",
+                "correct": false
+            },
+            {
+                "text": "Dakar",
+                "correct": true
+            },
+            {
+                "text": "Conakry",
+                "correct": false
+            },
+            {
+                "text": "Abidjan",
+                "correct": false
+            }
+        ],
+        "explanation": "Dakar a remplacé Saint-Louis comme siège du gouvernement général de l’AOF.",
+        "hint": "Capitale du Sénégal actuel.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Combien de territoires composaient l’AOF ?",
+        "options": [
+            {
+                "text": "Six",
+                "correct": false
+            },
+            {
+                "text": "Huit",
+                "correct": true
+            },
+            {
+                "text": "Douze",
+                "correct": false
+            },
+            {
+                "text": "Cinq",
+                "correct": false
+            }
+        ],
+        "explanation": "L’AOF réunissait la Côte d’Ivoire, le Sénégal, le Soudan, la Guinée, la Mauritanie, le Niger, le Dahomey et la Haute-Volta.",
+        "hint": "Plus de cinq, moins de dix.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel est l’ancien nom de la République démocratique du Congo ?",
+        "options": [
+            {
+                "text": "Le Dahomey",
+                "correct": false
+            },
+            {
+                "text": "L’Oubangui-Chari",
+                "correct": false
+            },
+            {
+                "text": "Le Moyen-Congo",
+                "correct": false
+            },
+            {
+                "text": "Le Zaïre",
+                "correct": true
+            }
+        ],
+        "explanation": "Le pays s’est appelé Zaïre de 1971 à 1997.",
+        "hint": "C’était aussi le nom de son grand fleuve.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel est l’ancien nom de la Centrafrique ?",
+        "options": [
+            {
+                "text": "La Haute-Volta",
+                "correct": false
+            },
+            {
+                "text": "L’Oubangui-Chari",
+                "correct": true
+            },
+            {
+                "text": "Le Zaïre",
+                "correct": false
+            },
+            {
+                "text": "Le Moyen-Congo",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Oubangui-Chari est devenu la République centrafricaine en 1958.",
+        "hint": "Il associe deux rivières.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle était la capitale de l’Afrique-Équatoriale française (AEF) ?",
+        "options": [
+            {
+                "text": "Bangui",
+                "correct": false
+            },
+            {
+                "text": "Libreville",
+                "correct": false
+            },
+            {
+                "text": "Dakar",
+                "correct": false
+            },
+            {
+                "text": "Brazzaville",
+                "correct": true
+            }
+        ],
+        "explanation": "Brazzaville était le siège du gouvernement général de l’AEF.",
+        "hint": "Elle porte le nom d’un explorateur.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année la CEDEAO a-t-elle été créée ?",
+        "options": [
+            {
+                "text": "1963",
+                "correct": false
+            },
+            {
+                "text": "1994",
+                "correct": false
+            },
+            {
+                "text": "1960",
+                "correct": false
+            },
+            {
+                "text": "1975",
+                "correct": true
+            }
+        ],
+        "explanation": "La CEDEAO a été créée par le traité de Lagos le 28 mai 1975.",
+        "hint": "Le traité a été signé à Lagos.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "histoire",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année l’UEMOA a-t-elle été créée ?",
+        "options": [
+            {
+                "text": "2000",
+                "correct": false
+            },
+            {
+                "text": "1975",
+                "correct": false
+            },
+            {
+                "text": "1960",
+                "correct": false
+            },
+            {
+                "text": "1994",
+                "correct": true
+            }
+        ],
+        "explanation": "L’UEMOA a été fondée à Dakar en janvier 1994, l’année de la dévaluation du franc CFA.",
+        "hint": "L’année de la dévaluation du franc CFA.",
+        "points": 15,
+        "time_limit": 20
+    }
+]

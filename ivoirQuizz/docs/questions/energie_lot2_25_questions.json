@@ -1,0 +1,702 @@
+[
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel barrage hydroélectrique, mis en service en 1972, a créé la plus grande retenue du pays ?",
+        "options": [
+            {
+                "text": "Ayamé",
+                "correct": false
+            },
+            {
+                "text": "Kossou",
+                "correct": true
+            },
+            {
+                "text": "Taabo",
+                "correct": false
+            },
+            {
+                "text": "Buyo",
+                "correct": false
+            }
+        ],
+        "explanation": "Le barrage de Kossou a formé un très grand lac artificiel près de Yamoussoukro.",
+        "hint": "Proche de Yamoussoukro.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Sur quel fleuve se trouve le barrage de Kossou ?",
+        "options": [
+            {
+                "text": "La Comoé",
+                "correct": false
+            },
+            {
+                "text": "Le Cavally",
+                "correct": false
+            },
+            {
+                "text": "Le Sassandra",
+                "correct": false
+            },
+            {
+                "text": "Le Bandama",
+                "correct": true
+            }
+        ],
+        "explanation": "Le Bandama porte aussi le barrage de Taabo, en aval.",
+        "hint": "Il se jette à Grand-Lahou.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Sur quel fleuve a été construit le barrage de Soubré ?",
+        "options": [
+            {
+                "text": "La Comoé",
+                "correct": false
+            },
+            {
+                "text": "Le Sassandra",
+                "correct": true
+            },
+            {
+                "text": "Le Bandama",
+                "correct": false
+            },
+            {
+                "text": "Le Cavally",
+                "correct": false
+            }
+        ],
+        "explanation": "Le barrage de Soubré exploite les chutes du Sassandra.",
+        "hint": "Fleuve du Sud-Ouest.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année le barrage de Soubré a-t-il été inauguré ?",
+        "options": [
+            {
+                "text": "2017",
+                "correct": true
+            },
+            {
+                "text": "2005",
+                "correct": false
+            },
+            {
+                "text": "2022",
+                "correct": false
+            },
+            {
+                "text": "2010",
+                "correct": false
+            }
+        ],
+        "explanation": "Le barrage de Soubré a été inauguré en novembre 2017.",
+        "hint": "Dans la seconde moitié des années 2010.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle est la puissance du barrage de Soubré, le plus puissant du pays ?",
+        "options": [
+            {
+                "text": "2 500 MW",
+                "correct": false
+            },
+            {
+                "text": "50 MW",
+                "correct": false
+            },
+            {
+                "text": "1 000 MW",
+                "correct": false
+            },
+            {
+                "text": "275 MW",
+                "correct": true
+            }
+        ],
+        "explanation": "Avec 275 MW, Soubré est la plus grande centrale hydroélectrique ivoirienne.",
+        "hint": "Entre 200 et 300 MW.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Sur quel fleuve se trouve le barrage de Buyo ?",
+        "options": [
+            {
+                "text": "La Comoé",
+                "correct": false
+            },
+            {
+                "text": "La Bia",
+                "correct": false
+            },
+            {
+                "text": "Le Bandama",
+                "correct": false
+            },
+            {
+                "text": "Le Sassandra",
+                "correct": true
+            }
+        ],
+        "explanation": "Le barrage de Buyo est situé en amont de celui de Soubré.",
+        "hint": "Le même fleuve que Soubré.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Sur quelle rivière se trouvent les barrages d’Ayamé ?",
+        "options": [
+            {
+                "text": "La Bia",
+                "correct": true
+            },
+            {
+                "text": "Le Cavally",
+                "correct": false
+            },
+            {
+                "text": "Le Bandama",
+                "correct": false
+            },
+            {
+                "text": "La Comoé",
+                "correct": false
+            }
+        ],
+        "explanation": "Les barrages d’Ayamé, dans le Sud-Est, sont alimentés par la Bia.",
+        "hint": "Son nom compte trois lettres.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quels sont les plus anciens barrages hydroélectriques du pays ?",
+        "options": [
+            {
+                "text": "Ayamé 1 et 2",
+                "correct": true
+            },
+            {
+                "text": "Faé et Gribo",
+                "correct": false
+            },
+            {
+                "text": "Buyo et Soubré",
+                "correct": false
+            },
+            {
+                "text": "Kossou et Taabo",
+                "correct": false
+            }
+        ],
+        "explanation": "Ayamé 1 a été mis en service à la fin des années 1950.",
+        "hint": "Dans le Sud-Est.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Sur quel fleuve se trouve le barrage de Taabo ?",
+        "options": [
+            {
+                "text": "Le Bandama",
+                "correct": true
+            },
+            {
+                "text": "Le Sassandra",
+                "correct": false
+            },
+            {
+                "text": "La Comoé",
+                "correct": false
+            },
+            {
+                "text": "La Bia",
+                "correct": false
+            }
+        ],
+        "explanation": "Taabo est situé en aval de Kossou sur le Bandama.",
+        "hint": "Le même fleuve que Kossou.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quelle entreprise distribue l’électricité en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "La PETROCI",
+                "correct": false
+            },
+            {
+                "text": "La CIE",
+                "correct": true
+            },
+            {
+                "text": "La SODECI",
+                "correct": false
+            },
+            {
+                "text": "La SIR",
+                "correct": false
+            }
+        ],
+        "explanation": "La CIE assure la distribution de l’électricité dans tout le pays.",
+        "hint": "Son sigle contient « E » pour électricité.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle CIE ?",
+        "options": [
+            {
+                "text": "Compagnie internationale de l’énergie",
+                "correct": false
+            },
+            {
+                "text": "Centre ivoirien de l’environnement",
+                "correct": false
+            },
+            {
+                "text": "Comité ivoirien de l’électrification",
+                "correct": false
+            },
+            {
+                "text": "Compagnie ivoirienne d’électricité",
+                "correct": true
+            }
+        ],
+        "explanation": "La CIE gère la distribution et la facturation de l’électricité.",
+        "hint": "Elle concerne l’électricité.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle société d’État gère le patrimoine du secteur électrique ivoirien ?",
+        "options": [
+            {
+                "text": "La SODECI",
+                "correct": false
+            },
+            {
+                "text": "La SOTRA",
+                "correct": false
+            },
+            {
+                "text": "La SODEMI",
+                "correct": false
+            },
+            {
+                "text": "CI-Énergies",
+                "correct": true
+            }
+        ],
+        "explanation": "CI-Énergies pilote les investissements du secteur électrique pour le compte de l’État.",
+        "hint": "Son nom contient « Énergies ».",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel combustible utilisent principalement les centrales thermiques d’Azito et de Ciprel ?",
+        "options": [
+            {
+                "text": "Le gaz naturel",
+                "correct": true
+            },
+            {
+                "text": "Le bois",
+                "correct": false
+            },
+            {
+                "text": "Le charbon",
+                "correct": false
+            },
+            {
+                "text": "L’uranium",
+                "correct": false
+            }
+        ],
+        "explanation": "Ces centrales fonctionnent surtout au gaz naturel extrait au large des côtes.",
+        "hint": "Un gaz.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle SIR ?",
+        "options": [
+            {
+                "text": "Société industrielle de la route",
+                "correct": false
+            },
+            {
+                "text": "Société ivoirienne de raffinage",
+                "correct": true
+            },
+            {
+                "text": "Service ivoirien des réseaux",
+                "correct": false
+            },
+            {
+                "text": "Société internationale du riz",
+                "correct": false
+            }
+        ],
+        "explanation": "La SIR raffine le pétrole brut à Abidjan.",
+        "hint": "Elle transforme le pétrole.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle zone d’Abidjan se trouve la raffinerie de la SIR ?",
+        "options": [
+            {
+                "text": "Abobo",
+                "correct": false
+            },
+            {
+                "text": "Cocody",
+                "correct": false
+            },
+            {
+                "text": "Plateau",
+                "correct": false
+            },
+            {
+                "text": "Vridi",
+                "correct": true
+            }
+        ],
+        "explanation": "La raffinerie est installée dans la zone portuaire et industrielle de Vridi.",
+        "hint": "Près du canal.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle société nationale opère dans le secteur des hydrocarbures ?",
+        "options": [
+            {
+                "text": "La SOTRA",
+                "correct": false
+            },
+            {
+                "text": "La SODECI",
+                "correct": false
+            },
+            {
+                "text": "La CIE",
+                "correct": false
+            },
+            {
+                "text": "La PETROCI",
+                "correct": true
+            }
+        ],
+        "explanation": "La PETROCI participe à l’exploration et à la production de pétrole et de gaz.",
+        "hint": "Son nom contient « PETRO ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel gisement de pétrole et de gaz, découvert en 2021 au large du pays, est exploité par Eni ?",
+        "options": [
+            {
+                "text": "Sankofa",
+                "correct": false
+            },
+            {
+                "text": "Bonga",
+                "correct": false
+            },
+            {
+                "text": "Jubilee",
+                "correct": false
+            },
+            {
+                "text": "Baleine",
+                "correct": true
+            }
+        ],
+        "explanation": "Le champ Baleine est l’une des plus grandes découvertes de l’histoire ivoirienne.",
+        "hint": "Le nom d’un grand animal marin.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année la production du champ Baleine a-t-elle démarré ?",
+        "options": [
+            {
+                "text": "2023",
+                "correct": true
+            },
+            {
+                "text": "2015",
+                "correct": false
+            },
+            {
+                "text": "2026",
+                "correct": false
+            },
+            {
+                "text": "2019",
+                "correct": false
+            }
+        ],
+        "explanation": "La production a commencé en août 2023, deux ans après la découverte.",
+        "hint": "Deux ans après la découverte.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Dans quelle ville du Nord a été inaugurée en 2023 une grande centrale solaire ?",
+        "options": [
+            {
+                "text": "Bouaké",
+                "correct": false
+            },
+            {
+                "text": "Boundiali",
+                "correct": true
+            },
+            {
+                "text": "San-Pédro",
+                "correct": false
+            },
+            {
+                "text": "Korhogo",
+                "correct": false
+            }
+        ],
+        "explanation": "La centrale de Boundiali est la première grande centrale solaire du pays.",
+        "hint": "Chef-lieu de la Bagoué.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel programme permet aux ménages modestes d’être raccordés à l’électricité pour 1 000 FCFA ?",
+        "options": [
+            {
+                "text": "Le Plan soleil",
+                "correct": false
+            },
+            {
+                "text": "Le Programme lumière du Nord",
+                "correct": false
+            },
+            {
+                "text": "Le Programme énergie verte",
+                "correct": false
+            },
+            {
+                "text": "Le Programme électricité pour tous",
+                "correct": true
+            }
+        ],
+        "explanation": "Ce programme finance le raccordement des foyers, remboursé ensuite sur les factures.",
+        "hint": "« Pour tous ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle autorité régule le secteur de l’électricité ?",
+        "options": [
+            {
+                "text": "L’ANARE-CI",
+                "correct": true
+            },
+            {
+                "text": "L’INS",
+                "correct": false
+            },
+            {
+                "text": "La BCEAO",
+                "correct": false
+            },
+            {
+                "text": "L’ARTCI",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Autorité nationale de régulation du secteur de l’électricité contrôle les opérateurs.",
+        "hint": "Son sigle commence par ANARE.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment surnomme-t-on l’énergie produite par les barrages comme Kossou ?",
+        "options": [
+            {
+                "text": "L’or vert",
+                "correct": false
+            },
+            {
+                "text": "La houille noire",
+                "correct": false
+            },
+            {
+                "text": "L’or noir",
+                "correct": false
+            },
+            {
+                "text": "La houille blanche",
+                "correct": true
+            }
+        ],
+        "explanation": "La houille blanche désigne l’énergie hydraulique.",
+        "hint": "Elle est blanche.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Comment surnomme-t-on le pétrole, désormais produit au large de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "L’or blanc",
+                "correct": false
+            },
+            {
+                "text": "L’or vert",
+                "correct": false
+            },
+            {
+                "text": "La houille blanche",
+                "correct": false
+            },
+            {
+                "text": "L’or noir",
+                "correct": true
+            }
+        ],
+        "explanation": "Le pétrole est surnommé or noir pour sa couleur et sa valeur.",
+        "hint": "Sa couleur est sombre.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle énergie est obtenue à partir de déchets agricoles comme les coques de cacao ?",
+        "options": [
+            {
+                "text": "L’énergie éolienne",
+                "correct": false
+            },
+            {
+                "text": "L’énergie solaire",
+                "correct": false
+            },
+            {
+                "text": "La biomasse",
+                "correct": true
+            },
+            {
+                "text": "L’énergie nucléaire",
+                "correct": false
+            }
+        ],
+        "explanation": "Les résidus agricoles peuvent être brûlés pour produire de l’électricité.",
+        "hint": "Matière organique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "energie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Lequel de ces pays importe de l’électricité produite en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le Burkina Faso",
+                "correct": true
+            },
+            {
+                "text": "Le Maroc",
+                "correct": false
+            },
+            {
+                "text": "Le Kenya",
+                "correct": false
+            },
+            {
+                "text": "L’Égypte",
+                "correct": false
+            }
+        ],
+        "explanation": "La Côte d’Ivoire exporte de l’électricité vers plusieurs voisins d’Afrique de l’Ouest.",
+        "hint": "Un voisin du nord.",
+        "points": 15,
+        "time_limit": 20
+    }
+]

@@ -1,0 +1,1262 @@
+[
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année le franc CFA a-t-il été dévalué de moitié ?",
+        "options": [
+            {
+                "text": "1994",
+                "correct": true
+            },
+            {
+                "text": "1999",
+                "correct": false
+            },
+            {
+                "text": "1985",
+                "correct": false
+            },
+            {
+                "text": "2005",
+                "correct": false
+            }
+        ],
+        "explanation": "Le 12 janvier 1994, le franc CFA a perdu 50 % de sa valeur face au franc français.",
+        "hint": "L’année de la création de l’UEMOA.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Combien de francs CFA vaut un euro ?",
+        "options": [
+            {
+                "text": "500 FCFA",
+                "correct": false
+            },
+            {
+                "text": "100 FCFA",
+                "correct": false
+            },
+            {
+                "text": "655,957 FCFA",
+                "correct": true
+            },
+            {
+                "text": "1 000 FCFA",
+                "correct": false
+            }
+        ],
+        "explanation": "La parité est fixe : 1 euro = 655,957 francs CFA.",
+        "hint": "Un peu plus de 650.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville se trouve le siège de la Banque africaine de développement ?",
+        "options": [
+            {
+                "text": "Nairobi",
+                "correct": false
+            },
+            {
+                "text": "Addis-Abeba",
+                "correct": false
+            },
+            {
+                "text": "Abidjan",
+                "correct": true
+            },
+            {
+                "text": "Dakar",
+                "correct": false
+            }
+        ],
+        "explanation": "La BAD a son siège à Abidjan ; elle s’était installée temporairement à Tunis de 2003 à 2014.",
+        "hint": "La plus grande ville ivoirienne.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville se trouve le siège de la Commission de l’UEMOA ?",
+        "options": [
+            {
+                "text": "Dakar",
+                "correct": false
+            },
+            {
+                "text": "Ouagadougou",
+                "correct": true
+            },
+            {
+                "text": "Bamako",
+                "correct": false
+            },
+            {
+                "text": "Abidjan",
+                "correct": false
+            }
+        ],
+        "explanation": "La Commission de l’UEMOA est installée à Ouagadougou.",
+        "hint": "Capitale du Burkina Faso.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle UEMOA ?",
+        "options": [
+            {
+                "text": "Union euro-monétaire ouest-africaine",
+                "correct": false
+            },
+            {
+                "text": "Union des États membres de l’Ouest africain",
+                "correct": false
+            },
+            {
+                "text": "Union économique et monétaire ouest-africaine",
+                "correct": true
+            },
+            {
+                "text": "Union économique et minière ouest-africaine",
+                "correct": false
+            }
+        ],
+        "explanation": "L’UEMOA regroupe huit pays d’Afrique de l’Ouest qui partagent le franc CFA.",
+        "hint": "Économie et monnaie.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle BCEAO ?",
+        "options": [
+            {
+                "text": "Banque de crédit des États africains de l’Ouest",
+                "correct": false
+            },
+            {
+                "text": "Banque commerciale des États de l’Afrique de l’Ouest",
+                "correct": false
+            },
+            {
+                "text": "Banque centrale économique de l’Afrique de l’Ouest",
+                "correct": false
+            },
+            {
+                "text": "Banque centrale des États de l’Afrique de l’Ouest",
+                "correct": true
+            }
+        ],
+        "explanation": "La BCEAO émet le franc CFA pour les pays de l’UEMOA.",
+        "hint": "Une banque « centrale ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle CEDEAO ?",
+        "options": [
+            {
+                "text": "Commission économique des États africains de l’Ouest",
+                "correct": false
+            },
+            {
+                "text": "Communauté douanière des États de l’Afrique de l’Ouest",
+                "correct": false
+            },
+            {
+                "text": "Communauté économique des États de l’Afrique de l’Ouest",
+                "correct": true
+            },
+            {
+                "text": "Confédération des États africains de l’Ouest",
+                "correct": false
+            }
+        ],
+        "explanation": "La CEDEAO regroupe des pays d’Afrique de l’Ouest pour l’intégration économique.",
+        "hint": "Une « communauté ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Que signifie le sigle PIB ?",
+        "options": [
+            {
+                "text": "Profit intérieur brut",
+                "correct": false
+            },
+            {
+                "text": "Produit industriel brut",
+                "correct": false
+            },
+            {
+                "text": "Prix intérieur de base",
+                "correct": false
+            },
+            {
+                "text": "Produit intérieur brut",
+                "correct": true
+            }
+        ],
+        "explanation": "Le PIB mesure la richesse produite sur le territoire en un an.",
+        "hint": "Il mesure la richesse produite.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle PNB ?",
+        "options": [
+            {
+                "text": "Profit national brut",
+                "correct": false
+            },
+            {
+                "text": "Prix national de base",
+                "correct": false
+            },
+            {
+                "text": "Produit national brut",
+                "correct": true
+            },
+            {
+                "text": "Produit naturel brut",
+                "correct": false
+            }
+        ],
+        "explanation": "Le PNB mesure la richesse produite par les résidents d’un pays, où qu’ils soient.",
+        "hint": "Proche du PIB.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel est le taux normal de la TVA en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "20 %",
+                "correct": false
+            },
+            {
+                "text": "18 %",
+                "correct": true
+            },
+            {
+                "text": "10 %",
+                "correct": false
+            },
+            {
+                "text": "25 %",
+                "correct": false
+            }
+        ],
+        "explanation": "Le taux normal de la TVA ivoirienne est de 18 %, avec des taux réduits pour certains produits.",
+        "hint": "Moins de 20 %.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle administration collecte les impôts en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "La BCEAO",
+                "correct": false
+            },
+            {
+                "text": "La Direction générale des douanes",
+                "correct": false
+            },
+            {
+                "text": "L’Institut national de la statistique",
+                "correct": false
+            },
+            {
+                "text": "La Direction générale des impôts",
+                "correct": true
+            }
+        ],
+        "explanation": "La DGI collecte notamment l’impôt sur le revenu, la TVA et les taxes foncières.",
+        "hint": "Son sigle est DGI.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle administration perçoit les droits sur les marchandises importées ?",
+        "options": [
+            {
+                "text": "La CNPS",
+                "correct": false
+            },
+            {
+                "text": "La BRVM",
+                "correct": false
+            },
+            {
+                "text": "La Direction générale des impôts",
+                "correct": false
+            },
+            {
+                "text": "La Direction générale des douanes",
+                "correct": true
+            }
+        ],
+        "explanation": "Les douanes prélèvent les droits aux frontières, au port et à l’aéroport.",
+        "hint": "Elle contrôle les frontières.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel organisme verse les retraites des salariés du secteur privé ?",
+        "options": [
+            {
+                "text": "La CGRAE",
+                "correct": false
+            },
+            {
+                "text": "L’INS",
+                "correct": false
+            },
+            {
+                "text": "La CNPS",
+                "correct": true
+            },
+            {
+                "text": "La BCEAO",
+                "correct": false
+            }
+        ],
+        "explanation": "La Caisse nationale de prévoyance sociale gère la sécurité sociale des salariés du privé.",
+        "hint": "Son sigle commence par CN.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel organisme gère la retraite des fonctionnaires ivoiriens ?",
+        "options": [
+            {
+                "text": "La CGRAE",
+                "correct": true
+            },
+            {
+                "text": "La SOTRA",
+                "correct": false
+            },
+            {
+                "text": "La BRVM",
+                "correct": false
+            },
+            {
+                "text": "La CNPS",
+                "correct": false
+            }
+        ],
+        "explanation": "La Caisse générale de retraite des agents de l’État verse les pensions des fonctionnaires.",
+        "hint": "Une caisse pour les agents de l’État.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle CMU ?",
+        "options": [
+            {
+                "text": "Couverture maladie universelle",
+                "correct": true
+            },
+            {
+                "text": "Centre médical urbain",
+                "correct": false
+            },
+            {
+                "text": "Caisse mutuelle unifiée",
+                "correct": false
+            },
+            {
+                "text": "Contribution minimale universelle",
+                "correct": false
+            }
+        ],
+        "explanation": "La CMU vise à garantir l’accès aux soins de toute la population.",
+        "hint": "Elle concerne la santé.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Comment s’appelle le salaire minimum en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le SMIG",
+                "correct": true
+            },
+            {
+                "text": "Le PIB",
+                "correct": false
+            },
+            {
+                "text": "Le RSA",
+                "correct": false
+            },
+            {
+                "text": "Le SMIC",
+                "correct": false
+            }
+        ],
+        "explanation": "Le salaire minimum interprofessionnel garanti fixe le plancher des salaires.",
+        "hint": "Proche du nom français, avec un G.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "À combien le SMIG ivoirien a-t-il été porté en 2023 ?",
+        "options": [
+            {
+                "text": "75 000 FCFA",
+                "correct": true
+            },
+            {
+                "text": "60 000 FCFA",
+                "correct": false
+            },
+            {
+                "text": "100 000 FCFA",
+                "correct": false
+            },
+            {
+                "text": "36 607 FCFA",
+                "correct": false
+            }
+        ],
+        "explanation": "En 2023, le SMIG est passé de 60 000 à 75 000 FCFA par mois.",
+        "hint": "Trois quarts de 100 000.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "De quel produit la Côte d’Ivoire est-elle le premier producteur mondial ?",
+        "options": [
+            {
+                "text": "Le cacao",
+                "correct": true
+            },
+            {
+                "text": "Le coton",
+                "correct": false
+            },
+            {
+                "text": "Le riz",
+                "correct": false
+            },
+            {
+                "text": "Le café",
+                "correct": false
+            }
+        ],
+        "explanation": "La Côte d’Ivoire fournit environ 40 % du cacao mondial.",
+        "hint": "On en fait du chocolat.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel pays est le deuxième producteur mondial de cacao ?",
+        "options": [
+            {
+                "text": "L’Indonésie",
+                "correct": false
+            },
+            {
+                "text": "Le Nigeria",
+                "correct": false
+            },
+            {
+                "text": "Le Ghana",
+                "correct": true
+            },
+            {
+                "text": "Le Brésil",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Ghana voisin suit la Côte d’Ivoire ; ensemble, ils produisent plus de la moitié du cacao mondial.",
+        "hint": "Le voisin de l’Est.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel port ivoirien est l’un des premiers ports thoniers d’Afrique ?",
+        "options": [
+            {
+                "text": "Le port d’Abidjan",
+                "correct": true
+            },
+            {
+                "text": "Le port de San-Pédro",
+                "correct": false
+            },
+            {
+                "text": "Le port de Tabou",
+                "correct": false
+            },
+            {
+                "text": "Le port de Sassandra",
+                "correct": false
+            }
+        ],
+        "explanation": "Abidjan accueille de nombreux thoniers et des conserveries de thon.",
+        "hint": "Le plus grand port du pays.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel port ivoirien est présenté comme le premier port mondial d’exportation de cacao ?",
+        "options": [
+            {
+                "text": "Abidjan",
+                "correct": false
+            },
+            {
+                "text": "Sassandra",
+                "correct": false
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": false
+            },
+            {
+                "text": "San-Pédro",
+                "correct": true
+            }
+        ],
+        "explanation": "San-Pédro est au cœur de la grande zone cacaoyère du Sud-Ouest.",
+        "hint": "Ville du Sud-Ouest.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel minerai est le premier produit minier de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "La bauxite",
+                "correct": false
+            },
+            {
+                "text": "Le fer",
+                "correct": false
+            },
+            {
+                "text": "L’uranium",
+                "correct": false
+            },
+            {
+                "text": "L’or",
+                "correct": true
+            }
+        ],
+        "explanation": "La production d’or a fortement augmenté depuis les années 2010.",
+        "hint": "Métal précieux jaune.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle SODEMI ?",
+        "options": [
+            {
+                "text": "Société pour le développement minier de la Côte d’Ivoire",
+                "correct": true
+            },
+            {
+                "text": "Société de distribution des minerais",
+                "correct": false
+            },
+            {
+                "text": "Société d’exploitation minière internationale",
+                "correct": false
+            },
+            {
+                "text": "Société de développement des industries",
+                "correct": false
+            }
+        ],
+        "explanation": "La SODEMI est la société d’État chargée de la recherche et de la valorisation minières.",
+        "hint": "Elle concerne les mines.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on le désengagement de l’État des entreprises publiques ?",
+        "options": [
+            {
+                "text": "La décentralisation",
+                "correct": false
+            },
+            {
+                "text": "La dévaluation",
+                "correct": false
+            },
+            {
+                "text": "La nationalisation",
+                "correct": false
+            },
+            {
+                "text": "La privatisation",
+                "correct": true
+            }
+        ],
+        "explanation": "Dans les années 1990, la Côte d’Ivoire a confié au privé de nombreuses sociétés d’État, comme la distribution d’électricité.",
+        "hint": "L’inverse de la nationalisation.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on le passage d’une entreprise privée sous le contrôle de l’État ?",
+        "options": [
+            {
+                "text": "La nationalisation",
+                "correct": true
+            },
+            {
+                "text": "La libéralisation",
+                "correct": false
+            },
+            {
+                "text": "La mondialisation",
+                "correct": false
+            },
+            {
+                "text": "La privatisation",
+                "correct": false
+            }
+        ],
+        "explanation": "La nationalisation transfère la propriété d’une entreprise à l’État.",
+        "hint": "L’État devient propriétaire.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel secteur d’activité regroupe l’agriculture, la pêche et les mines ?",
+        "options": [
+            {
+                "text": "Le secteur secondaire",
+                "correct": false
+            },
+            {
+                "text": "Le secteur primaire",
+                "correct": true
+            },
+            {
+                "text": "Le secteur tertiaire",
+                "correct": false
+            },
+            {
+                "text": "Le secteur informel",
+                "correct": false
+            }
+        ],
+        "explanation": "Le cacao, le café et l’hévéa font partie du secteur primaire ivoirien.",
+        "hint": "Le premier des trois secteurs.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Dans quel secteur classe-t-on les banques, le commerce et le tourisme ?",
+        "options": [
+            {
+                "text": "Le secteur secondaire",
+                "correct": false
+            },
+            {
+                "text": "Le secteur tertiaire",
+                "correct": true
+            },
+            {
+                "text": "Le secteur agricole",
+                "correct": false
+            },
+            {
+                "text": "Le secteur primaire",
+                "correct": false
+            }
+        ],
+        "explanation": "Le secteur tertiaire regroupe les services.",
+        "hint": "Les services.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on l’activité économique non déclarée, comme de nombreux petits commerces de rue ?",
+        "options": [
+            {
+                "text": "Le secteur primaire",
+                "correct": false
+            },
+            {
+                "text": "Le secteur informel",
+                "correct": true
+            },
+            {
+                "text": "Le secteur bancaire",
+                "correct": false
+            },
+            {
+                "text": "Le secteur public",
+                "correct": false
+            }
+        ],
+        "explanation": "Une grande partie des emplois ivoiriens relève du secteur informel.",
+        "hint": "Il échappe aux déclarations officielles.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on les industries qui transforment les produits agricoles ?",
+        "options": [
+            {
+                "text": "L’industrie aéronautique",
+                "correct": false
+            },
+            {
+                "text": "L’industrie lourde",
+                "correct": false
+            },
+            {
+                "text": "L’agro-industrie",
+                "correct": true
+            },
+            {
+                "text": "L’industrie navale",
+                "correct": false
+            }
+        ],
+        "explanation": "Le broyage du cacao ou la fabrication d’huile de palme relèvent de l’agro-industrie.",
+        "hint": "Agriculture + industrie.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on une balance commerciale où les exportations dépassent les importations ?",
+        "options": [
+            {
+                "text": "Équilibrée",
+                "correct": false
+            },
+            {
+                "text": "Excédentaire",
+                "correct": true
+            },
+            {
+                "text": "Négative",
+                "correct": false
+            },
+            {
+                "text": "Déficitaire",
+                "correct": false
+            }
+        ],
+        "explanation": "Une balance excédentaire signifie que le pays vend plus qu’il n’achète.",
+        "hint": "Il y a un excédent.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on l’argent stocké sur un compte de mobile money ?",
+        "options": [
+            {
+                "text": "La monnaie scripturale",
+                "correct": false
+            },
+            {
+                "text": "La monnaie fiduciaire",
+                "correct": false
+            },
+            {
+                "text": "La monnaie métallique",
+                "correct": false
+            },
+            {
+                "text": "La monnaie électronique",
+                "correct": true
+            }
+        ],
+        "explanation": "Le mobile money, très utilisé en Côte d’Ivoire, repose sur la monnaie électronique.",
+        "hint": "Elle est stockée sur une puce ou un serveur.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on la monnaie formée des billets et des pièces ?",
+        "options": [
+            {
+                "text": "La monnaie fiduciaire",
+                "correct": true
+            },
+            {
+                "text": "La monnaie virtuelle",
+                "correct": false
+            },
+            {
+                "text": "La monnaie scripturale",
+                "correct": false
+            },
+            {
+                "text": "La monnaie électronique",
+                "correct": false
+            }
+        ],
+        "explanation": "Les billets et pièces en franc CFA sont émis par la BCEAO.",
+        "hint": "Elle repose sur la confiance.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel moyen de paiement utilise la monnaie scripturale ?",
+        "options": [
+            {
+                "text": "Le chèque",
+                "correct": true
+            },
+            {
+                "text": "Les pièces",
+                "correct": false
+            },
+            {
+                "text": "Les billets",
+                "correct": false
+            },
+            {
+                "text": "Le troc",
+                "correct": false
+            }
+        ],
+        "explanation": "La monnaie scripturale circule par écritures bancaires, comme le chèque ou le virement.",
+        "hint": "On écrit dessus.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel est le plus gros billet émis par la BCEAO ?",
+        "options": [
+            {
+                "text": "50 000 FCFA",
+                "correct": false
+            },
+            {
+                "text": "10 000 FCFA",
+                "correct": true
+            },
+            {
+                "text": "5 000 FCFA",
+                "correct": false
+            },
+            {
+                "text": "20 000 FCFA",
+                "correct": false
+            }
+        ],
+        "explanation": "Le billet de 10 000 francs CFA est la plus grosse coupure en circulation.",
+        "hint": "Cinq chiffres.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel taux d’inflation maximal l’UEMOA fixe-t-elle comme critère de convergence ?",
+        "options": [
+            {
+                "text": "10 %",
+                "correct": false
+            },
+            {
+                "text": "3 %",
+                "correct": true
+            },
+            {
+                "text": "1 %",
+                "correct": false
+            },
+            {
+                "text": "7 %",
+                "correct": false
+            }
+        ],
+        "explanation": "Les pays de l’UEMOA doivent maintenir l’inflation à 3 % au plus.",
+        "hint": "Un petit chiffre.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Dans quelle ville siège la Commission bancaire de l’UMOA ?",
+        "options": [
+            {
+                "text": "Ouagadougou",
+                "correct": false
+            },
+            {
+                "text": "Abidjan",
+                "correct": true
+            },
+            {
+                "text": "Dakar",
+                "correct": false
+            },
+            {
+                "text": "Lomé",
+                "correct": false
+            }
+        ],
+        "explanation": "La Commission bancaire, qui supervise les banques de l’union, a son siège à Abidjan.",
+        "hint": "Capitale économique ivoirienne.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville se trouve le siège de la BOAD ?",
+        "options": [
+            {
+                "text": "Lomé",
+                "correct": true
+            },
+            {
+                "text": "Dakar",
+                "correct": false
+            },
+            {
+                "text": "Niamey",
+                "correct": false
+            },
+            {
+                "text": "Abidjan",
+                "correct": false
+            }
+        ],
+        "explanation": "La Banque ouest-africaine de développement finance des projets dans les pays de l’UEMOA depuis Lomé.",
+        "hint": "Capitale du Togo.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Que signifie le sigle PPTE, initiative dont la Côte d’Ivoire a atteint le point d’achèvement en 2012 ?",
+        "options": [
+            {
+                "text": "Partenariat public pour le travail et l’emploi",
+                "correct": false
+            },
+            {
+                "text": "Plan prioritaire de travaux d’équipement",
+                "correct": false
+            },
+            {
+                "text": "Pays pauvres très endettés",
+                "correct": true
+            },
+            {
+                "text": "Programme pour la transformation de l’économie",
+                "correct": false
+            }
+        ],
+        "explanation": "En 2012, la Côte d’Ivoire a obtenu un large allègement de sa dette dans le cadre de cette initiative.",
+        "hint": "Elle concerne la dette.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle FMI ?",
+        "options": [
+            {
+                "text": "Financement mondial des investissements",
+                "correct": false
+            },
+            {
+                "text": "Forum monétaire international",
+                "correct": false
+            },
+            {
+                "text": "Fonds mutuel interafricain",
+                "correct": false
+            },
+            {
+                "text": "Fonds monétaire international",
+                "correct": true
+            }
+        ],
+        "explanation": "La Côte d’Ivoire a conclu plusieurs programmes avec le FMI.",
+        "hint": "Institution de Washington.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville se trouve le VITIB, zone franche des technologies ?",
+        "options": [
+            {
+                "text": "Yamoussoukro",
+                "correct": false
+            },
+            {
+                "text": "San-Pédro",
+                "correct": false
+            },
+            {
+                "text": "Bouaké",
+                "correct": false
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": true
+            }
+        ],
+        "explanation": "Le Village des technologies de l’information et de la biotechnologie est installé à Grand-Bassam.",
+        "hint": "Ancienne capitale coloniale.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle structure accompagne les investisseurs en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le CEPICI",
+                "correct": true
+            },
+            {
+                "text": "La BCEAO",
+                "correct": false
+            },
+            {
+                "text": "La CNPS",
+                "correct": false
+            },
+            {
+                "text": "La SOTRA",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Centre de promotion des investissements en Côte d’Ivoire sert de guichet unique aux entreprises.",
+        "hint": "Son sigle commence par CEP.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle INS ?",
+        "options": [
+            {
+                "text": "Institut national supérieur",
+                "correct": false
+            },
+            {
+                "text": "Institut national de la santé",
+                "correct": false
+            },
+            {
+                "text": "Inspection nationale des services",
+                "correct": false
+            },
+            {
+                "text": "Institut national de la statistique",
+                "correct": true
+            }
+        ],
+        "explanation": "L’INS produit les statistiques officielles et conduit le recensement.",
+        "hint": "Il produit des chiffres.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle CCI ?",
+        "options": [
+            {
+                "text": "Comité du café ivoirien",
+                "correct": false
+            },
+            {
+                "text": "Chambre de commerce et d’industrie",
+                "correct": true
+            },
+            {
+                "text": "Centre de crédit international",
+                "correct": false
+            },
+            {
+                "text": "Compagnie commerciale ivoirienne",
+                "correct": false
+            }
+        ],
+        "explanation": "La Chambre de commerce et d’industrie de Côte d’Ivoire représente les entreprises.",
+        "hint": "Elle représente les commerçants.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on l’achat pour revendre en profitant des variations de prix ?",
+        "options": [
+            {
+                "text": "La subvention",
+                "correct": false
+            },
+            {
+                "text": "L’épargne",
+                "correct": false
+            },
+            {
+                "text": "La spéculation",
+                "correct": true
+            },
+            {
+                "text": "La fiscalité",
+                "correct": false
+            }
+        ],
+        "explanation": "La spéculation peut faire monter les prix des matières premières comme le cacao.",
+        "hint": "Parier sur les prix.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "economie",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on l’échange direct d’un produit contre un autre, sans monnaie ?",
+        "options": [
+            {
+                "text": "Le troc",
+                "correct": true
+            },
+            {
+                "text": "Le crédit",
+                "correct": false
+            },
+            {
+                "text": "L’impôt",
+                "correct": false
+            },
+            {
+                "text": "La spéculation",
+                "correct": false
+            }
+        ],
+        "explanation": "Avant l’usage généralisé de la monnaie, le commerce reposait souvent sur le troc.",
+        "hint": "Sans argent.",
+        "points": 15,
+        "time_limit": 20
+    }
+]

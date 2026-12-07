@@ -1,0 +1,702 @@
+[
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle commune d’Abidjan se trouve l’université Félix Houphouët-Boigny ?",
+        "options": [
+            {
+                "text": "Cocody",
+                "correct": true
+            },
+            {
+                "text": "Plateau",
+                "correct": false
+            },
+            {
+                "text": "Adjamé",
+                "correct": false
+            },
+            {
+                "text": "Abobo",
+                "correct": false
+            }
+        ],
+        "explanation": "La plus grande université du pays est installée à Cocody.",
+        "hint": "Commune résidentielle de l’est.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel était l’ancien nom de l’université Félix Houphouët-Boigny ?",
+        "options": [
+            {
+                "text": "L’université de Bingerville",
+                "correct": false
+            },
+            {
+                "text": "L’université de Treichville",
+                "correct": false
+            },
+            {
+                "text": "L’université de Cocody",
+                "correct": true
+            },
+            {
+                "text": "L’université du Plateau",
+                "correct": false
+            }
+        ],
+        "explanation": "L’université de Cocody a été rebaptisée en 2012.",
+        "hint": "Le nom de sa commune.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "En quelle année l’université d’Abidjan a-t-elle été créée ?",
+        "options": [
+            {
+                "text": "1990",
+                "correct": false
+            },
+            {
+                "text": "1964",
+                "correct": true
+            },
+            {
+                "text": "1950",
+                "correct": false
+            },
+            {
+                "text": "1975",
+                "correct": false
+            }
+        ],
+        "explanation": "L’université d’Abidjan, créée en 1964, est l’ancêtre de l’université Félix Houphouët-Boigny.",
+        "hint": "Quatre ans après l’indépendance.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle université publique se trouve à Bouaké ?",
+        "options": [
+            {
+                "text": "L’université Peleforo Gon Coulibaly",
+                "correct": false
+            },
+            {
+                "text": "L’université Alassane Ouattara",
+                "correct": true
+            },
+            {
+                "text": "L’université Nangui Abrogoua",
+                "correct": false
+            },
+            {
+                "text": "L’université Jean Lorougnon Guédé",
+                "correct": false
+            }
+        ],
+        "explanation": "L’université Alassane Ouattara est la grande université du Centre.",
+        "hint": "Elle porte le nom d’un président.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville se trouve l’université Jean Lorougnon Guédé ?",
+        "options": [
+            {
+                "text": "Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Man",
+                "correct": false
+            },
+            {
+                "text": "Daloa",
+                "correct": true
+            },
+            {
+                "text": "Bouaké",
+                "correct": false
+            }
+        ],
+        "explanation": "L’université Jean Lorougnon Guédé est installée dans le Centre-Ouest.",
+        "hint": "Chef-lieu du Haut-Sassandra.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle ville se trouve l’université Peleforo Gon Coulibaly ?",
+        "options": [
+            {
+                "text": "Bouaké",
+                "correct": false
+            },
+            {
+                "text": "Korhogo",
+                "correct": true
+            },
+            {
+                "text": "Daloa",
+                "correct": false
+            },
+            {
+                "text": "Odienné",
+                "correct": false
+            }
+        ],
+        "explanation": "L’université Peleforo Gon Coulibaly est la grande université du Nord.",
+        "hint": "Ville sénoufo.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel était l’ancien nom de l’université Nangui Abrogoua ?",
+        "options": [
+            {
+                "text": "L’université de Bouaké",
+                "correct": false
+            },
+            {
+                "text": "L’université du Plateau",
+                "correct": false
+            },
+            {
+                "text": "L’université de Cocody",
+                "correct": false
+            },
+            {
+                "text": "L’université d’Abobo-Adjamé",
+                "correct": true
+            }
+        ],
+        "explanation": "L’université Nangui Abrogoua est spécialisée dans les sciences.",
+        "hint": "Elle porte le nom de deux communes.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle grande école de Yamoussoukro forme des ingénieurs ?",
+        "options": [
+            {
+                "text": "L’ENS",
+                "correct": false
+            },
+            {
+                "text": "L’INJS",
+                "correct": false
+            },
+            {
+                "text": "L’INP-HB",
+                "correct": true
+            },
+            {
+                "text": "L’ENA",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Institut national polytechnique Félix Houphouët-Boigny forme ingénieurs et techniciens supérieurs.",
+        "hint": "Polytechnique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle INP-HB ?",
+        "options": [
+            {
+                "text": "Institut national de promotion de l’habitat et du bâtiment",
+                "correct": false
+            },
+            {
+                "text": "Institut national de pédagogie Houphouët-Boigny",
+                "correct": false
+            },
+            {
+                "text": "Institut national polytechnique Félix Houphouët-Boigny",
+                "correct": true
+            },
+            {
+                "text": "Institut national des professions hospitalières",
+                "correct": false
+            }
+        ],
+        "explanation": "L’INP-HB regroupe plusieurs grandes écoles d’ingénieurs à Yamoussoukro.",
+        "hint": "Polytechnique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle école forme les hauts fonctionnaires ivoiriens ?",
+        "options": [
+            {
+                "text": "L’ENS",
+                "correct": false
+            },
+            {
+                "text": "Le CAFOP",
+                "correct": false
+            },
+            {
+                "text": "L’ENA",
+                "correct": true
+            },
+            {
+                "text": "L’INFAS",
+                "correct": false
+            }
+        ],
+        "explanation": "L’École nationale d’administration prépare aux postes de l’administration publique.",
+        "hint": "École nationale d’administration.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle ENS, école qui forme les professeurs du secondaire ?",
+        "options": [
+            {
+                "text": "École nationale des sciences",
+                "correct": false
+            },
+            {
+                "text": "École nouvelle du savoir",
+                "correct": false
+            },
+            {
+                "text": "Établissement national scolaire",
+                "correct": false
+            },
+            {
+                "text": "École normale supérieure",
+                "correct": true
+            }
+        ],
+        "explanation": "L’ENS d’Abidjan forme les enseignants des collèges et lycées.",
+        "hint": "École « normale ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel établissement forme les instituteurs du primaire ?",
+        "options": [
+            {
+                "text": "L’INJS",
+                "correct": false
+            },
+            {
+                "text": "L’INP-HB",
+                "correct": false
+            },
+            {
+                "text": "L’ENA",
+                "correct": false
+            },
+            {
+                "text": "Le CAFOP",
+                "correct": true
+            }
+        ],
+        "explanation": "Les centres d’animation et de formation pédagogique forment les futurs instituteurs.",
+        "hint": "Son sigle commence par CAF.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel examen sanctionne la fin du premier cycle du secondaire, en classe de 3e ?",
+        "options": [
+            {
+                "text": "Le BTS",
+                "correct": false
+            },
+            {
+                "text": "Le BEPC",
+                "correct": true
+            },
+            {
+                "text": "Le CEPE",
+                "correct": false
+            },
+            {
+                "text": "Le baccalauréat",
+                "correct": false
+            }
+        ],
+        "explanation": "Le BEPC permet de passer au lycée.",
+        "hint": "Il se passe en 3e.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel examen marque la fin de l’école primaire, en CM2 ?",
+        "options": [
+            {
+                "text": "Le BEPC",
+                "correct": false
+            },
+            {
+                "text": "Le CEPE",
+                "correct": true
+            },
+            {
+                "text": "Le BTS",
+                "correct": false
+            },
+            {
+                "text": "Le baccalauréat",
+                "correct": false
+            }
+        ],
+        "explanation": "Le CEPE est passé par les élèves en fin de CM2.",
+        "hint": "Il se passe en CM2.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle CEPE ?",
+        "options": [
+            {
+                "text": "Contrôle des études primaires et élémentaires",
+                "correct": false
+            },
+            {
+                "text": "Concours d’entrée au premier établissement",
+                "correct": false
+            },
+            {
+                "text": "Certificat d’éducation pour l’enfance",
+                "correct": false
+            },
+            {
+                "text": "Certificat d’études primaires élémentaires",
+                "correct": true
+            }
+        ],
+        "explanation": "Le CEPE valide les acquis de l’école primaire.",
+        "hint": "Un certificat du primaire.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle BEPC ?",
+        "options": [
+            {
+                "text": "Brevet élémentaire de passage au collège",
+                "correct": false
+            },
+            {
+                "text": "Bulletin d’évaluation du premier cycle",
+                "correct": false
+            },
+            {
+                "text": "Baccalauréat d’enseignement primaire complet",
+                "correct": false
+            },
+            {
+                "text": "Brevet d’études du premier cycle",
+                "correct": true
+            }
+        ],
+        "explanation": "Le BEPC sanctionne les quatre années du collège.",
+        "hint": "Un brevet.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel diplôme sanctionne la fin des études au lycée ?",
+        "options": [
+            {
+                "text": "Le BTS",
+                "correct": false
+            },
+            {
+                "text": "Le baccalauréat",
+                "correct": true
+            },
+            {
+                "text": "Le BEPC",
+                "correct": false
+            },
+            {
+                "text": "Le CEPE",
+                "correct": false
+            }
+        ],
+        "explanation": "Le baccalauréat ouvre l’accès à l’enseignement supérieur.",
+        "hint": "On l’appelle souvent le BAC.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Jusqu’à quel âge l’école est-elle obligatoire en Côte d’Ivoire depuis 2015 ?",
+        "options": [
+            {
+                "text": "12 ans",
+                "correct": false
+            },
+            {
+                "text": "14 ans",
+                "correct": false
+            },
+            {
+                "text": "16 ans",
+                "correct": true
+            },
+            {
+                "text": "18 ans",
+                "correct": false
+            }
+        ],
+        "explanation": "La politique de scolarisation obligatoire concerne les enfants de 6 à 16 ans.",
+        "hint": "Elle commence à 6 ans.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel établissement d’excellence de Yamoussoukro accueille des élèves sélectionnés en sciences ?",
+        "options": [
+            {
+                "text": "Le Lycée classique",
+                "correct": false
+            },
+            {
+                "text": "Le Lycée technique",
+                "correct": false
+            },
+            {
+                "text": "Le Lycée scientifique",
+                "correct": true
+            },
+            {
+                "text": "Le Lycée moderne",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Lycée scientifique de Yamoussoukro recrute les meilleurs élèves du pays.",
+        "hint": "Il est consacré aux sciences.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle école militaire préparatoire se trouve à Bingerville ?",
+        "options": [
+            {
+                "text": "L’EFA",
+                "correct": false
+            },
+            {
+                "text": "L’INJS",
+                "correct": false
+            },
+            {
+                "text": "L’ENA",
+                "correct": false
+            },
+            {
+                "text": "L’EMPT",
+                "correct": true
+            }
+        ],
+        "explanation": "L’École militaire préparatoire technique forme de jeunes élèves à Bingerville.",
+        "hint": "Son sigle commence par EM.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle école forme les officiers de l’armée ivoirienne à Zambakro ?",
+        "options": [
+            {
+                "text": "L’École des forces armées",
+                "correct": true
+            },
+            {
+                "text": "L’Institut national polytechnique",
+                "correct": false
+            },
+            {
+                "text": "L’École nationale d’administration",
+                "correct": false
+            },
+            {
+                "text": "L’École normale supérieure",
+                "correct": false
+            }
+        ],
+        "explanation": "L’EFA, près de Yamoussoukro, forme les futurs officiers.",
+        "hint": "Son sigle est EFA.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel institut d’Abidjan forme les journalistes et communicants ?",
+        "options": [
+            {
+                "text": "L’ENS",
+                "correct": false
+            },
+            {
+                "text": "L’INJS",
+                "correct": false
+            },
+            {
+                "text": "L’INFAS",
+                "correct": false
+            },
+            {
+                "text": "L’ISTC",
+                "correct": true
+            }
+        ],
+        "explanation": "L’Institut des sciences et techniques de la communication forme aux métiers des médias.",
+        "hint": "Son sigle se termine par TC.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel institut forme les cadres de la jeunesse et des sports ?",
+        "options": [
+            {
+                "text": "L’INJS",
+                "correct": true
+            },
+            {
+                "text": "L’ISTC",
+                "correct": false
+            },
+            {
+                "text": "L’INP-HB",
+                "correct": false
+            },
+            {
+                "text": "L’INFAS",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Institut national de la jeunesse et des sports forme éducateurs et professeurs d’EPS.",
+        "hint": "Jeunesse et sports.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel institut forme les infirmiers et sages-femmes ?",
+        "options": [
+            {
+                "text": "L’ENA",
+                "correct": false
+            },
+            {
+                "text": "L’ISTC",
+                "correct": false
+            },
+            {
+                "text": "L’INFAS",
+                "correct": true
+            },
+            {
+                "text": "L’INJS",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Institut national de formation des agents de santé forme les personnels paramédicaux.",
+        "hint": "Il concerne la santé.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "education",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel centre de recherche suisse est installé à Adiopodoumé, près d’Abidjan ?",
+        "options": [
+            {
+                "text": "L’IRD",
+                "correct": false
+            },
+            {
+                "text": "L’INS",
+                "correct": false
+            },
+            {
+                "text": "Le CSRS",
+                "correct": true
+            },
+            {
+                "text": "Le CNRA",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Centre suisse de recherches scientifiques mène des travaux en santé et environnement.",
+        "hint": "Son sigle commence par CS.",
+        "points": 25,
+        "time_limit": 20
+    }
+]

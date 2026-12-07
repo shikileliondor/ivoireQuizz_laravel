@@ -1,0 +1,842 @@
+[
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quel village Félix Houphouët-Boigny est-il né ?",
+        "options": [
+            {
+                "text": "Abengourou",
+                "correct": false
+            },
+            {
+                "text": "N’Gokro, l’actuelle Yamoussoukro",
+                "correct": true
+            },
+            {
+                "text": "Bouaké",
+                "correct": false
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": false
+            }
+        ],
+        "explanation": "Né en 1905 à N’Gokro, il a transformé son village natal en capitale politique.",
+        "hint": "Devenu capitale politique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "En quelle année Félix Houphouët-Boigny est-il né ?",
+        "options": [
+            {
+                "text": "1895",
+                "correct": false
+            },
+            {
+                "text": "1905",
+                "correct": true
+            },
+            {
+                "text": "1915",
+                "correct": false
+            },
+            {
+                "text": "1925",
+                "correct": false
+            }
+        ],
+        "explanation": "Félix Houphouët-Boigny est né le 18 octobre 1905.",
+        "hint": "Au début du XXe siècle.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel surnom affectueux les Ivoiriens donnaient-ils à Houphouët-Boigny ?",
+        "options": [
+            {
+                "text": "Le Guide",
+                "correct": false
+            },
+            {
+                "text": "Le Vieux",
+                "correct": true
+            },
+            {
+                "text": "Le Lion",
+                "correct": false
+            },
+            {
+                "text": "Le Sage",
+                "correct": false
+            }
+        ],
+        "explanation": "« Le Vieux » traduisait le respect dû au père de l’indépendance.",
+        "hint": "Un mot lié à l’âge.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle profession Houphouët-Boigny exerçait-il avant la politique ?",
+        "options": [
+            {
+                "text": "Médecin africain",
+                "correct": true
+            },
+            {
+                "text": "Avocat",
+                "correct": false
+            },
+            {
+                "text": "Militaire",
+                "correct": false
+            },
+            {
+                "text": "Instituteur",
+                "correct": false
+            }
+        ],
+        "explanation": "Formé à l’école de médecine de Dakar, il a été médecin africain avant de devenir planteur et homme politique.",
+        "hint": "Il soignait les malades.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel roman d’Ahmadou Kourouma, paru en 1968, a fait sa renommée ?",
+        "options": [
+            {
+                "text": "Climbié",
+                "correct": false
+            },
+            {
+                "text": "Les Soleils des indépendances",
+                "correct": true
+            },
+            {
+                "text": "Allah n’est pas obligé",
+                "correct": false
+            },
+            {
+                "text": "Le Pagne noir",
+                "correct": false
+            }
+        ],
+        "explanation": "Le roman raconte la désillusion d’un prince malinké après les indépendances.",
+        "hint": "Il évoque les indépendances.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Pour quel roman Ahmadou Kourouma a-t-il reçu le prix Renaudot en 2000 ?",
+        "options": [
+            {
+                "text": "Monnè, outrages et défis",
+                "correct": false
+            },
+            {
+                "text": "Les Soleils des indépendances",
+                "correct": false
+            },
+            {
+                "text": "En attendant le vote des bêtes sauvages",
+                "correct": false
+            },
+            {
+                "text": "Allah n’est pas obligé",
+                "correct": true
+            }
+        ],
+        "explanation": "Le roman suit Birahima, enfant-soldat au Liberia et en Sierra Leone.",
+        "hint": "Le titre évoque Dieu.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel roman autobiographique de Bernard Dadié est paru en 1956 ?",
+        "options": [
+            {
+                "text": "Climbié",
+                "correct": true
+            },
+            {
+                "text": "Le Pagne noir",
+                "correct": false
+            },
+            {
+                "text": "La Carte d’identité",
+                "correct": false
+            },
+            {
+                "text": "Les Soleils des indépendances",
+                "correct": false
+            }
+        ],
+        "explanation": "Climbié raconte l’enfance et l’école d’un jeune Ivoirien sous la colonisation.",
+        "hint": "Le nom du héros.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel recueil de contes de Bernard Dadié met en scène l’araignée Kacou Ananzè ?",
+        "options": [
+            {
+                "text": "Allah n’est pas obligé",
+                "correct": false
+            },
+            {
+                "text": "Un nègre à Paris",
+                "correct": false
+            },
+            {
+                "text": "Climbié",
+                "correct": false
+            },
+            {
+                "text": "Le Pagne noir",
+                "correct": true
+            }
+        ],
+        "explanation": "Le Pagne noir reprend des contes de la tradition akan.",
+        "hint": "Un vêtement de couleur sombre.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel écrivain ivoirien a écrit « La Carte d’identité » ?",
+        "options": [
+            {
+                "text": "Jean-Marie Adiaffi",
+                "correct": true
+            },
+            {
+                "text": "Amadou Koné",
+                "correct": false
+            },
+            {
+                "text": "Bernard Dadié",
+                "correct": false
+            },
+            {
+                "text": "Ahmadou Kourouma",
+                "correct": false
+            }
+        ],
+        "explanation": "Ce roman de 1980 raconte un prince agni humilié par l’administration coloniale.",
+        "hint": "Il a aussi enseigné la philosophie.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quelle artiste a fondé le village Ki-Yi M’Bock à Abidjan ?",
+        "options": [
+            {
+                "text": "Werewere Liking",
+                "correct": true
+            },
+            {
+                "text": "Marguerite Abouet",
+                "correct": false
+            },
+            {
+                "text": "Véronique Tadjo",
+                "correct": false
+            },
+            {
+                "text": "Tanella Boni",
+                "correct": false
+            }
+        ],
+        "explanation": "Werewere Liking a créé à Abidjan un village d’artistes dédié au théâtre et à la formation.",
+        "hint": "Une femme de théâtre.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel Premier ministre ivoirien de 2005 à 2007 avait été gouverneur de la BCEAO ?",
+        "options": [
+            {
+                "text": "Charles Konan Banny",
+                "correct": true
+            },
+            {
+                "text": "Guillaume Soro",
+                "correct": false
+            },
+            {
+                "text": "Seydou Diarra",
+                "correct": false
+            },
+            {
+                "text": "Pascal Affi N’Guessan",
+                "correct": false
+            }
+        ],
+        "explanation": "Charles Konan Banny a dirigé la BCEAO avant de conduire un gouvernement de transition.",
+        "hint": "Banquier devenu Premier ministre.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle institution Alassane Ouattara a-t-il servie comme directeur général adjoint de 1994 à 1999 ?",
+        "options": [
+            {
+                "text": "Le FMI",
+                "correct": true
+            },
+            {
+                "text": "L’ONU",
+                "correct": false
+            },
+            {
+                "text": "La Banque mondiale",
+                "correct": false
+            },
+            {
+                "text": "La BAD",
+                "correct": false
+            }
+        ],
+        "explanation": "Économiste, Alassane Ouattara a occupé ce poste au Fonds monétaire international.",
+        "hint": "Fonds monétaire.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel Ivoirien a présidé l’Assemblée générale des Nations unies en 1994 ?",
+        "options": [
+            {
+                "text": "Amara Essy",
+                "correct": true
+            },
+            {
+                "text": "Henri Konan Bédié",
+                "correct": false
+            },
+            {
+                "text": "Siméon Aké",
+                "correct": false
+            },
+            {
+                "text": "Charles Konan Banny",
+                "correct": false
+            }
+        ],
+        "explanation": "Ministre des Affaires étrangères, Amara Essy a présidé la 49e session de l’Assemblée générale.",
+        "hint": "Diplomate et ministre.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel Ivoirien a été le dernier secrétaire général de l’OUA ?",
+        "options": [
+            {
+                "text": "Siméon Aké",
+                "correct": false
+            },
+            {
+                "text": "Daniel Kablan Duncan",
+                "correct": false
+            },
+            {
+                "text": "Amara Essy",
+                "correct": true
+            },
+            {
+                "text": "Charles Konan Banny",
+                "correct": false
+            }
+        ],
+        "explanation": "Amara Essy a accompagné la transition de l’OUA vers l’Union africaine.",
+        "hint": "Il a aussi présidé l’Assemblée générale de l’ONU.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel footballeur ivoirien a été Ballon d’or africain quatre années de suite, de 2011 à 2014 ?",
+        "options": [
+            {
+                "text": "Didier Drogba",
+                "correct": false
+            },
+            {
+                "text": "Gervinho",
+                "correct": false
+            },
+            {
+                "text": "Yaya Touré",
+                "correct": true
+            },
+            {
+                "text": "Kolo Touré",
+                "correct": false
+            }
+        ],
+        "explanation": "Milieu de Manchester City, Yaya Touré a dominé le football africain pendant ces années.",
+        "hint": "Frère de Kolo.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel footballeur ivoirien a été Ballon d’or africain en 2006 et en 2009 ?",
+        "options": [
+            {
+                "text": "Didier Drogba",
+                "correct": true
+            },
+            {
+                "text": "Salomon Kalou",
+                "correct": false
+            },
+            {
+                "text": "Emmanuel Eboué",
+                "correct": false
+            },
+            {
+                "text": "Yaya Touré",
+                "correct": false
+            }
+        ],
+        "explanation": "L’attaquant de Chelsea a reçu deux fois ce trophée.",
+        "hint": "Surnommé « Drogba ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel frère aîné de Yaya Touré a joué à Arsenal ?",
+        "options": [
+            {
+                "text": "Arthur Boka",
+                "correct": false
+            },
+            {
+                "text": "Ibrahim Touré",
+                "correct": false
+            },
+            {
+                "text": "Salomon Kalou",
+                "correct": false
+            },
+            {
+                "text": "Kolo Touré",
+                "correct": true
+            }
+        ],
+        "explanation": "Kolo Touré a joué à Arsenal, à Manchester City et à Liverpool.",
+        "hint": "Défenseur central.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel gardien a marqué le tir au but décisif de la finale de la CAN 2015 ?",
+        "options": [
+            {
+                "text": "Boubacar Barry",
+                "correct": true
+            },
+            {
+                "text": "Badra Ali Sangaré",
+                "correct": false
+            },
+            {
+                "text": "Sylvain Gbohouo",
+                "correct": false
+            },
+            {
+                "text": "Yahia Fofana",
+                "correct": false
+            }
+        ],
+        "explanation": "Boubacar Barry a arrêté puis marqué le dernier tir au but face au Ghana.",
+        "hint": "Surnommé « Copa ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel entraîneur français a mené les Éléphants au titre de la CAN 2015 ?",
+        "options": [
+            {
+                "text": "Philippe Troussier",
+                "correct": false
+            },
+            {
+                "text": "Hervé Renard",
+                "correct": true
+            },
+            {
+                "text": "Claude Le Roy",
+                "correct": false
+            },
+            {
+                "text": "Sabri Lamouchi",
+                "correct": false
+            }
+        ],
+        "explanation": "Hervé Renard avait déjà gagné la CAN 2012 avec la Zambie.",
+        "hint": "Il porte souvent une chemise blanche.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel athlète a remporté la première médaille olympique ivoirienne, au 400 m en 1984 ?",
+        "options": [
+            {
+                "text": "Murielle Ahouré",
+                "correct": false
+            },
+            {
+                "text": "Gabriel Tiacoh",
+                "correct": true
+            },
+            {
+                "text": "Ben Youssef Méïté",
+                "correct": false
+            },
+            {
+                "text": "Cheick Sallah Cissé",
+                "correct": false
+            }
+        ],
+        "explanation": "Gabriel Tiacoh a décroché l’argent du 400 m aux Jeux de Los Angeles.",
+        "hint": "Jeux de Los Angeles.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle sprinteuse ivoirienne a été championne du monde du 60 m en salle en 2018 ?",
+        "options": [
+            {
+                "text": "Murielle Ahouré",
+                "correct": true
+            },
+            {
+                "text": "Aminata Diallo",
+                "correct": false
+            },
+            {
+                "text": "Marie-Josée Ta Lou",
+                "correct": false
+            },
+            {
+                "text": "Ruth Gbagbi",
+                "correct": false
+            }
+        ],
+        "explanation": "Murielle Ahouré avait déjà décroché deux médailles d’argent aux Mondiaux de 2013.",
+        "hint": "Son prénom est Murielle.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle sprinteuse ivoirienne a terminé quatrième du 100 m et du 200 m aux JO de Rio 2016 ?",
+        "options": [
+            {
+                "text": "Marie-Josée Ta Lou",
+                "correct": true
+            },
+            {
+                "text": "Murielle Ahouré",
+                "correct": false
+            },
+            {
+                "text": "Ruth Gbagbi",
+                "correct": false
+            },
+            {
+                "text": "Aminata Diallo",
+                "correct": false
+            }
+        ],
+        "explanation": "Marie-Josée Ta Lou a manqué deux fois le podium de très peu à Rio.",
+        "hint": "Son nom contient « Ta Lou ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel chanteur de coupé-décalé, surnommé « le Daishikan », est mort en 2019 ?",
+        "options": [
+            {
+                "text": "Debordo Leekunfa",
+                "correct": false
+            },
+            {
+                "text": "Douk Saga",
+                "correct": false
+            },
+            {
+                "text": "DJ Arafat",
+                "correct": true
+            },
+            {
+                "text": "Serge Beynaud",
+                "correct": false
+            }
+        ],
+        "explanation": "DJ Arafat, star du coupé-décalé, est mort dans un accident de moto en août 2019.",
+        "hint": "Son nom de scène commence par DJ.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel chanteur ivoirien est l’auteur de « Brigadier Sabari » ?",
+        "options": [
+            {
+                "text": "Alpha Blondy",
+                "correct": true
+            },
+            {
+                "text": "Ismaël Isaac",
+                "correct": false
+            },
+            {
+                "text": "Meiway",
+                "correct": false
+            },
+            {
+                "text": "Tiken Jah Fakoly",
+                "correct": false
+            }
+        ],
+        "explanation": "Ce titre de 1982 a lancé la carrière d’Alpha Blondy.",
+        "hint": "Star du reggae.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel artiste ivoirien a inventé un alphabet pour écrire la langue bété ?",
+        "options": [
+            {
+                "text": "Christian Lattier",
+                "correct": false
+            },
+            {
+                "text": "Jems Koko Bi",
+                "correct": false
+            },
+            {
+                "text": "Ouattara Watts",
+                "correct": false
+            },
+            {
+                "text": "Frédéric Bruly Bouabré",
+                "correct": true
+            }
+        ],
+        "explanation": "Frédéric Bruly Bouabré a créé des centaines de pictogrammes exposés dans le monde entier.",
+        "hint": "Artiste et penseur bété.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel cinéaste ivoirien a réalisé « Bal poussière » en 1988 ?",
+        "options": [
+            {
+                "text": "Désiré Écaré",
+                "correct": false
+            },
+            {
+                "text": "Henri Duparc",
+                "correct": true
+            },
+            {
+                "text": "Philippe Lacôte",
+                "correct": false
+            },
+            {
+                "text": "Roger Gnoan M’Bala",
+                "correct": false
+            }
+        ],
+        "explanation": "Cette comédie sur la polygamie est un classique du cinéma ivoirien.",
+        "hint": "Son nom commence par D.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Quel cinéaste ivoirien a remporté l’Étalon d’or du Fespaco 1993 avec « Au nom du Christ » ?",
+        "options": [
+            {
+                "text": "Roger Gnoan M’Bala",
+                "correct": true
+            },
+            {
+                "text": "Philippe Lacôte",
+                "correct": false
+            },
+            {
+                "text": "Henri Duparc",
+                "correct": false
+            },
+            {
+                "text": "Désiré Écaré",
+                "correct": false
+            }
+        ],
+        "explanation": "Le film a reçu la plus haute récompense du festival de Ouagadougou.",
+        "hint": "Son nom contient M’Bala.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel styliste installé à Abidjan est célèbre pour les chemises de Nelson Mandela ?",
+        "options": [
+            {
+                "text": "Gilles Touré",
+                "correct": false
+            },
+            {
+                "text": "Ciss Saint Moïse",
+                "correct": false
+            },
+            {
+                "text": "Pathé’O",
+                "correct": true
+            },
+            {
+                "text": "Loza Maléombho",
+                "correct": false
+            }
+        ],
+        "explanation": "Pathé’O a habillé Mandela de ses chemises colorées.",
+        "hint": "Son nom finit par une apostrophe et un O.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Qui a présidé l’Assemblée nationale ivoirienne de 1960 à 1980 ?",
+        "options": [
+            {
+                "text": "Guillaume Soro",
+                "correct": false
+            },
+            {
+                "text": "Philippe Yacé",
+                "correct": true
+            },
+            {
+                "text": "Mamadou Coulibaly",
+                "correct": false
+            },
+            {
+                "text": "Henri Konan Bédié",
+                "correct": false
+            }
+        ],
+        "explanation": "Philippe Yacé a été un pilier du régime d’Houphouët-Boigny.",
+        "hint": "Son nom commence par Y.",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "personnalites",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Qui a composé la musique de l’hymne national « L’Abidjanaise » ?",
+        "options": [
+            {
+                "text": "Pierre-Michel Pango",
+                "correct": true
+            },
+            {
+                "text": "Bernard Dadié",
+                "correct": false
+            },
+            {
+                "text": "Mathieu Ekra",
+                "correct": false
+            },
+            {
+                "text": "Ernesto Djédjé",
+                "correct": false
+            }
+        ],
+        "explanation": "L’abbé Pierre-Michel Pango a composé la musique ; les paroles sont de Mathieu Ekra, Joachim Bony et Pierre-Marie Coty.",
+        "hint": "Un homme d’Église.",
+        "points": 25,
+        "time_limit": 20
+    }
+]

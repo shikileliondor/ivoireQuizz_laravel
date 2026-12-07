@@ -1,0 +1,1122 @@
+[
+    {
+        "category": "culture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel est le titre de l’hymne national ivoirien ?",
+        "options": [
+            {
+                "text": "L’Abidjanaise",
+                "correct": true
+            },
+            {
+                "text": "Le Chant des Éléphants",
+                "correct": false
+            },
+            {
+                "text": "La Yamoussoukroise",
+                "correct": false
+            },
+            {
+                "text": "Debout Ivoiriens",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Abidjanaise est l’hymne national depuis l’indépendance en 1960.",
+        "hint": "Il porte le nom de l’ancienne capitale.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelles sont les couleurs du drapeau ivoirien, à partir du mât ?",
+        "options": [
+            {
+                "text": "Orange, blanc, vert",
+                "correct": true
+            },
+            {
+                "text": "Vert, blanc, orange",
+                "correct": false
+            },
+            {
+                "text": "Blanc, orange, vert",
+                "correct": false
+            },
+            {
+                "text": "Orange, vert, blanc",
+                "correct": false
+            }
+        ],
+        "explanation": "Le drapeau ivoirien est orange, blanc et vert ; celui de l’Irlande est l’inverse.",
+        "hint": "L’orange est près du mât.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que symbolise la couleur orange du drapeau ivoirien ?",
+        "options": [
+            {
+                "text": "La savane du Nord",
+                "correct": true
+            },
+            {
+                "text": "La paix",
+                "correct": false
+            },
+            {
+                "text": "L’océan",
+                "correct": false
+            },
+            {
+                "text": "La forêt du Sud",
+                "correct": false
+            }
+        ],
+        "explanation": "Traditionnellement, l’orange évoque la savane, le blanc la paix et le vert la forêt et l’espoir.",
+        "hint": "Une végétation du Nord.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle est la devise de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Paix, Travail, Patrie",
+                "correct": false
+            },
+            {
+                "text": "Unité, Travail, Progrès",
+                "correct": false
+            },
+            {
+                "text": "Union, Discipline, Travail",
+                "correct": true
+            },
+            {
+                "text": "Liberté, Égalité, Fraternité",
+                "correct": false
+            }
+        ],
+        "explanation": "La devise nationale « Union, Discipline, Travail » figure dans la Constitution.",
+        "hint": "Le premier mot est « Union ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel animal figure sur les armoiries de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le lion",
+                "correct": false
+            },
+            {
+                "text": "L’éléphant",
+                "correct": true
+            },
+            {
+                "text": "Le léopard",
+                "correct": false
+            },
+            {
+                "text": "L’aigle",
+                "correct": false
+            }
+        ],
+        "explanation": "La tête d’éléphant orne les armoiries et donne son surnom à l’équipe nationale.",
+        "hint": "Il a des défenses.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quelle est la langue officielle de la Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Le dioula",
+                "correct": false
+            },
+            {
+                "text": "L’anglais",
+                "correct": false
+            },
+            {
+                "text": "Le français",
+                "correct": true
+            },
+            {
+                "text": "Le baoulé",
+                "correct": false
+            }
+        ],
+        "explanation": "Le français est la langue officielle, à côté d’une soixantaine de langues nationales.",
+        "hint": "Héritage de la colonisation.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Environ combien de langues nationales parle-t-on en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Environ 200",
+                "correct": false
+            },
+            {
+                "text": "Une dizaine",
+                "correct": false
+            },
+            {
+                "text": "Une soixantaine",
+                "correct": true
+            },
+            {
+                "text": "Trois",
+                "correct": false
+            }
+        ],
+        "explanation": "Le pays compte une soixantaine de langues, réparties entre les groupes akan, krou, mandé et gur.",
+        "hint": "Plus de cinquante.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle langue sert de langue commerciale dans une grande partie du pays, surtout au Nord ?",
+        "options": [
+            {
+                "text": "Le baoulé",
+                "correct": false
+            },
+            {
+                "text": "Le dioula",
+                "correct": true
+            },
+            {
+                "text": "Le bété",
+                "correct": false
+            },
+            {
+                "text": "L’attié",
+                "correct": false
+            }
+        ],
+        "explanation": "Le dioula, langue mandingue, est largement utilisé sur les marchés.",
+        "hint": "Langue des commerçants.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on l’argot urbain né à Abidjan ?",
+        "options": [
+            {
+                "text": "Le pidgin",
+                "correct": false
+            },
+            {
+                "text": "Le nouchi",
+                "correct": true
+            },
+            {
+                "text": "Le créole",
+                "correct": false
+            },
+            {
+                "text": "Le wolof",
+                "correct": false
+            }
+        ],
+        "explanation": "Le nouchi mêle français et langues ivoiriennes et s’est diffusé par la musique.",
+        "hint": "Un parler de la rue abidjanaise.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie « s’enjailler » dans le parler ivoirien ?",
+        "options": [
+            {
+                "text": "S’amuser, faire la fête",
+                "correct": true
+            },
+            {
+                "text": "Se dépêcher",
+                "correct": false
+            },
+            {
+                "text": "Travailler dur",
+                "correct": false
+            },
+            {
+                "text": "Se fâcher",
+                "correct": false
+            }
+        ],
+        "explanation": "Le mot vient de l’anglais « enjoy » et est passé dans le français courant.",
+        "hint": "Il vient de l’anglais « enjoy ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que désigne le mot « gaou » dans le parler ivoirien ?",
+        "options": [
+            {
+                "text": "Un riche commerçant",
+                "correct": false
+            },
+            {
+                "text": "Un étudiant",
+                "correct": false
+            },
+            {
+                "text": "Un policier",
+                "correct": false
+            },
+            {
+                "text": "Une personne naïve",
+                "correct": true
+            }
+        ],
+        "explanation": "Le mot a été popularisé par « Premier Gaou » de Magic System.",
+        "hint": "Pensez à « Premier Gaou ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Que signifie « Akwaba » ?",
+        "options": [
+            {
+                "text": "Bonne nuit",
+                "correct": false
+            },
+            {
+                "text": "Bienvenue",
+                "correct": true
+            },
+            {
+                "text": "Au revoir",
+                "correct": false
+            },
+            {
+                "text": "Merci",
+                "correct": false
+            }
+        ],
+        "explanation": "Akwaba est le mot d’accueil akan, devenu un symbole de l’hospitalité ivoirienne.",
+        "hint": "On le dit à l’arrivée d’un visiteur.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que désigne un « maquis » en Côte d’Ivoire ?",
+        "options": [
+            {
+                "text": "Un marché couvert",
+                "correct": false
+            },
+            {
+                "text": "Un restaurant populaire",
+                "correct": true
+            },
+            {
+                "text": "Un taxi collectif",
+                "correct": false
+            },
+            {
+                "text": "Une forêt sacrée",
+                "correct": false
+            }
+        ],
+        "explanation": "Le maquis est un restaurant convivial où l’on sert poisson braisé, alloco et attiéké.",
+        "hint": "On y mange en plein air.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple organise le Popo Carnaval de Bonoua ?",
+        "options": [
+            {
+                "text": "Les Sénoufo",
+                "correct": false
+            },
+            {
+                "text": "Les Abouré",
+                "correct": true
+            },
+            {
+                "text": "Les Ébrié",
+                "correct": false
+            },
+            {
+                "text": "Les Baoulé",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Popo Carnaval de Bonoua est une grande fête populaire du peuple abouré.",
+        "hint": "Bonoua est dans le Sud-Comoé.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple célèbre l’Abissa à Grand-Bassam ?",
+        "options": [
+            {
+                "text": "Les N’zima",
+                "correct": true
+            },
+            {
+                "text": "Les Agni",
+                "correct": false
+            },
+            {
+                "text": "Les Attié",
+                "correct": false
+            },
+            {
+                "text": "Les Abouré",
+                "correct": false
+            }
+        ],
+        "explanation": "L’Abissa, fête annuelle des N’zima, mêle danses, tambours et critique sociale.",
+        "hint": "Un peuple akan du littoral.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple célèbre la fête du Dipri à Gomon ?",
+        "options": [
+            {
+                "text": "Les Abidji",
+                "correct": true
+            },
+            {
+                "text": "Les Adjoukrou",
+                "correct": false
+            },
+            {
+                "text": "Les Abbey",
+                "correct": false
+            },
+            {
+                "text": "Les Gouro",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Dipri est une fête rituelle des Abidji, dans la région de Sikensi.",
+        "hint": "Leur nom ressemble à celui de la capitale économique.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on la fête de Pâques en pays baoulé ?",
+        "options": [
+            {
+                "text": "L’Abissa",
+                "correct": false
+            },
+            {
+                "text": "Le Paquinou",
+                "correct": true
+            },
+            {
+                "text": "Le Popo",
+                "correct": false
+            },
+            {
+                "text": "Le Dipri",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Paquinou rassemble les familles baoulé au village pendant la semaine de Pâques.",
+        "hint": "Le mot ressemble à « Pâques ».",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel concours de beauté masculine est organisé chez les peuples krou ?",
+        "options": [
+            {
+                "text": "Le Paquinou",
+                "correct": false
+            },
+            {
+                "text": "Le Zaouli",
+                "correct": false
+            },
+            {
+                "text": "Le Bagnon",
+                "correct": true
+            },
+            {
+                "text": "Le Gbofé",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Bagnon valorise la beauté, l’élégance et la force des hommes.",
+        "hint": "C’est pour les hommes.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple pratique le Poro, une société d’initiation ?",
+        "options": [
+            {
+                "text": "Les Ébrié",
+                "correct": false
+            },
+            {
+                "text": "Les Baoulé",
+                "correct": false
+            },
+            {
+                "text": "Les Sénoufo",
+                "correct": true
+            },
+            {
+                "text": "Les Agni",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Poro encadre l’éducation des jeunes hommes sénoufo par des cycles d’initiation.",
+        "hint": "Peuple du Nord.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "À quel grand groupe ethnique appartiennent les Baoulé ?",
+        "options": [
+            {
+                "text": "Krou",
+                "correct": false
+            },
+            {
+                "text": "Gur",
+                "correct": false
+            },
+            {
+                "text": "Mandé",
+                "correct": false
+            },
+            {
+                "text": "Akan",
+                "correct": true
+            }
+        ],
+        "explanation": "Les Baoulé, comme les Agni, font partie du groupe akan.",
+        "hint": "Le groupe de la reine Pokou.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "À quel grand groupe ethnique appartiennent les Bété ?",
+        "options": [
+            {
+                "text": "Gur",
+                "correct": false
+            },
+            {
+                "text": "Krou",
+                "correct": true
+            },
+            {
+                "text": "Mandé",
+                "correct": false
+            },
+            {
+                "text": "Akan",
+                "correct": false
+            }
+        ],
+        "explanation": "Les Bété, de la région de Gagnoa et Daloa, appartiennent au groupe krou.",
+        "hint": "Groupe du Sud-Ouest.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "À quel grand groupe appartiennent les Dan, aussi appelés Yacouba ?",
+        "options": [
+            {
+                "text": "Akan",
+                "correct": false
+            },
+            {
+                "text": "Mandé",
+                "correct": true
+            },
+            {
+                "text": "Krou",
+                "correct": false
+            },
+            {
+                "text": "Gur",
+                "correct": false
+            }
+        ],
+        "explanation": "Les Dan de la région de Man appartiennent au groupe mandé du Sud.",
+        "hint": "Même groupe que les Malinké.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "À quel grand groupe appartiennent les Sénoufo ?",
+        "options": [
+            {
+                "text": "Akan",
+                "correct": false
+            },
+            {
+                "text": "Mandé",
+                "correct": false
+            },
+            {
+                "text": "Krou",
+                "correct": false
+            },
+            {
+                "text": "Gur (voltaïque)",
+                "correct": true
+            }
+        ],
+        "explanation": "Les Sénoufo du Nord appartiennent au groupe gur, aussi appelé voltaïque.",
+        "hint": "Il évoque la Volta.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple vit principalement autour de Korhogo ?",
+        "options": [
+            {
+                "text": "Les Sénoufo",
+                "correct": true
+            },
+            {
+                "text": "Les Ébrié",
+                "correct": false
+            },
+            {
+                "text": "Les Baoulé",
+                "correct": false
+            },
+            {
+                "text": "Les Bété",
+                "correct": false
+            }
+        ],
+        "explanation": "Korhogo est la grande ville du pays sénoufo.",
+        "hint": "Peuple du Poro.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple est le peuple autochtone d’Abidjan ?",
+        "options": [
+            {
+                "text": "Les Ébrié",
+                "correct": true
+            },
+            {
+                "text": "Les Dioula",
+                "correct": false
+            },
+            {
+                "text": "Les Baoulé",
+                "correct": false
+            },
+            {
+                "text": "Les Sénoufo",
+                "correct": false
+            }
+        ],
+        "explanation": "Les Ébrié, ou Tchaman, occupaient le site d’Abidjan avant la ville.",
+        "hint": "Ils ont donné leur nom à la lagune.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple est majoritaire dans la région de Gagnoa ?",
+        "options": [
+            {
+                "text": "Les Gouro",
+                "correct": false
+            },
+            {
+                "text": "Les Bété",
+                "correct": true
+            },
+            {
+                "text": "Les Baoulé",
+                "correct": false
+            },
+            {
+                "text": "Les Sénoufo",
+                "correct": false
+            }
+        ],
+        "explanation": "Gagnoa est l’une des grandes villes du pays bété.",
+        "hint": "Peuple krou du Centre-Ouest.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple est majoritaire autour de Man ?",
+        "options": [
+            {
+                "text": "Les Bété",
+                "correct": false
+            },
+            {
+                "text": "Les Agni",
+                "correct": false
+            },
+            {
+                "text": "Les Sénoufo",
+                "correct": false
+            },
+            {
+                "text": "Les Dan (Yacouba)",
+                "correct": true
+            }
+        ],
+        "explanation": "Man est au cœur du pays dan, célèbre pour ses masques.",
+        "hint": "On les appelle aussi Yacouba.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel peuple lagunaire vit autour de Dabou ?",
+        "options": [
+            {
+                "text": "Les Adjoukrou",
+                "correct": true
+            },
+            {
+                "text": "Les Ébrié",
+                "correct": false
+            },
+            {
+                "text": "Les N’zima",
+                "correct": false
+            },
+            {
+                "text": "Les Abouré",
+                "correct": false
+            }
+        ],
+        "explanation": "Dabou est le cœur du pays adjoukrou, connu pour ses fêtes de générations.",
+        "hint": "Leur nom commence par A.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Dans quelle région ivoirienne voit-on des danseurs masqués sur échasses ?",
+        "options": [
+            {
+                "text": "Le Centre, région de Bouaké",
+                "correct": false
+            },
+            {
+                "text": "Le Nord, région de Korhogo",
+                "correct": false
+            },
+            {
+                "text": "Le Sud-Est, région d’Aboisso",
+                "correct": false
+            },
+            {
+                "text": "L’Ouest, région de Man",
+                "correct": true
+            }
+        ],
+        "explanation": "Les masques échassiers sont une tradition spectaculaire du pays dan.",
+        "hint": "Région montagneuse.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel festival des musiques urbaines est organisé à Anoumabo par A’Salfo ?",
+        "options": [
+            {
+                "text": "Le FESPACO",
+                "correct": false
+            },
+            {
+                "text": "Le MASA",
+                "correct": false
+            },
+            {
+                "text": "Le FEMUA",
+                "correct": true
+            },
+            {
+                "text": "Le Marché des arts de Dakar",
+                "correct": false
+            }
+        ],
+        "explanation": "Le Festival des musiques urbaines d’Anoumabo a été créé en 2008 par le leader de Magic System.",
+        "hint": "Son sigle se termine par UA.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel grand marché des arts du spectacle africain se tient à Abidjan ?",
+        "options": [
+            {
+                "text": "La Biennale de Dakar",
+                "correct": false
+            },
+            {
+                "text": "Le FESPACO",
+                "correct": false
+            },
+            {
+                "text": "Le FEMUA",
+                "correct": false
+            },
+            {
+                "text": "Le MASA",
+                "correct": true
+            }
+        ],
+        "explanation": "Le Marché des arts du spectacle d’Abidjan, créé en 1993, réunit artistes et programmateurs.",
+        "hint": "Son sigle commence par M.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel film de Philippe Lacôte, sorti en 2020, se déroule à la prison de la MACA ?",
+        "options": [
+            {
+                "text": "Run",
+                "correct": false
+            },
+            {
+                "text": "Bal poussière",
+                "correct": false
+            },
+            {
+                "text": "Aya de Yopougon",
+                "correct": false
+            },
+            {
+                "text": "La Nuit des rois",
+                "correct": true
+            }
+        ],
+        "explanation": "Le film raconte un conteur forcé de tenir en haleine les détenus toute une nuit.",
+        "hint": "Une nuit dans une prison.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Que signifie le sigle RTI ?",
+        "options": [
+            {
+                "text": "Radio télé internationale",
+                "correct": false
+            },
+            {
+                "text": "Réseau de transport ivoirien",
+                "correct": false
+            },
+            {
+                "text": "Régie des télécoms ivoiriennes",
+                "correct": false
+            },
+            {
+                "text": "Radiodiffusion télévision ivoirienne",
+                "correct": true
+            }
+        ],
+        "explanation": "La RTI est le service public de radio et de télévision.",
+        "hint": "Elle diffuse radio et télé.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel quotidien ivoirien, fondé en 1964, est proche de l’État ?",
+        "options": [
+            {
+                "text": "Le Patriote",
+                "correct": false
+            },
+            {
+                "text": "Notre Voie",
+                "correct": false
+            },
+            {
+                "text": "Fraternité Matin",
+                "correct": true
+            },
+            {
+                "text": "Soir Info",
+                "correct": false
+            }
+        ],
+        "explanation": "Fraternité Matin est le grand quotidien public ivoirien.",
+        "hint": "Son nom évoque la fraternité.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "hard",
+        "type": "text",
+        "question": "Comment s’appelle le tambour parleur utilisé chez les Akan ?",
+        "options": [
+            {
+                "text": "L’attoungblan",
+                "correct": true
+            },
+            {
+                "text": "Le djembé",
+                "correct": false
+            },
+            {
+                "text": "Le balafon",
+                "correct": false
+            },
+            {
+                "text": "La kora",
+                "correct": false
+            }
+        ],
+        "explanation": "L’attoungblan sert à transmettre des messages et à annoncer les événements royaux.",
+        "hint": "Il « parle ».",
+        "points": 25,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "easy",
+        "type": "text",
+        "question": "Quel jeu traditionnel se joue avec des graines dans des trous ?",
+        "options": [
+            {
+                "text": "L’awalé",
+                "correct": true
+            },
+            {
+                "text": "Les échecs",
+                "correct": false
+            },
+            {
+                "text": "Les dames",
+                "correct": false
+            },
+            {
+                "text": "Le ludo",
+                "correct": false
+            }
+        ],
+        "explanation": "L’awalé se joue sur un plateau de bois à deux rangées de trous.",
+        "hint": "Des graines et un plateau.",
+        "points": 10,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle toile peinte est une spécialité des Sénoufo ?",
+        "options": [
+            {
+                "text": "Le wax",
+                "correct": false
+            },
+            {
+                "text": "Le kente",
+                "correct": false
+            },
+            {
+                "text": "Le bogolan",
+                "correct": false
+            },
+            {
+                "text": "La toile de Korhogo",
+                "correct": true
+            }
+        ],
+        "explanation": "La toile de Korhogo est un coton peint de motifs sénoufo.",
+        "hint": "Elle porte le nom d’une ville.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quelle ville est réputée pour la poterie traditionnelle de ses femmes ?",
+        "options": [
+            {
+                "text": "Katiola",
+                "correct": true
+            },
+            {
+                "text": "Grand-Bassam",
+                "correct": false
+            },
+            {
+                "text": "Divo",
+                "correct": false
+            },
+            {
+                "text": "San-Pédro",
+                "correct": false
+            }
+        ],
+        "explanation": "Les potières de Katiola façonnent jarres et canaris selon un savoir ancien.",
+        "hint": "Chef-lieu du Hambol.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Comment appelle-t-on en Côte d’Ivoire la fête du sacrifice, l’Aïd el-Kébir ?",
+        "options": [
+            {
+                "text": "Le Maouloud",
+                "correct": false
+            },
+            {
+                "text": "La Lailatoul Qadr",
+                "correct": false
+            },
+            {
+                "text": "La Tabaski",
+                "correct": true
+            },
+            {
+                "text": "Le Ramadan",
+                "correct": false
+            }
+        ],
+        "explanation": "La Tabaski est un jour férié en Côte d’Ivoire.",
+        "hint": "On y sacrifie un mouton.",
+        "points": 15,
+        "time_limit": 20
+    },
+    {
+        "category": "culture",
+        "difficulty": "medium",
+        "type": "text",
+        "question": "Quel instrument à cordes accompagne les griots mandingues du Nord ?",
+        "options": [
+            {
+                "text": "L’attoungblan",
+                "correct": false
+            },
+            {
+                "text": "Le balafon",
+                "correct": false
+            },
+            {
+                "text": "Le djembé",
+                "correct": false
+            },
+            {
+                "text": "La kora",
+                "correct": true
+            }
+        ],
+        "explanation": "La kora, harpe-luth à 21 cordes, accompagne les récits des griots malinké.",
+        "hint": "Elle a 21 cordes.",
+        "points": 15,
+        "time_limit": 20
+    }
+]

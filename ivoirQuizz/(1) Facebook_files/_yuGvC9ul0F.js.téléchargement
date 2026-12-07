@@ -1,0 +1,4 @@
+;/*FB_PKG_DELIM*/
+
+__d("PagesLaunchpointTabFalcoEvent",["FalcoLoggerInternal","getFalcoLogPolicy_DO_NOT_USE"],(function(t,n,r,o,a,i,l){"use strict";var e=r("getFalcoLogPolicy_DO_NOT_USE")("745"),s=o("FalcoLoggerInternal").create("pages_launchpoint_tab",e),u=s;l.default=u}),98);
+__d("PagesPageBookmarkLaunchpointImpressionFalcoEvent",["FalcoLoggerInternal","getFalcoLogPolicy_DO_NOT_USE"],(function(t,n,r,o,a,i,l){"use strict";var e=r("getFalcoLogPolicy_DO_NOT_USE")("1744144"),s=o("FalcoLoggerInternal").create("pages_page_bookmark_launchpoint_impression",e),u=s;l.default=u}),98);
