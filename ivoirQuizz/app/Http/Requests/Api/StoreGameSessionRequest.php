@@ -32,6 +32,10 @@ class StoreGameSessionRequest extends FormRequest
             'answers.*.question_id' => ['required', 'distinct', 'exists:questions,id'],
             'answers.*.selected_option_id' => ['nullable', 'exists:answers,id'],
             'answers.*.response_time_seconds' => ['required', 'integer', 'min:0', 'max:30'],
+            // Partie jouée hors ligne : identifiant fixé par l'app (un renvoi n'est pas recompté) et
+            // fin réelle de la partie, au plus 7 jours avant, pas dans le futur (5 min de marge d'horloge).
+            'client_id' => ['nullable', 'uuid'],
+            'played_at' => ['nullable', 'date', 'after_or_equal:'.now()->subDays(7)->toIso8601String(), 'before_or_equal:'.now()->addMinutes(5)->toIso8601String()],
         ];
     }
 

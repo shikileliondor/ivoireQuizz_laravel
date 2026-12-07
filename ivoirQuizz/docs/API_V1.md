@@ -197,6 +197,86 @@ Débite le prix configuré et termine la question avec le statut `skipped`, sans
 Ces routes exigent Sanctum. Une aide déjà utilisée ou une question terminée retourne `409` ;
 un solde insuffisant retourne `422`. Le client n'envoie jamais le prix ni le nouveau solde.
 
+## Jeu hors ligne
+
+Trois modes se jouent sans réseau : le lancement rapide, le quiz du jour et la campagne de la ville
+en cours. L'app télécharge un paquet quand elle a du réseau, joue en local, garde chaque partie
+terminée dans une file d'attente, puis l'envoie au retour du réseau. Ligue, coffres, défis et
+classements restent en ligne. Les indices et les passes (payés en pièces) ne sont pas proposés hors ligne.
+
+**Règles de la file d'attente (côté app)**
+
+- Chaque partie reçoit un `client_id` (UUID v4) au moment où elle se termine, et ne le change plus.
+- `played_at` : date et heure de fin de la partie, en ISO 8601. Elle doit dater de moins de 7 jours et
+  ne pas être dans le futur (5 minutes de marge pour l'horloge du téléphone).
+- Envoyer les parties **une par une, dans l'ordre où elles ont été jouées**, et **vider la file avant
+  toute partie en ligne** : une étape gagnée hors ligne débloque l'étape suivante seulement quand elle
+  est rejouée sur le serveur.
+- `201` (partie enregistrée) ou `200` (déjà reçue, rien n'est repayé) : retirer la partie de la file.
+- `422` : la partie est refusée (`errors.reason`, ou erreur de validation). La retirer aussi et prévenir le joueur.
+- `401`, `429`, `5xx` ou pas de réseau : garder la partie et réessayer plus tard.
+- Pièces, points, XP et série suivent les règles d'une partie en ligne. La série compte le jour de
+  `played_at`. La limite de pièces par jour et le bonus de première partie du jour comptent le jour de
+  l'envoi. Le bonus du quiz du jour n'est payé que si la partie est envoyée le jour même.
+
+### GET /api/quiz/offline-pack (lancement rapide)
+
+Toutes les questions actives du lancement rapide, en texte seul (ni logos ni images), au format de
+`GET /api/quiz/questions` (`options[].is_correct` compris). S'y ajoute le quiz du jour, valable
+seulement à la date `daily.date`. Télécharger ce paquet ne démarre aucune partie.
+
+```json
+{ "success": true, "data": { "generated_at": "…", "chrono_seconds": 10, "questions": [ … ], "daily": { "date": "2026-12-07", "questions": [ … ] } } }
+```
+
+La partie se renvoie avec la route habituelle `POST /api/sessions`, plus deux champs :
+`client_id` et `played_at`. Réponse `201`, ou `200` avec la même partie si elle a déjà été reçue.
+
+### GET /api/v1/offline/cities/{city}/pack (campagne)
+
+Uniquement pour une ville débloquée, sinon `422` avec `errors.reason = city_locked`. Le paquet
+contient toutes les étapes actives de la ville avec leur état (`is_unlocked`, `is_completed`, `stars`),
+leurs questions et les bonnes réponses (`answers[].is_correct`), les vies (`lives`, `max_lives`,
+`next_life_at`, `regeneration_minutes`) et les réglages du chrono (`chrono.questions`,
+`chrono.seconds_per_question`).
+
+Hors ligne, l'app applique elle-même les règles du serveur :
+- jouer seulement une étape débloquée, et débloquer l'étape suivante après une victoire
+  (`accuracy >= passing_score`) ;
+- en mode `level`, poser toutes les questions de l'étape ; en mode `chrono`, en tirer `chrono.questions` ;
+- retirer une vie après une défaite, et bloquer le jeu à 0 vie (une vie revient toutes les
+  `regeneration_minutes` minutes).
+
+### POST /api/v1/offline/game-sessions (campagne)
+
+```json
+{
+  "client_id": "6f1c1a52-…",
+  "level_id": 12,
+  "mode": "level",
+  "played_at": "2026-12-07T18:42:10+00:00",
+  "answers": [ { "question_id": 301, "answer_id": 1204, "response_time": 6 } ]
+}
+```
+
+Le serveur rejoue la partie comme une partie en ligne (démarrage, réponses, fin) : il revérifie le
+déblocage de l'étape, les vies, les temps de réponse et chaque réponse. `answer_id: null` compte comme
+une absence de réponse. La partie doit reprendre au moins la moitié des questions actuelles de l'étape.
+
+Réponse `201`, ou `200` avec `already_synced: true` si la partie a déjà été reçue :
+
+```json
+{ "success": true, "data": { "id": 88, "client_id": "6f1c1a52-…", "level_id": 12, "status": "completed", "score": 50, "accuracy": 100, "correct_answers": 5, "wrong_answers": 0, "rewards": { "xp": 40, "coins": 35, "gems": 0 }, "finished_at": "…", "already_synced": false } }
+```
+
+Refus `422`, avec `errors.reason` :
+
+| `reason` | Cause |
+|---|---|
+| `level_locked` | L'étape n'était pas débloquée sur le serveur. |
+| `no_lives` | Plus de vie sur le serveur au moment de l'envoi. |
+| `invalid_game` | Questions d'une autre étape, réponse étrangère, temps de réponse hors limite, etc. |
+
 ## Rate limiting
 
 - Auth: 5/min

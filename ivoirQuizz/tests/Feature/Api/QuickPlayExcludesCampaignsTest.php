@@ -21,11 +21,12 @@ class QuickPlayExcludesCampaignsTest extends TestCase
         Sanctum::actingAs(User::factory()->create());
 
         $categories = collect($this->getJson('/api/categories?has_questions=1')->assertOk()->json('data'))->keyBy('slug');
-        $this->assertEqualsCanonicalizing(
-            ['agriculture', 'culture', 'economie', 'gastronomie', 'geographie', 'histoire', 'monuments', 'musique', 'personnalites', 'sport'],
-            $categories->keys()->all(),
-        );
-        $this->assertSame([20], $categories->pluck('questions_count')->unique()->values()->all());
+        // Banques docs/questions (lot de 20 + lot 2), sans aucune question de ville.
+        $this->assertEquals([
+            'agriculture' => 50, 'culture' => 60, 'economie' => 65, 'education' => 25, 'energie' => 25,
+            'gastronomie' => 20, 'geographie' => 90, 'histoire' => 90, 'infrastructures' => 30, 'monuments' => 20,
+            'musique' => 20, 'patrimoine' => 35, 'personnalites' => 50, 'sport' => 20,
+        ], $categories->map(fn (array $category): int => (int) $category['questions_count'])->sortKeys()->all());
 
         $geographie = Category::query()->where('slug', 'geographie')->value('id');
         foreach (range(1, 5) as $ignored) {

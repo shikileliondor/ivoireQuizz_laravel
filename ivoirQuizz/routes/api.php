@@ -20,6 +20,7 @@ use App\Http\Controllers\Api\V1\GameMapController;
 use App\Http\Controllers\Api\V1\GameSessionController;
 use App\Http\Controllers\Api\V1\LeagueController;
 use App\Http\Controllers\Api\V1\LifeController;
+use App\Http\Controllers\Api\V1\OfflineCampaignController;
 use App\Http\Controllers\Api\V1\PassportController;
 use App\Http\Controllers\Api\V1\PasswordController;
 use App\Http\Controllers\Api\V1\ProfileController;
@@ -42,6 +43,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function (): void {
     Route::get('/achievements', [ProgressController::class, 'achievements']);
     Route::get('/friends/invite', [ProgressController::class, 'invite']);
     Route::get('/quiz/questions', [QuizController::class, 'getQuestions']);
+    Route::get('/quiz/offline-pack', [QuizController::class, 'offlinePack']);
     Route::post('/sessions', [LegacyGameSessionController::class, 'store']);
     Route::get('/sessions', [LegacyGameSessionController::class, 'index']);
     Route::get('/profile/stats', [LegacyProfileController::class, 'stats']);
@@ -98,6 +100,9 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/game-sessions/{session}/questions/{question}/skip', [QuestionAidController::class, 'skip'])->middleware('throttle:quiz-answer')->name('api.v1.game-sessions.skip');
         Route::post('/game-sessions/{session}/finish', [GameSessionController::class, 'finish'])->name('api.v1.game-sessions.finish');
         Route::post('/game-sessions/{session}/abandon', [GameSessionController::class, 'abandon'])->name('api.v1.game-sessions.abandon');
+
+        Route::get('/offline/cities/{city}/pack', [OfflineCampaignController::class, 'pack'])->name('api.v1.offline.city-pack');
+        Route::post('/offline/game-sessions', [OfflineCampaignController::class, 'sync'])->name('api.v1.offline.game-sessions');
 
         Route::get('/lives', [LifeController::class, 'index'])->name('api.v1.lives');
         Route::get('/streak', [StreakController::class, 'show'])->name('api.v1.streak');

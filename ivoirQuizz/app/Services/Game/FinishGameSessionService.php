@@ -6,6 +6,7 @@ use App\Enums\GameConstants;
 use App\Exceptions\Game\InvalidGameSessionException;
 use App\Models\GameSession;
 use App\Models\RewardTransaction;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -22,9 +23,10 @@ class FinishGameSessionService
         private PassportService $passports,
     ) {}
 
-    public function finish(GameSession $session): GameSession
+    /** $playedAt : moment réel d'une partie jouée hors ligne, pour la série. */
+    public function finish(GameSession $session, ?CarbonInterface $playedAt = null): GameSession
     {
-        return DB::transaction(function () use ($session): GameSession {
+        return DB::transaction(function () use ($session, $playedAt): GameSession {
             $session = GameSession::query()->with(['user', 'level.city.region', 'gameSessionAnswers'])->lockForUpdate()->findOrFail($session->id);
             if ($session->status !== GameConstants::STATUS_STARTED || $session->started_at?->lt(now()->subHours(GameConstants::MAX_SESSION_HOURS))) {
                 Log::warning('Invalid finish attempt', ['session_id' => $session->id, 'status' => $session->status]);
@@ -78,7 +80,7 @@ class FinishGameSessionService
             } else {
                 $this->lives->loseLife($user);
             }
-            $streakCoins = $this->rewards->addStreakCoins($user, (int) $this->streaks->updateAfterGame($user)->current_streak);
+            $streakCoins = $this->rewards->addStreakCoins($user, (int) $this->streaks->updateAfterGame($user, $playedAt)->current_streak);
             if ($streakCoins > 0) {
                 $session->update(['coins_earned' => $coins + $streakCoins]);
             }

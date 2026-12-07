@@ -10,7 +10,11 @@ use App\Models\GameSessionAnswer;
 use App\Models\Question;
 use App\Services\Game\RewardService;
 use App\Services\Game\StreakService;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -24,10 +28,35 @@ class GameSessionController extends Controller
         $questionIds = collect($input['answers'])->pluck('question_id')->map(fn ($id): int => (int) $id);
         $questionsById = Question::with('answers')
             ->whereIn('id', $questionIds)->get()->keyBy('id');
+        $playedAt = empty($input['played_at']) ? now() : Carbon::parse($input['played_at'])->setTimezone(config('app.timezone'));
+        $clientId = $input['client_id'] ?? null;
 
-        $session = DB::transaction(function () use ($input, $user, $questionsById, $streaks, $rewards): GameSession {
+        // Partie hors ligne renvoyée après une coupure : on rend celle déjà enregistrée, sans rien repayer.
+        if ($clientId && $existing = $this->synced($user->id, $clientId)) {
+            return $this->sessionResponse($existing, 200, 'Partie déjà enregistrée.');
+        }
+
+        try {
+            $session = $this->record($input, $user, $questionsById, $playedAt, $streaks, $rewards);
+        } catch (UniqueConstraintViolationException $e) {
+            return $this->sessionResponse($this->synced($user->id, (string) $clientId) ?? throw $e, 200, 'Partie déjà enregistrée.');
+        }
+
+        return $this->sessionResponse($session, 201, 'Session enregistrée avec succès.');
+    }
+
+    private function synced(int $userId, string $clientId): ?GameSession
+    {
+        return GameSession::query()->where('user_id', $userId)->where('client_uuid', $clientId)->first();
+    }
+
+    private function record(array $input, User $user, EloquentCollection $questionsById, Carbon $playedAt, StreakService $streaks, RewardService $rewards): GameSession
+    {
+        return DB::transaction(function () use ($input, $user, $questionsById, $playedAt, $streaks, $rewards): GameSession {
             $session = GameSession::create([
                 'user_id' => $user->id,
+                'client_uuid' => $input['client_id'] ?? null,
+                'played_offline' => ! empty($input['played_at']),
                 'category_id' => $input['category_id'] ?? null,
                 'mode' => $input['mode'] === 'category' ? 'level' : ($input['mode'] === 'daily' ? 'daily_challenge' : 'chrono'),
                 'status' => 'completed',
@@ -35,9 +64,9 @@ class GameSessionController extends Controller
                 'seconds_per_question' => $input['mode'] === 'chrono' ? (int) GameplaySetting::valueOf('chrono_seconds') : null,
                 'gameplay_config' => GameplaySetting::snapshot(),
                 'duration_seconds' => $input['duration_seconds'],
-                'started_at' => now()->subSeconds($input['duration_seconds']),
-                'finished_at' => now(),
-                'completed_at' => now(),
+                'started_at' => $playedAt->copy()->subSeconds($input['duration_seconds']),
+                'finished_at' => $playedAt,
+                'completed_at' => $playedAt,
             ]);
 
             $correct = 0;
@@ -72,7 +101,8 @@ class GameSessionController extends Controller
             $total = count($input['answers']);
             $winBonus = $won ? (int) GameplaySetting::valueOf('quick_win_coins') : 0;
             $coins = $rewards->addCappedGameCoins($user, $rewards->gameCoins($correct, $total, $winBonus), 'quick_game', $session->id);
-            if ($input['mode'] === 'daily') {
+            // Le bonus du quiz du jour ne vaut que le jour même : un quiz d'hier renvoyé aujourd'hui ne le prend pas.
+            if ($input['mode'] === 'daily' && $playedAt->isToday()) {
                 $coins += $rewards->addDailyCoins($user, 'daily_quiz_coins', 'daily_quiz', $session->id);
             }
 
@@ -94,14 +124,17 @@ class GameSessionController extends Controller
                 $rewards->addXp($user, $xp, 'game_session', $session->id, 'Game XP');
             }
             $user->increment('games_played');
-            $streakCoins = $rewards->addStreakCoins($user, (int) $streaks->updateAfterGame($user)->current_streak);
+            $streakCoins = $rewards->addStreakCoins($user, (int) $streaks->updateAfterGame($user, $playedAt)->current_streak);
             if ($streakCoins > 0) {
                 $session->update(['coins_earned' => $coins + $streakCoins]);
             }
 
             return $session->fresh();
         });
+    }
 
+    private function sessionResponse(GameSession $session, int $status, string $message): JsonResponse
+    {
         $session->load(['category', 'gameSessionAnswers.question.answers', 'gameSessionAnswers.answer']);
         $answers = $session->gameSessionAnswers->map(function (GameSessionAnswer $row): array {
             $correct = $row->question?->answers->firstWhere('is_correct', true);
@@ -124,7 +157,12 @@ class GameSessionController extends Controller
         return response()->json(['success' => true, 'data' => [
             'id' => $session->id,
             'category' => $session->category,
-            'mode' => $input['mode'],
+            'mode' => match ($session->mode) {
+                'level' => 'category',
+                'daily_challenge' => 'daily',
+                default => 'chrono',
+            },
+            'client_id' => $session->client_uuid,
             'score' => $session->score,
             'bonus_score' => $session->bonus_score,
             'total_score' => $session->total_score,
@@ -141,7 +179,7 @@ class GameSessionController extends Controller
             'duration_seconds' => $session->duration_seconds,
             'completed_at' => $session->completed_at?->toISOString(),
             'answers' => $answers,
-        ], 'message' => 'Session enregistrée avec succès.'], 201);
+        ], 'message' => $message], $status);
     }
 
     public function index(Request $request): JsonResponse
