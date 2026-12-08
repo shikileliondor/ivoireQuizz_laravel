@@ -24,7 +24,8 @@ class PushAutomationController extends Controller
         $automations = collect(PushCatalog::all())->map(fn (array $definition, string $key) => PushAutomation::for($key));
 
         return view('admin.automations.index', [
-            'reminders' => $automations->only(array_keys(PushCatalog::reminders())),
+            'game' => collect(PushCatalog::GAME_EVENTS)->mapWithKeys(fn (string $key) => [$key => $automations[$key]]),
+            'reminders' => $automations->only(array_keys(PushCatalog::reminders()))->except(PushCatalog::GAME_EVENTS),
             'actions' => $automations->only(array_keys(PushCatalog::actions())),
             'counts' => PushLog::query()
                 ->where('created_at', '>=', now()->subDays(7))

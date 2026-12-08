@@ -27,6 +27,8 @@ class WeeklyLeagueGame extends Model
         'rank_after' => 'integer',
         'group_size' => 'integer',
         'finished_at' => 'datetime',
+        // Félicitations renvoyées par /finish (GameCelebrationService), null si la partie a été close sans le joueur.
+        'celebration' => 'array',
     ];
 
     public function user(): BelongsTo

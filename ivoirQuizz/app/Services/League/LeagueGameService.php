@@ -10,6 +10,8 @@ use App\Models\User;
 use App\Models\WeeklyLeagueAnswer;
 use App\Models\WeeklyLeagueGame;
 use App\Models\WeeklyLeagueSeason;
+use App\Services\Game\GameCelebrationService;
+use App\Services\Game\StreakService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -31,7 +33,11 @@ class LeagueGameService
     /** L'app ne peut pas annoncer plus de temps que le serveur n'en a mesuré (marge d'arrondi). */
     public const CLOCK_TOLERANCE_MS = 1000;
 
-    public function __construct(private LeagueSeasonService $seasons) {}
+    public function __construct(
+        private LeagueSeasonService $seasons,
+        private StreakService $streaks,
+        private GameCelebrationService $celebrations,
+    ) {}
 
     /** Démarre une partie ; la première de la semaine place le joueur dans un groupe. */
     public function start(User $user): WeeklyLeagueGame
@@ -129,10 +135,26 @@ class LeagueGameService
         });
     }
 
-    /** Termine la partie et verse ses points ; un second appel renvoie le même résultat. */
+    /**
+     * Termine la partie et verse ses points ; un second appel renvoie le même résultat.
+     * La partie terminée par le joueur compte pour sa série ; ses félicitations sont gardées sur la partie.
+     */
     public function finish(User $user, int $gameId): WeeklyLeagueGame
     {
-        return $this->seasons->settle(WeeklyLeagueGame::query()->where('user_id', $user->id)->findOrFail($gameId));
+        $game = WeeklyLeagueGame::query()->where('user_id', $user->id)->findOrFail($gameId);
+        if ($game->isFinished()) {
+            return $game;
+        }
+
+        $before = $this->celebrations->before($user);
+        $game = $this->seasons->settle($game);
+        // Statut changé par cet appel : pas par un appel simultané, ni par la clôture de la saison.
+        if ($game->wasChanged('status')) {
+            $this->streaks->updateAfterGame($user);
+            $game->update(['celebration' => $this->celebrations->after($user, $before)]);
+        }
+
+        return $game;
     }
 
     /**

@@ -4,6 +4,7 @@
     $definition = $automation->definition();
     $settings = $automation->settingsWithDefaults();
     $isReminder = $automation->isReminder();
+    $capped = $automation->countsAsReminder();
 @endphp
 
 @section('title', $definition['label'])
@@ -11,7 +12,7 @@
 @section('content')
     <x-admin.page-header :title="$definition['label']" :subtitle="$definition['description']" :back="route('admin.automations.index')">
         <x-slot:actions>
-            <x-admin.badge :color="$isReminder ? 'purple' : 'blue'">{{ $isReminder ? 'Relance' : 'Action' }}</x-admin.badge>
+            <x-admin.badge :color="$isReminder ? 'purple' : 'blue'">{{ $capped ? 'Relance' : ($isReminder ? 'Annonce' : 'Action') }}</x-admin.badge>
             <x-admin.active :active="$automation->enabled" />
         </x-slot:actions>
     </x-admin.page-header>
@@ -94,7 +95,14 @@
 
             @if ($isReminder)
                 <section class="card p-5 text-xs text-slate-500">
-                    Cette relance respecte les <a href="{{ route('admin.automations.index') }}" class="font-medium text-brand-600 hover:text-brand-700">règles communes</a> : plafond par joueur et par jour, et heures calmes.
+                    @if ($capped)
+                        Cette relance respecte les <a href="{{ route('admin.automations.index') }}" class="font-medium text-brand-600 hover:text-brand-700">règles communes</a> : plafond par joueur et par jour, et heures calmes.
+                        @if (in_array($automation->key, \App\Services\Notifications\PushCatalog::ONE_PER_DAY, true))
+                            <span class="mt-2 block">Au plus une relance Ligue / série par joueur et par jour : fin de saison et série en danger ne se cumulent pas.</span>
+                        @endif
+                    @else
+                        Attend la fin des <a href="{{ route('admin.automations.index') }}" class="font-medium text-brand-600 hover:text-brand-700">heures calmes</a> ; ne compte pas dans le plafond des relances.
+                    @endif
                     @if ($automation->last_run_at)
                         <span class="mt-2 block">Dernier passage : {{ $automation->last_run_at->format('d/m/Y H:i') }}.</span>
                     @endif

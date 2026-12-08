@@ -26,6 +26,16 @@ final class PushCatalog
         'quiet_end' => ['default' => 7, 'label' => 'Heures calmes : fin (h)', 'min' => 0, 'max' => 23],
     ];
 
+    /**
+     * Notifications de la Ligue et de la série, en tête de la page admin. Leur data.type est lu par l'app :
+     * league_season_ending, league_season_result, streak_at_risk (clé « streak_risk », gardée pour les
+     * réglages déjà enregistrés).
+     */
+    public const GAME_EVENTS = ['league_season_ending', 'league_season_result', 'streak_risk'];
+
+    /** Relances dont un joueur reçoit au plus une par jour, toutes confondues. */
+    public const ONE_PER_DAY = ['league_season_ending', 'streak_risk'];
+
     private const HOUR = ['label' => 'Heure d’envoi (h)', 'min' => 0, 'max' => 23, 'hint' => 'Heure d’Abidjan.'];
 
     private const TYPES = [
@@ -96,7 +106,7 @@ final class PushCatalog
             'label' => 'Série en danger',
             'description' => 'Le soir, prévient le joueur qui a une série en cours mais n’a pas encore joué dans la journée.',
             'category' => self::REMINDER,
-            'data' => ['type' => 'streak'],
+            'data' => ['type' => 'streak_at_risk'],
             'settings' => [
                 'hour' => ['default' => 19] + self::HOUR,
                 'min_streak' => ['default' => 2, 'label' => 'Série minimale (jours)', 'min' => 1, 'max' => 30],
@@ -106,13 +116,14 @@ final class PushCatalog
                     'label' => 'Message',
                     'title' => 'Ta série est en danger 🔥',
                     'bodies' => [
-                        '{prenom}, ta série de {serie} jours s’arrête à minuit. Une partie suffit !',
-                        'Plus que quelques heures pour sauver ta série de {serie} jours !',
+                        'Ta série de {days} jours va s’arrêter, joue une partie !',
+                        '{prenom}, plus que quelques heures pour sauver ta série de {days} jours !',
                     ],
                 ],
             ],
-            'variables' => ['prenom' => 'prénom du joueur', 'serie' => 'jours de série'],
-            'sample' => ['serie' => 12],
+            // {serie} reste accepté pour les textes enregistrés avant {days}.
+            'variables' => ['prenom' => 'prénom du joueur', 'days' => 'jours de série'],
+            'sample' => ['days' => 12, 'serie' => 12],
         ],
         'lives_full' => [
             'label' => 'Vies rechargées',
@@ -169,24 +180,41 @@ final class PushCatalog
             'variables' => ['prenom' => 'prénom du joueur', 'ami' => 'pseudo du lanceur du défi'],
             'sample' => ['ami' => 'Awa'],
         ],
-        'season_ending' => [
-            'label' => 'Fin de saison de ligue',
-            'description' => 'Prévient les membres d’une ligue peu avant la fin de la saison. Une seule fois par saison.',
+        'league_season_ending' => [
+            'label' => 'Ligue : fin de saison proche',
+            'description' => 'Prévient les joueurs qui ont joué en Ligue cette saison, peu avant la fin, avec leur rang. Une seule fois par saison.',
             'category' => self::REMINDER,
-            'every' => 60,
-            'data' => ['type' => 'league'],
+            'every' => 10,
+            'data' => ['type' => 'league_season_ending'],
             'settings' => [
-                'hours_before' => ['default' => 24, 'label' => 'Prévenir avant la fin (heures)', 'min' => 1, 'max' => 72],
+                'hours_before' => ['default' => 6, 'label' => 'Prévenir avant la fin (heures)', 'min' => 1, 'max' => 48, 'hint' => 'La saison finit le dimanche à minuit (Abidjan). Rien ne part pendant les heures calmes : si elles commencent à 21 h, prévoir au moins 3 h.'],
             ],
             'segments' => [
                 'default' => [
                     'label' => 'Message',
-                    'title' => 'Fin de saison dans {heures} h 🏆',
-                    'bodies' => ['Dernière ligne droite en {ligue}, {prenom} ! Une partie pour finir plus haut ?'],
+                    'title' => 'Plus que {hours} h ! ⏳',
+                    'bodies' => ['Tu es {rank} en {division}, défends ta place.'],
                 ],
             ],
-            'variables' => ['prenom' => 'prénom du joueur', 'ligue' => 'nom de la ligue', 'heures' => 'heures restantes'],
-            'sample' => ['ligue' => 'Ligue Or', 'heures' => 24],
+            'variables' => ['prenom' => 'prénom du joueur', 'rank' => 'rang dans le groupe (1er, 4e…)', 'division' => 'division (Bronze, Argent…)', 'hours' => 'heures restantes'],
+            'sample' => ['rank' => '4e', 'division' => 'Argent', 'hours' => 6],
+        ],
+        'league_season_result' => [
+            'label' => 'Ligue : résultat de la saison',
+            'description' => 'À la clôture de la saison, annonce à chaque joueur classé sa montée, son maintien ou sa descente. Attend la fin des heures calmes ; hors plafond des relances.',
+            'category' => self::REMINDER,
+            // Annonce, pas une relance : ne compte pas dans le plafond quotidien.
+            'capped' => false,
+            'every' => 10,
+            'data' => ['type' => 'league_season_result'],
+            'settings' => [],
+            'segments' => [
+                'promoted' => ['label' => 'Montée', 'title' => 'Promu en {division} ! 🎉', 'bodies' => ['Tu finis {rank} de ton groupe. Nouvelle saison, nouveaux adversaires !']],
+                'stayed' => ['label' => 'Maintien', 'title' => 'Maintenu en {division}', 'bodies' => ['Tu finis {rank} de ton groupe. Nouvelle saison : vise la montée !']],
+                'relegated' => ['label' => 'Descente', 'title' => 'Retour en {division}', 'bodies' => ['Tu finis {rank} de ton groupe. Nouvelle saison : à toi de remonter !']],
+            ],
+            'variables' => ['prenom' => 'prénom du joueur', 'rank' => 'rang final dans le groupe (1er, 4e…)', 'division' => 'division de la nouvelle saison'],
+            'sample' => ['rank' => '3e', 'division' => 'Argent'],
         ],
         'friend_request' => [
             'label' => 'Demande d’ami',
@@ -263,6 +291,12 @@ final class PushCatalog
             'sample' => ['montant' => 100, 'monnaie' => 'pièces'],
         ],
     ];
+
+    /** Rang en toutes lettres pour les textes : 1er, 2e, 3e… */
+    public static function ordinal(int $rank): string
+    {
+        return $rank === 1 ? '1er' : $rank.'e';
+    }
 
     /** @return array<string, array> */
     public static function all(): array

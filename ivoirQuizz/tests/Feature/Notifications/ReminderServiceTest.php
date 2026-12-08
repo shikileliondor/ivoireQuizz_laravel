@@ -166,22 +166,18 @@ class ReminderServiceTest extends TestCase
         $this->assertNull($this->messageFor('challenger'));
     }
 
-    public function test_season_ending_and_unopened_chest_reminders(): void
+    public function test_unopened_chest_reminder(): void
     {
         $this->travelTo(Carbon::parse('2026-11-05 17:00'));
         $player = $this->playerWithDevice('player', ['name' => 'Koffi Kouassi', 'created_at' => now()->subDays(30), 'last_activity_date' => today()]);
 
-        $leagueId = DB::table('leagues')->insertGetId(['name' => 'Ligue Or', 'slug' => 'or', 'rank_order' => 3, 'created_at' => now(), 'updated_at' => now()]);
-        $seasonId = DB::table('league_seasons')->insertGetId(['league_id' => $leagueId, 'starts_at' => now()->subDays(6), 'ends_at' => now()->addHours(20), 'status' => 'active', 'created_at' => now(), 'updated_at' => now()]);
-        DB::table('league_members')->insert(['league_season_id' => $seasonId, 'user_id' => $player->id, 'created_at' => now(), 'updated_at' => now()]);
-
         $chestId = DB::table('chests')->insertGetId(['name' => 'Coffre d’or', 'type' => 'gold', 'created_at' => now(), 'updated_at' => now()]);
         DB::table('user_chests')->insert(['user_id' => $player->id, 'chest_id' => $chestId, 'status' => 'available', 'created_at' => now()->subDays(2), 'updated_at' => now()->subDays(2)]);
 
-        $this->assertSame(['chest_reminder' => 1, 'season_ending' => 1], array_filter(app(ReminderService::class)->tick()));
+        $this->assertSame(['chest_reminder' => 1], array_filter(app(ReminderService::class)->tick()));
 
         $titles = collect(Http::recorded())->map(fn (array $pair) => $pair[0]['message']['notification']['title'])->all();
-        $this->assertEqualsCanonicalizing(['Un coffre t’attend 🎁', 'Fin de saison dans 20 h 🏆'], $titles);
+        $this->assertSame(['Un coffre t’attend 🎁'], $titles);
     }
 
     public function test_disabled_reminder_is_skipped_and_heartbeat_is_recorded(): void

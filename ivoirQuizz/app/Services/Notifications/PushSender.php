@@ -107,7 +107,7 @@ class PushSender
             'user_id' => $message['user_id'],
             'type' => $automation->key,
             'ref' => $message['ref'],
-            'is_reminder' => $automation->isReminder(),
+            'is_reminder' => $automation->countsAsReminder(),
             'created_at' => $now,
         ], $messages));
     }

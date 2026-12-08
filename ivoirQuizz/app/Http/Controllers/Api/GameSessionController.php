@@ -8,6 +8,7 @@ use App\Models\GameplaySetting;
 use App\Models\GameSession;
 use App\Models\GameSessionAnswer;
 use App\Models\Question;
+use App\Services\Game\GameCelebrationService;
 use App\Services\Game\RewardService;
 use App\Services\Game\StreakService;
 use App\Models\User;
@@ -20,7 +21,7 @@ use Illuminate\Support\Facades\DB;
 
 class GameSessionController extends Controller
 {
-    public function store(StoreGameSessionRequest $request, StreakService $streaks, RewardService $rewards): JsonResponse
+    public function store(StoreGameSessionRequest $request, StreakService $streaks, RewardService $rewards, GameCelebrationService $celebrations): JsonResponse
     {
         $input = $request->validated();
         $input['mode'] = $input['mode'] === 'mixed' ? 'chrono' : $input['mode'];
@@ -33,16 +34,17 @@ class GameSessionController extends Controller
 
         // Partie hors ligne renvoyée après une coupure : on rend celle déjà enregistrée, sans rien repayer.
         if ($clientId && $existing = $this->synced($user->id, $clientId)) {
-            return $this->sessionResponse($existing, 200, 'Partie déjà enregistrée.');
+            return $this->sessionResponse($existing, 200, 'Partie déjà enregistrée.', $celebrations->none($user));
         }
 
+        $before = $celebrations->before($user);
         try {
             $session = $this->record($input, $user, $questionsById, $playedAt, $streaks, $rewards);
         } catch (UniqueConstraintViolationException $e) {
-            return $this->sessionResponse($this->synced($user->id, (string) $clientId) ?? throw $e, 200, 'Partie déjà enregistrée.');
+            return $this->sessionResponse($this->synced($user->id, (string) $clientId) ?? throw $e, 200, 'Partie déjà enregistrée.', $celebrations->none($user));
         }
 
-        return $this->sessionResponse($session, 201, 'Session enregistrée avec succès.');
+        return $this->sessionResponse($session, 201, 'Session enregistrée avec succès.', $celebrations->after($user, $before));
     }
 
     private function synced(int $userId, string $clientId): ?GameSession
@@ -133,7 +135,8 @@ class GameSessionController extends Controller
         });
     }
 
-    private function sessionResponse(GameSession $session, int $status, string $message): JsonResponse
+    /** @param  array  $celebration  unlocked_badges, streak, city_completed (GameCelebrationService) */
+    private function sessionResponse(GameSession $session, int $status, string $message, array $celebration): JsonResponse
     {
         $session->load(['category', 'gameSessionAnswers.question.answers', 'gameSessionAnswers.answer']);
         $answers = $session->gameSessionAnswers->map(function (GameSessionAnswer $row): array {
@@ -179,6 +182,7 @@ class GameSessionController extends Controller
             'duration_seconds' => $session->duration_seconds,
             'completed_at' => $session->completed_at?->toISOString(),
             'answers' => $answers,
+            ...$celebration,
         ], 'message' => $message], $status);
     }
 

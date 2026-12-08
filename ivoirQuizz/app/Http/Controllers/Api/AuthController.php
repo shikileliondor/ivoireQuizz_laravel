@@ -6,6 +6,7 @@ use App\Support\PasswordRule;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Game\RewardService;
+use App\Services\User\PlayerLevelService;
 use App\Support\Pseudo;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -107,7 +108,7 @@ class AuthController extends Controller
     /**
      * Return authenticated user profile with counts.
      */
-    public function me(Request $request): JsonResponse
+    public function me(Request $request, PlayerLevelService $levels): JsonResponse
     {
         /** @var User $user */
         $user = $request->user();
@@ -116,6 +117,8 @@ class AuthController extends Controller
         $userData = $user->toArray();
         $userData['friends_count'] = $user->friends->count();
         $userData['game_sessions_count'] = $user->game_sessions_count;
+        // Niveau du joueur (1 au départ), calculé sur l'XP : l'app félicite un passage de niveau.
+        $userData['level'] = $levels->levelForXp(max(0, (int) $user->xp_total));
 
         return $this->successResponse(
             $userData,

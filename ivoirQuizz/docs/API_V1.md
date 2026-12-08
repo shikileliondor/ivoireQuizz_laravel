@@ -106,7 +106,26 @@ Succès:
 Le backend calcule `is_correct`, points et XP.
 
 ### POST /game-sessions/{session}/finish
-Termine une session active si toutes les questions ont reçu une réponse. Retourne score, accuracy, récompenses et statut.
+Termine une session active si toutes les questions ont reçu une réponse. Retourne score, accuracy, récompenses et statut, plus les félicitations ci-dessous.
+
+### Félicitations de fin de partie
+`POST /api/sessions` (partie rapide), `POST /game-sessions/{session}/finish` (Campagne) et `POST /league/games/{game}/finish` (Ligue) ajoutent trois champs dans `data`, à côté des champs existants :
+
+```json
+{
+  "unlocked_badges": [{ "id": "quiz_veteran", "name": "Quiz passionné", "description": "10 parties jouées" }],
+  "streak": { "current": 5, "longest": 12, "extended_today": true },
+  "city_completed": { "name": "Bouaké", "next_city_name": "Yamoussoukro" }
+}
+```
+
+- `unlocked_badges` : badges débloqués par cette partie, sinon `[]`. Un badge n'est annoncé qu'une fois ; il reste acquis sur `GET /api/achievements` même si sa condition ne l'est plus.
+- `streak` : jours d'affilée avec au moins une partie terminée (tous modes, Ligue comprise). `extended_today` vaut `true` seulement pour la première partie du jour (Africa/Abidjan, même date que l'UTC du serveur).
+- `city_completed` : seulement en Campagne, quand cette partie termine la ville (ville terminée pour la première fois). `next_city_name` est la ville suivante sur la carte, `null` après la dernière. Sinon `null`, aussi en partie rapide et en Ligue.
+
+Une partie déjà enregistrée (`client_id` renvoyé) renvoie `[]`, la série actuelle avec `extended_today: false` et `null`. Un second appel à `/league/games/{game}/finish` renvoie exactement la même réponse que le premier.
+
+`GET /api/auth/me` renvoie `data.level` (entier, 1 au départ), calculé sur l'XP : l'app félicite un passage de niveau.
 
 ### POST /game-sessions/{session}/abandon
 Marque la session `abandoned`; aucune récompense.

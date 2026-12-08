@@ -56,6 +56,12 @@ class PushAutomation extends Model
         return $this->definition()['category'] === PushCatalog::REMINDER;
     }
 
+    /** Relance soumise au plafond quotidien. Le résultat de Ligue, envoyé par le planificateur, n'en est pas une. */
+    public function countsAsReminder(): bool
+    {
+        return $this->isReminder() && ($this->definition()['capped'] ?? true);
+    }
+
     public function setting(string $name): mixed
     {
         return $this->settingsWithDefaults()[$name] ?? null;

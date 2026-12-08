@@ -4,14 +4,14 @@ namespace App\Services\Notifications;
 
 use App\Enums\GameConstants;
 use App\Enums\UserStatus;
-use App\Models\LeagueMember;
-use App\Models\LeagueSeason;
 use App\Models\PushAutomation;
 use App\Models\PushLog;
 use App\Models\PushNotification;
 use App\Models\Question;
 use App\Models\User;
 use App\Models\UserChest;
+use App\Models\WeeklyLeaguePlayer;
+use App\Models\WeeklyLeagueSeason;
 use App\Services\Admin\PushNotificationService;
 use Generator;
 use Illuminate\Database\Eloquent\Builder;
@@ -25,7 +25,8 @@ use Throwable;
  * du back-office et les relances automatiques qui sont dues.
  *
  * Chaque relance produit des « candidats » par paquets de 500 joueurs, puis passe par les mêmes filtres :
- * pas deux fois la même (type + ref), pas plus de N relances par joueur et par jour.
+ * pas deux fois la même (type + ref), une seule relance Ligue / série par jour (PushCatalog::ONE_PER_DAY),
+ * pas plus de N relances par joueur et par jour. Seuls les joueurs actifs avec un appareil sont visés.
  */
 class ReminderService
 {
@@ -137,12 +138,19 @@ class ReminderService
             'lives_full' => $this->livesFull($now),
             'chest_reminder' => $this->chestReminder($automation, $now),
             'challenge_reminder' => $this->challengeReminder($automation, $now),
-            'season_ending' => $this->seasonEnding($automation, $now),
+            'league_season_ending' => $this->leagueSeasonEnding($automation, $now),
+            'league_season_result' => $this->leagueSeasonResult($now),
         };
 
         $queued = 0;
         foreach ($candidates as $batch) {
-            $batch = $this->underDailyCap($this->withoutDuplicates($automation->key, $batch), $now);
+            $batch = $this->withoutDuplicates($automation->key, $batch);
+            if (in_array($automation->key, PushCatalog::ONE_PER_DAY, true)) {
+                $batch = $this->withoutOnePerDayAlreadySent($batch, $now);
+            }
+            if ($automation->countsAsReminder()) {
+                $batch = $this->underDailyCap($batch, $now);
+            }
             $queued += $this->sender->queue($automation, array_map(fn (array $candidate) => $this->sender->message(
                 $automation,
                 $candidate['user'],
@@ -250,7 +258,9 @@ class ReminderService
         foreach ($users->lazyById(PushSender::CHUNK)->chunk(PushSender::CHUNK) as $chunk) {
             yield $chunk->map(fn (User $user) => [
                 'user' => $user,
-                'vars' => ['serie' => $user->userStreaks->current_streak],
+                // {serie} : nom de la variable avant {days}, encore présent dans des textes enregistrés.
+                'vars' => ['days' => $user->userStreaks->current_streak, 'serie' => $user->userStreaks->current_streak],
+                'data' => ['streak' => $user->userStreaks->current_streak],
                 'ref' => $now->toDateString(),
             ])->values()->all();
         }
@@ -327,23 +337,69 @@ class ReminderService
         }
     }
 
-    private function seasonEnding(PushAutomation $automation, Carbon $now): Generator
+    /** Ligue : joueurs de la saison en cours (inscrits par leur première partie), avec leur rang actuel. */
+    private function leagueSeasonEnding(PushAutomation $automation, Carbon $now): Generator
     {
-        $seasons = LeagueSeason::query()
-            ->where('status', 'active')
+        $seasons = WeeklyLeagueSeason::query()
+            ->where('status', WeeklyLeagueSeason::ACTIVE)
             ->whereBetween('ends_at', [$now, $now->copy()->addHours((int) $automation->setting('hours_before'))])
-            ->with('league')
             ->get();
 
         foreach ($seasons as $season) {
-            $vars = [
-                'ligue' => $season->league?->name ?? 'ligue',
-                'heures' => max(1, (int) ceil($now->diffInHours($season->ends_at, true))),
-            ];
-            $members = $this->reachableUsers()->whereIn('id', LeagueMember::query()->where('league_season_id', $season->id)->select('user_id'));
+            $hours = max(1, (int) ceil($now->diffInSeconds($season->ends_at, true) / 3600));
+            $batch = [];
+            foreach ($season->groups()->lazyById(100) as $group) {
+                $players = $group->ranking()->get(['id', 'user_id'])->values();
+                $users = $this->reachableUsers()->whereIn('id', $players->pluck('user_id'))->get()->keyBy('id');
 
-            foreach ($members->lazyById(PushSender::CHUNK)->chunk(PushSender::CHUNK) as $chunk) {
-                yield $chunk->map(fn (User $user) => ['user' => $user, 'vars' => $vars, 'ref' => (string) $season->id])->values()->all();
+                foreach ($players as $index => $player) {
+                    if ($user = $users->get($player->user_id)) {
+                        $batch[] = [
+                            'user' => $user,
+                            'vars' => ['rank' => PushCatalog::ordinal($index + 1), 'division' => $group->division->label(), 'hours' => $hours],
+                            'data' => ['season_id' => $season->id, 'rank' => $index + 1, 'division' => $group->division->value],
+                            'ref' => (string) $season->id,
+                        ];
+                        if (count($batch) === PushSender::CHUNK) {
+                            yield $batch;
+                            $batch = [];
+                        }
+                    }
+                }
+            }
+
+            if ($batch !== []) {
+                yield $batch;
+            }
+        }
+    }
+
+    /**
+     * Ligue : résultat de chaque joueur classé d'une saison close depuis moins de 24 h. Une clôture
+     * pendant les heures calmes (dimanche minuit) part à leur fin.
+     */
+    private function leagueSeasonResult(Carbon $now): Generator
+    {
+        $seasons = WeeklyLeagueSeason::query()
+            ->where('status', WeeklyLeagueSeason::CLOSED)
+            ->where('closed_at', '>=', $now->copy()->subDay())
+            ->pluck('id');
+
+        foreach ($seasons as $seasonId) {
+            $players = WeeklyLeaguePlayer::query()
+                ->where('season_id', $seasonId)
+                ->whereNotNull('final_rank')
+                ->whereIn('user_id', $this->reachableUsers()->select('id'))
+                ->with('user');
+
+            foreach ($players->lazyById(PushSender::CHUNK)->chunk(PushSender::CHUNK) as $chunk) {
+                yield $chunk->map(fn (WeeklyLeaguePlayer $player) => [
+                    'user' => $player->user,
+                    'segment' => $player->outcome,
+                    'vars' => ['rank' => PushCatalog::ordinal($player->final_rank), 'division' => $player->to_division->label()],
+                    'data' => ['season_id' => $seasonId, 'outcome' => $player->outcome, 'rank' => $player->final_rank, 'division' => $player->to_division->value],
+                    'ref' => (string) $seasonId,
+                ])->values()->all();
             }
         }
     }
@@ -365,6 +421,23 @@ class ReminderService
 
         return array_values(array_filter($batch, fn (array $candidate) => ($candidate['ref'] ?? null) === null
             || ! $sent->has($candidate['user']->id.'|'.$candidate['ref'])));
+    }
+
+    /** Retire les joueurs qui ont déjà reçu aujourd'hui une relance Ligue / série. */
+    private function withoutOnePerDayAlreadySent(array $batch, Carbon $now): array
+    {
+        if ($batch === []) {
+            return $batch;
+        }
+
+        $sent = PushLog::query()
+            ->whereIn('type', PushCatalog::ONE_PER_DAY)
+            ->where('created_at', '>=', $now->copy()->startOfDay())
+            ->whereIn('user_id', array_map(fn (array $candidate) => $candidate['user']->id, $batch))
+            ->pluck('user_id')
+            ->flip();
+
+        return array_values(array_filter($batch, fn (array $candidate) => ! $sent->has($candidate['user']->id)));
     }
 
     /** Retire les joueurs qui ont déjà atteint le plafond de relances du jour. */

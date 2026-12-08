@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\Game\AnswerLeagueQuestionRequest;
 use App\Models\Question;
 use App\Models\WeeklyLeagueGame;
+use App\Services\Game\GameCelebrationService;
 use App\Services\League\LeagueGameService;
 use App\Services\League\LeagueSeasonService;
 use Illuminate\Http\JsonResponse;
@@ -59,11 +60,15 @@ class WeeklyLeagueController extends Controller
         }
     }
 
-    public function finish(Request $request, int $game, LeagueGameService $games): JsonResponse
+    public function finish(Request $request, int $game, LeagueGameService $games, GameCelebrationService $celebrations): JsonResponse
     {
         $result = $games->finish($request->user(), $game);
 
-        return $this->success('Partie de Ligue terminée.', $this->result($result));
+        return $this->success('Partie de Ligue terminée.', [
+            ...$this->result($result),
+            // Partie close par la saison avant que le joueur la termine : rien à fêter.
+            ...($result->celebration ?? $celebrations->none($request->user())),
+        ]);
     }
 
     private function result(WeeklyLeagueGame $game): array

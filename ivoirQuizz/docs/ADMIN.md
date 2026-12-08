@@ -76,15 +76,18 @@ Deux familles, définies dans `App\Services\Notifications\PushCatalog`. L'admin 
   | Relance | Quand | Règle |
   | --- | --- | --- |
   | Rappel du matin | 8 h | Rien si le joueur a joué dans la journée. Le texte dépend de sa situation : nouveau joueur, série en cours, question du matin, absent depuis plus de 8 jours (un rappel tous les 3 jours), endormi après 31 jours (un rappel par semaine). Plus rien après 90 jours. |
-  | Série en danger | 19 h | Série d'au moins 2 jours et pas encore joué aujourd'hui. |
+  | Série en danger | 19 h | Série d'au moins 2 jours et pas encore joué aujourd'hui (une partie de Ligue compte). |
   | Vies rechargées | Toutes les 10 min | Joueur tombé à 0 vie, une fois toutes ses vies revenues. |
   | Coffre à ouvrir | 17 h | Coffre disponible depuis plus de 24 h. Une fois par coffre. |
   | Défi sans réponse | Toutes les heures | Défi reçu il y a plus de 24 h et pas joué. Une fois par défi. |
-  | Fin de saison de ligue | Toutes les heures | 24 h avant la fin. Une fois par saison. |
+  | Ligue : fin de saison proche | Toutes les 10 min | 6 h avant la fin (dimanche 18 h), aux joueurs qui ont joué en Ligue cette saison, avec leur rang. Une fois par saison. |
+  | Ligue : résultat de la saison | Toutes les 10 min | À la clôture, à chaque joueur classé : montée, maintien ou descente. Attend la fin des heures calmes ; hors plafond. |
 
-  Les relances respectent deux règles communes : 2 relances au maximum par joueur et par jour, et aucune relance pendant les heures calmes (21 h – 7 h, heure d'Abidjan, c'est-à-dire UTC). Chaque envoi est journalisé dans `push_logs`, qui est purgée après 90 jours. Ce journal sert au plafond, à éviter les doublons et aux statistiques.
+  Les relances respectent deux règles communes : 2 relances au maximum par joueur et par jour, et aucune relance pendant les heures calmes (21 h – 7 h, heure d'Abidjan, c'est-à-dire UTC). En plus, « Ligue : fin de saison proche » et « Série en danger » ne se cumulent pas : une seule des deux par joueur et par jour. Chaque envoi est journalisé dans `push_logs`, qui est purgée après 90 jours. Ce journal sert au plafond, à éviter les doublons et aux statistiques (colonne « Envoyées (7 j) »).
 
-Côté app, `data.type` indique l'écran à ouvrir : `daily_reminder`, `streak`, `lives`, `chests`, `league`, `challenge` (avec `code`), `friend_request`, `friend_accepted`, `report_fixed`, `gift`, `admin_broadcast`. Les types que l'app ne connaît pas ouvrent l'accueil.
+  Ces trois notifications sont regroupées en tête de la page Notifications auto, section « Ligue et série » ; textes modifiables avec `{rank}`, `{division}`, `{days}`, `{hours}` (et `{prenom}`).
+
+Côté app, `data.type` indique l'écran à ouvrir : `daily_reminder`, `streak_at_risk` (avec `streak`), `league_season_ending` et `league_season_result` (avec `season_id`, `rank`, `division`, et `outcome` pour le résultat), `lives`, `chests`, `challenge` (avec `code`), `friend_request`, `friend_accepted`, `report_fixed`, `gift`, `admin_broadcast`. Les types que l'app ne connaît pas ouvrent l'accueil.
 
 ## Planificateur et file d'attente (LWS)
 

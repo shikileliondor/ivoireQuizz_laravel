@@ -12,6 +12,12 @@
             if (($hour = $automation->setting('hour')) !== null) {
                 return 'Chaque jour à '.$hour.' h';
             }
+            if (($before = $automation->setting('hours_before')) !== null) {
+                return $before.' h avant la fin';
+            }
+            if (! $automation->countsAsReminder()) {
+                return 'À la clôture';
+            }
 
             return ($definition['every'] ?? 60) >= 60 ? 'Vérifié chaque heure' : 'Vérifié toutes les '.$definition['every'].' min';
         };
@@ -22,6 +28,7 @@
     <div class="grid gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
             @foreach ([
+                ['Ligue et série', 'Fin de saison et résultat de la Ligue, série en danger. Un joueur reçoit au plus une relance Ligue / série par jour ; le résultat de saison n’est pas une relance.', $game],
                 ['Relances', 'Pour faire revenir les joueurs. Limitées par les règles ci-contre.', $reminders],
                 ['Actions', 'Réponses à ce qu’a fait une autre personne : toujours envoyées, sans plafond.', $actions],
             ] as [$heading, $intro, $automations])
