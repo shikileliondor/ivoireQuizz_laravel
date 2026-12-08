@@ -10,6 +10,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -42,17 +43,17 @@ class LeaderboardController extends Controller
 
         $currentUserRank = $this->rankFor(
             $rows,
-            $request->user()->id,
+            $request->user(),
             'COALESCE(campaign_totals.total_score, 0)',
             'COALESCE(answer_stats.correct_answers, 0)',
             'COALESCE(answer_stats.response_time, 0)',
         );
-        $leaderboard = (clone $rows)
+        $leaderboard = $this->withRanks($this->withoutGuests(clone $rows)
             ->orderByDesc('score')
             ->orderByDesc('correct_answers')
             ->orderBy('response_time')
             ->orderBy('users.id')
-            ->paginate(100);
+            ->paginate(100));
 
         return response()->json([
             'success' => true,
@@ -104,17 +105,17 @@ class LeaderboardController extends Controller
 
         $currentUserRank = $this->rankFor(
             $rows,
-            $request->user()->id,
+            $request->user(),
             'COALESCE(weekly_scores.weekly_points, 0)',
             'COALESCE(weekly_scores.correct_answers, 0)',
             'COALESCE(weekly_scores.response_time, 0)',
         );
-        $leaderboard = (clone $rows)
+        $leaderboard = $this->withRanks($this->withoutGuests(clone $rows)
             ->orderByDesc('score')
             ->orderByDesc('correct_answers')
             ->orderBy('response_time')
             ->orderBy('users.id')
-            ->paginate(100);
+            ->paginate(100));
 
         return response()->json([
             'success' => true,
@@ -151,6 +152,7 @@ class LeaderboardController extends Controller
 
         $users = User::query()
             ->whereIn('id', $friendIds)
+            ->where('is_guest', false)
             ->orderByDesc('total_score')
             ->get(['id', 'name', 'pseudo', 'avatar_id', 'total_score', 'games_played'])
             ->values();
@@ -185,19 +187,23 @@ class LeaderboardController extends Controller
             ->selectRaw('SUM(progress.best_score) as campaign_score')
             ->groupBy('progress.user_id');
 
-        $leaderboard = User::query()
+        $leaderboard = $this->withoutGuests(User::query())
             ->joinSub(clone $campaignScores, 'campaign_scores', 'campaign_scores.user_id', '=', 'users.id')
             ->select(['users.id', 'users.name', 'users.pseudo', 'users.avatar_id', 'users.games_played', 'campaign_scores.campaign_score'])
             ->orderByDesc('campaign_scores.campaign_score')
             ->orderBy('users.id')
             ->paginate(100);
 
-        $currentScore = (clone $campaignScores)
+        // value() garderait le select existant et renverrait sa première colonne (user_id), pas le score.
+        $currentScore = (int) ((clone $campaignScores)
             ->where('progress.user_id', $request->user()->id)
-            ->value('campaign_score') ?? 0;
+            ->first()?->campaign_score ?? 0);
 
-        $currentUserRank = DB::query()
+        $currentUserRank = $request->user()->is_guest ? null : DB::query()
             ->fromSub(clone $campaignScores, 'campaign_scores')
+            ->join('users', 'users.id', '=', 'campaign_scores.user_id')
+            ->where('users.is_guest', false)
+            ->whereNull('users.deleted_at')
             ->where('campaign_score', '>', $currentScore)
             ->count() + 1;
 
@@ -235,21 +241,42 @@ class LeaderboardController extends Controller
             ->groupBy('user_id');
     }
 
-    /** @return array{rank: int, score: int} */
+    /** Les invités jouent et marquent des points, mais n'entrent au classement qu'une fois leur compte sauvegardé. */
+    private function withoutGuests(EloquentBuilder $query): EloquentBuilder
+    {
+        return $query->where('users.is_guest', false);
+    }
+
+    /** Rang de chaque ligne, suivant l'ordre du classement (le même départage que rankFor). */
+    private function withRanks(LengthAwarePaginator $page): LengthAwarePaginator
+    {
+        $offset = ($page->currentPage() - 1) * $page->perPage();
+        $page->getCollection()->transform(function (User $row, int $index) use ($offset): User {
+            return $row->setAttribute('rank', $offset + $index + 1);
+        });
+
+        return $page;
+    }
+
+    /** @return array{rank: int|null, score: int} Un invité garde son score, sans rang. */
     private function rankFor(
         EloquentBuilder $rows,
-        int $userId,
+        User $user,
         string $scoreExpression,
         string $correctAnswersExpression,
         string $responseTimeExpression,
     ): array
     {
+        $userId = (int) $user->id;
         $current = (clone $rows)->where('users.id', $userId)->first();
         if (! $current) {
             return ['rank' => 0, 'score' => 0];
         }
+        if ($user->is_guest) {
+            return ['rank' => null, 'score' => (int) $current->score];
+        }
 
-        $ahead = (clone $rows)->where(function (EloquentBuilder $query) use ($current, $scoreExpression, $correctAnswersExpression, $responseTimeExpression, $userId): void {
+        $ahead = $this->withoutGuests(clone $rows)->where(function (EloquentBuilder $query) use ($current, $scoreExpression, $correctAnswersExpression, $responseTimeExpression, $userId): void {
             $query->whereRaw("{$scoreExpression} > ?", [$current->score])
                 ->orWhere(function (EloquentBuilder $query) use ($current, $scoreExpression, $correctAnswersExpression, $responseTimeExpression, $userId): void {
                     $query->whereRaw("{$scoreExpression} = ?", [$current->score])
