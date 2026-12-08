@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\ProfileController as LegacyProfileController;
 use App\Http\Controllers\Api\ProgressController;
 use App\Http\Controllers\Api\QuizController;
 use App\Http\Controllers\Api\V1\AccountController;
+use App\Http\Controllers\Api\V1\AppConfigController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ChestController;
 use App\Http\Controllers\Api\V1\CollectionController;
@@ -64,6 +65,9 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function (): void {
 });
 
 Route::prefix('v1')->group(function (): void {
+    // Public : lu par l'app avant toute connexion (affichage de l'accueil).
+    Route::get('/app-config', [AppConfigController::class, 'show'])->middleware('throttle:api')->name('api.v1.app-config');
+
     Route::middleware('throttle:auth')->group(function (): void {
         Route::post('/auth/register', [AuthController::class, 'register'])->name('api.v1.auth.register');
         Route::post('/auth/login', [AuthController::class, 'login'])->name('api.v1.auth.login');

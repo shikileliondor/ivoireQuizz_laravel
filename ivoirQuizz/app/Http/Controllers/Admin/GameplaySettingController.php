@@ -12,7 +12,7 @@ class GameplaySettingController extends Controller
 {
     public function edit(): View
     {
-        return view('admin.gameplay.edit', ['settings' => GameplaySetting::snapshot()]);
+        return view('admin.gameplay.edit', ['settings' => GameplaySetting::snapshot() + ['campaign_enabled' => GameplaySetting::campaignEnabled()]]);
     }
 
     public function update(Request $request): RedirectResponse
@@ -39,6 +39,10 @@ class GameplaySettingController extends Controller
             'skip_enabled' => $request->boolean('skip_enabled'),
             'chrono_pause_on_hint' => $request->boolean('chrono_pause_on_hint'),
         ];
+        // Seulement si le champ est envoyé : un onglet ouvert avant l'ajout du réglage ne masque pas la Campagne.
+        if ($request->has('campaign_enabled')) {
+            $values['campaign_enabled'] = $request->boolean('campaign_enabled');
+        }
         foreach ($values as $key => $value) {
             GameplaySetting::query()->updateOrCreate(['key' => $key], ['value' => is_bool($value) ? ($value ? '1' : '0') : (string) $value]);
         }

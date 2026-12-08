@@ -21,4 +21,10 @@ return [
         'level_up_coins' => 50,
         'welcome_coins' => 300,
     ],
+
+    // Affichage dans l'app, lu par GET /api/v1/app-config. Volontairement hors de « defaults » :
+    // ceux-là sont copiés dans chaque partie (gameplay_config) et renvoyés avec elle.
+    'app' => [
+        'campaign_enabled' => true,
+    ],
 ];

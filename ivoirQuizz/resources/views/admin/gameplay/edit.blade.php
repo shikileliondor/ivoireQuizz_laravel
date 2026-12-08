@@ -1,9 +1,13 @@
 @extends('admin.layouts.app')
 @section('title', 'Pièces et mode Chrono')
 @section('content')
-<x-admin.page-header title="Pièces et mode Chrono" subtitle="Réglez les aides communes à tous les modes et les règles propres au mode Chrono." />
+<x-admin.page-header title="Pièces et mode Chrono" subtitle="Réglez l’affichage de la Campagne, les aides communes à tous les modes et les règles propres au mode Chrono." />
 <form method="POST" action="{{ route('admin.gameplay.update') }}" class="grid max-w-5xl gap-6 lg:grid-cols-2">
  @csrf @method('PUT')
+ <section class="card space-y-5 p-6 lg:col-span-2">
+  <div><h2 class="font-semibold text-slate-900">Accueil de l’app</h2><p class="text-sm text-slate-500">Appliqué sans nouvelle version de l’app, dès la prochaine ouverture de l’accueil. Masquer la Campagne la retire seulement de l’accueil : les parties déjà commencées et celles jouées hors ligne restent enregistrées et payées.</p></div>
+  <x-admin.checkbox name="campaign_enabled" label="Campagne visible" hint="Décochez pour masquer le mode Campagne sur l’écran d’accueil." :checked="$settings['campaign_enabled']" />
+ </section>
  <section class="card space-y-5 p-6">
   <div><h2 class="font-semibold text-slate-900">Aides avec des pièces</h2><p class="text-sm text-slate-500">Disponibles dans tous les modes de quiz.</p></div>
   <x-admin.checkbox name="hint_enabled" label="Autoriser les indices" :checked="$settings['hint_enabled']" />

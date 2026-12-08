@@ -22,4 +22,15 @@ class GameplaySetting extends Model
     {
         return collect(config('gameplay.defaults'))->mapWithKeys(fn ($value, $key) => [$key => static::valueOf($key)])->all();
     }
+
+    /**
+     * Mode Campagne affiché sur l'accueil de l'app. Ne fait que le masquer : ses routes (parties en
+     * cours, parties hors ligne renvoyées plus tard) restent ouvertes pour ne perdre aucune progression.
+     */
+    public static function campaignEnabled(): bool
+    {
+        $value = static::query()->where('key', 'campaign_enabled')->value('value');
+
+        return $value === null ? (bool) config('gameplay.app.campaign_enabled', true) : filter_var($value, FILTER_VALIDATE_BOOL);
+    }
 }
