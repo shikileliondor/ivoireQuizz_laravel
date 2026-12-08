@@ -23,7 +23,7 @@ class PublicSiteTest extends TestCase
     public static function pages(): array
     {
         return [
-            'accueil' => ['/', 'Voyagez à travers la Côte'],
+            'accueil' => ['/', 'La Côte d’Ivoire se découvre aussi en'],
             'confidentialité' => ['/confidentialite', 'Politique de confidentialité'],
             'cookies' => ['/cookies', 'Politique cookies'],
             'conditions' => ['/conditions-utilisation', 'Conditions d&#039;utilisation'],

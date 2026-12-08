@@ -14,6 +14,7 @@
     <meta property="og:title" content="@yield('title', config('app.name').' — Le quiz de la Côte d\'Ivoire')">
     <meta property="og:description" content="@yield('description', "Parcourez la Côte d'Ivoire région par région et testez votre culture ivoirienne.")">
     <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/app_icon.png') }}">
 
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.bunny.net">
@@ -32,7 +33,7 @@
     @endphp
 
     <header class="sticky top-0 z-40 border-b border-stone-200/70 bg-sand/85 backdrop-blur">
-        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div class="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
             <a href="{{ route('site.home') }}" aria-label="{{ config('app.name') }}, accueil">
                 @include('site.partials.logo')
             </a>
