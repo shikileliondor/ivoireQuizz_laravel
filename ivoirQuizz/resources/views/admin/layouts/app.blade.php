@@ -22,6 +22,7 @@
             ['label' => 'Pièces et Chrono', 'route' => 'admin.gameplay.edit', 'match' => 'admin.gameplay.*', 'icon' => 'clock'],
             ['label' => 'Coffres', 'route' => 'admin.chests.index', 'match' => 'admin.chests.*', 'icon' => 'gift'],
             ['label' => 'Collection', 'route' => 'admin.collectibles.index', 'match' => 'admin.collectibles.*', 'icon' => 'sparkles'],
+            ['label' => 'Ligue', 'route' => 'admin.league.index', 'match' => 'admin.league.*', 'icon' => 'trophy'],
             ['label' => 'Ligues', 'route' => 'admin.leagues.index', 'match' => 'admin.leagues.*', 'icon' => 'trophy'],
         ],
     ];

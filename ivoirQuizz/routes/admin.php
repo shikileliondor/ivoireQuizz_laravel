@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\QuestionReportController;
 use App\Http\Controllers\Admin\RegionController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\WeeklyLeagueController;
 use Illuminate\Support\Facades\Route;
 
 // Back-office web (session) : préfixe /admin et noms admin.* appliqués dans bootstrap/app.php.
@@ -74,4 +75,11 @@ Route::middleware(['auth', 'admin'])->group(function (): void {
     Route::resource('chests', ChestController::class)->except('show');
     Route::resource('collectibles', CollectibleController::class)->except('show');
     Route::resource('leagues', LeagueController::class)->except('show');
+
+    // Mode Ligue (saisons d'une semaine en groupes).
+    Route::get('/league', [WeeklyLeagueController::class, 'index'])->name('league.index');
+    Route::put('/league/settings', [WeeklyLeagueController::class, 'updateSettings'])->name('league.settings');
+    Route::post('/league/close', [WeeklyLeagueController::class, 'close'])->name('league.close');
+    Route::get('/league/seasons/{season}', [WeeklyLeagueController::class, 'season'])->name('league.seasons.show');
+    Route::get('/league/groups/{group}', [WeeklyLeagueController::class, 'group'])->name('league.groups.show');
 });

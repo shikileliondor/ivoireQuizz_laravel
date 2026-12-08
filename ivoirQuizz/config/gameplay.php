@@ -27,4 +27,16 @@ return [
     'app' => [
         'campaign_enabled' => true,
     ],
+
+    // Mode Ligue, réglé sur la page admin « Ligue ». Clés stockées telles quelles dans gameplay_settings.
+    'league' => [
+        'league_enabled' => false,
+        'league_group_size' => 30,
+        'league_promotion_count' => 7,
+        'league_relegation_count' => 5,
+        'league_questions_per_game' => 10,
+        'league_seconds_per_question' => 10,
+        'league_points_per_correct' => 10,
+        'league_speed_bonus_max' => 5,
+    ],
 ];

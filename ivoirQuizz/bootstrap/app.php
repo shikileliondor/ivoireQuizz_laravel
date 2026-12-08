@@ -2,6 +2,7 @@
 
 use App\Exceptions\Auth\AccountInactiveException;
 use App\Http\Middleware\Authenticate;
+use App\Http\Middleware\EnsureLeagueIsOpen;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -34,6 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'user.active' => EnsureUserIsActive::class,
             'registered' => \App\Http\Middleware\EnsureUserIsRegistered::class,
             'admin' => EnsureUserIsAdmin::class,
+            'league' => EnsureLeagueIsOpen::class,
         ]);
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })

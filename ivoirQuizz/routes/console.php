@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\Admin\QuestionImageAudit;
 use App\Services\Game\GameCacheService;
 use App\Services\Game\LeagueService;
+use App\Services\League\LeagueSeasonService;
 use App\Services\Notifications\ReminderService;
 use App\Services\Questions\CampaignImporter;
 use App\Services\Questions\QuickPlayImporter;
@@ -194,6 +195,13 @@ Artisan::command('leagues:refresh-ranks {--sync : Run synchronously instead of d
     return Command::SUCCESS;
 })->purpose('Refresh league ranks from MySQL and rebuild Redis sorted sets.');
 
+Artisan::command('league:close-seasons', function (LeagueSeasonService $seasons): int {
+    $closed = $seasons->closeEnded();
+    $this->info("{$closed} saison(s) de Ligue clôturée(s).");
+
+    return Command::SUCCESS;
+})->purpose('Close every Ligue season whose week is over (Sunday 23:59:59, Africa/Abidjan): promotions, relegations, results.');
+
 Artisan::command('notifications:tick', function (ReminderService $reminders): int {
     foreach ($reminders->tick() as $type => $count) {
         $this->info("{$type} : {$count} notification(s) mise(s) en file.");
@@ -224,6 +232,10 @@ Artisan::command('guests:prune {--days=90}', function (AccountService $accounts)
 // (voir docs/ADMIN.md). Les tâches « everyMinute » tournent à chaque passage, dans l'ordre :
 // les notifications sont mises en file, puis le worker les envoie.
 Schedule::command('notifications:tick')->everyMinute()->withoutOverlapping(10);
+
+// Ligue : la saison finit dimanche 23:59:59. Une tâche réglée sur cette minute précise serait manquée
+// par une Cron toutes les 5 minutes : celle-ci clôt, à chaque passage, toute saison déjà finie.
+Schedule::command('league:close-seasons')->everyMinute()->withoutOverlapping(10);
 
 Schedule::call(fn () => PushLog::query()->where('created_at', '<', now()->subDays(90))->delete())
     ->name('push-logs:prune')

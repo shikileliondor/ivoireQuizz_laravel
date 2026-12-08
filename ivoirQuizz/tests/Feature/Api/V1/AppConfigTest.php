@@ -27,7 +27,7 @@ class AppConfigTest extends TestCase
             ->assertExactJson([
                 'success' => true,
                 'message' => "Configuration de l'application",
-                'data' => ['campaign_enabled' => true],
+                'data' => ['campaign_enabled' => true, 'league_enabled' => false],
             ])
             // Un vrai booléen, jamais "1" ou 1.
             ->assertJsonPath('data.campaign_enabled', true);

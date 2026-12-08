@@ -29,6 +29,7 @@ use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\QuestionAidController;
 use App\Http\Controllers\Api\V1\QuestionReportController;
 use App\Http\Controllers\Api\V1\StreakController;
+use App\Http\Controllers\Api\V1\WeeklyLeagueController;
 use Illuminate\Support\Facades\Route;
 
 // Compatibility API used by the Flutter application.
@@ -117,6 +118,14 @@ Route::prefix('v1')->group(function (): void {
 
         Route::get('/league/current', [LeagueController::class, 'current'])->name('api.v1.league.current');
         Route::get('/league/ranking', [LeagueController::class, 'ranking'])->name('api.v1.league.ranking');
+
+        // Mode Ligue : saisons d'une semaine en groupes de joueurs. Fermé si désactivé dans l'admin, et aux invités.
+        Route::middleware('league')->group(function (): void {
+            Route::get('/league', [WeeklyLeagueController::class, 'show'])->name('api.v1.league.show');
+            Route::post('/league/games', [WeeklyLeagueController::class, 'start'])->middleware('throttle:start-game')->name('api.v1.league.games.start');
+            Route::post('/league/games/{game}/answers', [WeeklyLeagueController::class, 'answer'])->whereNumber('game')->middleware('throttle:quiz-answer')->name('api.v1.league.games.answer');
+            Route::post('/league/games/{game}/finish', [WeeklyLeagueController::class, 'finish'])->whereNumber('game')->name('api.v1.league.games.finish');
+        });
 
         Route::get('/chests', [ChestController::class, 'index'])->name('api.v1.chests.index');
         Route::post('/chests/{userChest}/open', [ChestController::class, 'open'])->middleware('throttle:open-chest')->name('api.v1.chests.open');

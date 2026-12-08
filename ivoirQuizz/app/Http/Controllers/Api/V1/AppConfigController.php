@@ -20,6 +20,7 @@ class AppConfigController extends Controller
     {
         return $this->success("Configuration de l'application", [
             'campaign_enabled' => GameplaySetting::campaignEnabled(),
+            'league_enabled' => (bool) GameplaySetting::section('league')['league_enabled'],
         ]);
     }
 }
