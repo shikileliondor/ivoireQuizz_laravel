@@ -3,6 +3,7 @@
 namespace App\Services\Auth;
 
 use App\Enums\UserStatus;
+use App\Exceptions\Auth\GuestAccountException;
 use App\Models\User;
 use App\Models\UserLife;
 use App\Models\UserStreak;
@@ -24,8 +25,40 @@ class GoogleAuthService
 {
     public function __construct(private ProgressionService $progression, private RewardService $rewards) {}
 
-    /** @return array{user: User, token: string, created: bool} */
-    public function authenticate(string $idToken): array
+    /**
+     * Sauvegarde un invité avec son compte Google. Si ce compte Google (ou son e-mail) existe déjà, on ne
+     * fusionne pas : l'app propose de s'y connecter.
+     *
+     * @return array{user: User, welcome_coins: int}
+     */
+    public function saveGuest(User $guest, string $idToken): array
+    {
+        $claims = $this->verifiedClaims($idToken);
+
+        return DB::transaction(function () use ($guest, $claims): array {
+            $user = User::query()->lockForUpdate()->findOrFail($guest->id);
+            if (! $user->is_guest) {
+                throw GuestAccountException::alreadySaved();
+            }
+            $taken = User::query()->whereKeyNot($user->id)
+                ->where(fn ($query) => $query->where('google_id', $claims['sub'])->orWhere('email', mb_strtolower($claims['email'])))
+                ->exists();
+            if ($taken) {
+                throw GuestAccountException::accountExists();
+            }
+            $user->forceFill([
+                'email' => mb_strtolower($claims['email']),
+                'google_id' => $claims['sub'],
+                'email_verified_at' => now(),
+                'is_guest' => false,
+            ])->save();
+
+            return ['user' => $user->refresh(), 'welcome_coins' => $this->rewards->addWelcomeCoins($user)];
+        });
+    }
+
+    /** @return array<string, mixed> */
+    private function verifiedClaims(string $idToken): array
     {
         $clientId = (string) config('services.google.client_id');
         if ($clientId === '') {
@@ -34,13 +67,20 @@ class GoogleAuthService
 
         $claims = (array) $this->verifyIdToken($idToken, $clientId);
 
-        if (! is_array($claims)
-            || empty($claims['sub'])
+        if (empty($claims['sub'])
             || empty($claims['email'])
             || ! filter_var($claims['email'], FILTER_VALIDATE_EMAIL)
             || ! in_array($claims['email_verified'] ?? false, [true, 'true', 1, '1'], true)) {
             throw new InvalidArgumentException('Le jeton Google ne contient pas une identité vérifiée.');
         }
+
+        return $claims;
+    }
+
+    /** @return array{user: User, token: string, created: bool} */
+    public function authenticate(string $idToken): array
+    {
+        $claims = $this->verifiedClaims($idToken);
 
         return DB::transaction(function () use ($claims): array {
             $user = User::query()->where('google_id', $claims['sub'])->first();

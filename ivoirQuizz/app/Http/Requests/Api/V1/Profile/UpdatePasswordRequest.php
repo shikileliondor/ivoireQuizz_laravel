@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Api\V1\Profile;
 
+use App\Support\PasswordRule;
 use App\Http\Requests\Api\V1\ApiRequest;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\Validator;
 
 class UpdatePasswordRequest extends ApiRequest
@@ -18,7 +18,7 @@ class UpdatePasswordRequest extends ApiRequest
     {
         return [
             'current_password' => ['required', 'string'],
-            'password' => ['required', 'different:current_password', 'confirmed', Password::min(8)->letters()->numbers()],
+            'password' => ['different:current_password', ...PasswordRule::rules($this)],
         ];
     }
 

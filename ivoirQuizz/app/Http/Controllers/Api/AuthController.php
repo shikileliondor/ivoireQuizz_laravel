@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Support\PasswordRule;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Game\RewardService;
@@ -26,7 +27,7 @@ class AuthController extends Controller
             'pseudo' => ['required_without:name', 'nullable', ...Pseudo::rules()],
             'name' => ['nullable', 'string', 'max:100'],
             'email' => ['required', 'email', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'password' => PasswordRule::rules($request),
         ], Pseudo::messages());
 
         try {

@@ -197,6 +197,23 @@ Débite le prix configuré et termine la question avec le statut `skipped`, sans
 Ces routes exigent Sanctum. Une aide déjà utilisée ou une question terminée retourne `409` ;
 un solde insuffisant retourne `422`. Le client n'envoie jamais le prix ni le nouveau solde.
 
+## Mode invité (jouer d'abord, sauvegarder ensuite)
+
+- `POST /api/v1/auth/guest` (sans jeton, 10 par heure et par IP) crée un compte invité : `201` avec `{ user, token, token_type }`,
+  `user.is_guest = true`, pseudo `Joueur{id}`, sans e-mail et sans cadeau de bienvenue. L'app garde le jeton : c'est la seule clé du compte.
+- Un invité peut jouer à tout en solo (lancement rapide, campagne, quiz du jour, hors ligne, classements).
+  Les amis et les défis (`/api/friends*`, `/api/challenges*`) lui répondent `403` avec `errors.reason = guest_account` : l'app propose alors de sauvegarder.
+- `POST /api/v1/auth/guest/save` (jeton de l'invité) avec `email`, `password` (6 caractères minimum, un seul champ) et `pseudo` (facultatif).
+- `POST /api/v1/auth/guest/save-google` (jeton de l'invité) avec `id_token`.
+- Une sauvegarde réussie renvoie `{ user, welcome_coins }` : c'est le **même compte** (pièces, XP, progression gardées), `is_guest` passe à `false`,
+  et le cadeau de bienvenue est versé à ce moment-là. Le jeton reste valable.
+- Refus `409` : `errors.reason = already_saved` (compte déjà sauvegardé) ou `account_exists` (ce compte Google ou cet e-mail existe déjà :
+  l'app propose de se connecter, la progression invitée n'est pas fusionnée). E-mail déjà pris par la sauvegarde par e-mail : `422`.
+- Un invité sans aucune partie depuis 90 jours est supprimé automatiquement (`guests:prune`, chaque nuit).
+
+Mot de passe des joueurs (inscription, sauvegarde, réinitialisation, changement) : 6 caractères minimum, sans obligation de lettres
+et de chiffres, saisi une seule fois. `password_confirmation` n'est vérifié que s'il est envoyé.
+
 ## Jeu hors ligne
 
 Trois modes se jouent sans réseau : le lancement rapide, le quiz du jour et la campagne de la ville

@@ -32,6 +32,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'auth' => Authenticate::class,
             'user.active' => EnsureUserIsActive::class,
+            'registered' => \App\Http\Middleware\EnsureUserIsRegistered::class,
             'admin' => EnsureUserIsAdmin::class,
         ]);
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));

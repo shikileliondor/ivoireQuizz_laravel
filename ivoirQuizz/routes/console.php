@@ -12,6 +12,7 @@ use App\Services\Game\LeagueService;
 use App\Services\Notifications\ReminderService;
 use App\Services\Questions\CampaignImporter;
 use App\Services\Questions\QuickPlayImporter;
+use App\Services\User\AccountService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
@@ -201,6 +202,24 @@ Artisan::command('notifications:tick', function (ReminderService $reminders): in
     return Command::SUCCESS;
 })->purpose('Send due scheduled push campaigns and automatic reminders (run every minute by the scheduler).');
 
+Artisan::command('guests:prune {--days=90}', function (AccountService $accounts): int {
+    // Un invité qui n'a lancé aucune partie depuis 90 jours (et créé avant) a abandonné : son compte est supprimé.
+    // Les comptes sauvegardés ne sont jamais touchés.
+    $cutoff = now()->subDays(max(1, (int) $this->option('days')));
+    $deleted = 0;
+    User::query()->where('is_guest', true)->where('created_at', '<', $cutoff)
+        ->whereDoesntHave('gameSessions', fn ($query) => $query->where('created_at', '>=', $cutoff))
+        ->chunkById(100, function ($guests) use ($accounts, &$deleted): void {
+            foreach ($guests as $guest) {
+                $accounts->delete($guest);
+                $deleted++;
+            }
+        });
+    $this->info("{$deleted} compte(s) invité(s) supprimé(s).");
+
+    return Command::SUCCESS;
+})->purpose('Delete guest accounts with no game for 90 days.');
+
 // Planificateur : une tâche Cron toutes les 5 minutes (ou chaque minute) lance `php artisan schedule:run`
 // (voir docs/ADMIN.md). Les tâches « everyMinute » tournent à chaque passage, dans l'ordre :
 // les notifications sont mises en file, puis le worker les envoie.
@@ -209,6 +228,8 @@ Schedule::command('notifications:tick')->everyMinute()->withoutOverlapping(10);
 Schedule::call(fn () => PushLog::query()->where('created_at', '<', now()->subDays(90))->delete())
     ->name('push-logs:prune')
     ->dailyAt('03:00');
+
+Schedule::command('guests:prune')->dailyAt('03:30');
 
 // Hébergement mutualisé : pas de worker permanent, la file est vidée à chaque passage (4 min max).
 if (config('queue.default') !== 'sync') {

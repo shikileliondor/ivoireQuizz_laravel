@@ -61,6 +61,11 @@ class AppServiceProvider extends ServiceProvider
                 });
         });
 
+        // Comptes invités : de quoi jouer sur plusieurs téléphones d'une même box, pas d'en fabriquer en série.
+        RateLimiter::for('guest', function (Request $request) use ($jsonTooManyAttempts): Limit {
+            return Limit::perHour(10)->by('guest|'.$request->ip())->response($jsonTooManyAttempts);
+        });
+
         RateLimiter::for('password-reset', function (Request $request) use ($jsonTooManyAttempts): array {
             $email = mb_strtolower((string) $request->input('email'));
 

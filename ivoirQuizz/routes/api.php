@@ -18,6 +18,7 @@ use App\Http\Controllers\Api\V1\DeviceTokenController;
 use App\Http\Controllers\Api\V1\EmailVerificationController;
 use App\Http\Controllers\Api\V1\GameMapController;
 use App\Http\Controllers\Api\V1\GameSessionController;
+use App\Http\Controllers\Api\V1\GuestController;
 use App\Http\Controllers\Api\V1\LeagueController;
 use App\Http\Controllers\Api\V1\LifeController;
 use App\Http\Controllers\Api\V1\OfflineCampaignController;
@@ -41,7 +42,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function (): void {
     Route::get('/home', [HomeController::class, 'index']);
     Route::get('/categories', [CategoryController::class, 'index']);
     Route::get('/achievements', [ProgressController::class, 'achievements']);
-    Route::get('/friends/invite', [ProgressController::class, 'invite']);
+    Route::middleware('registered')->get('/friends/invite', [ProgressController::class, 'invite']);
     Route::get('/quiz/questions', [QuizController::class, 'getQuestions']);
     Route::get('/quiz/offline-pack', [QuizController::class, 'offlinePack']);
     Route::post('/sessions', [LegacyGameSessionController::class, 'store']);
@@ -51,15 +52,15 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function (): void {
     Route::get('/leaderboard/weekly', [LeaderboardController::class, 'weekly']);
     Route::get('/leaderboard/cities/{city}', [LeaderboardController::class, 'city']);
     Route::get('/leaderboard/friends', [LeaderboardController::class, 'friends']);
-    Route::get('/friends', [FriendshipController::class, 'index']);
-    Route::get('/friends/requests', [FriendshipController::class, 'requests']);
-    Route::post('/friends/add', [FriendshipController::class, 'add']);
-    Route::put('/friends/{id}/accept', [FriendshipController::class, 'accept']);
-    Route::delete('/friends/{id}', [FriendshipController::class, 'destroy']);
-    Route::get('/challenges', [FriendChallengeController::class, 'index']);
-    Route::post('/challenges', [FriendChallengeController::class, 'store'])->middleware('throttle:start-game');
-    Route::get('/challenges/{code}', [FriendChallengeController::class, 'show']);
-    Route::post('/challenges/{code}/submit', [FriendChallengeController::class, 'submit'])->middleware('throttle:quiz-answer');
+    Route::middleware('registered')->get('/friends', [FriendshipController::class, 'index']);
+    Route::middleware('registered')->get('/friends/requests', [FriendshipController::class, 'requests']);
+    Route::middleware('registered')->post('/friends/add', [FriendshipController::class, 'add']);
+    Route::middleware('registered')->put('/friends/{id}/accept', [FriendshipController::class, 'accept']);
+    Route::middleware('registered')->delete('/friends/{id}', [FriendshipController::class, 'destroy']);
+    Route::middleware('registered')->get('/challenges', [FriendChallengeController::class, 'index']);
+    Route::middleware('registered')->post('/challenges', [FriendChallengeController::class, 'store'])->middleware('throttle:start-game');
+    Route::middleware('registered')->get('/challenges/{code}', [FriendChallengeController::class, 'show']);
+    Route::middleware('registered')->post('/challenges/{code}/submit', [FriendChallengeController::class, 'submit'])->middleware('throttle:quiz-answer');
 });
 
 Route::prefix('v1')->group(function (): void {
@@ -68,6 +69,7 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/auth/login', [AuthController::class, 'login'])->name('api.v1.auth.login');
         Route::post('/auth/google', [AuthController::class, 'google'])->name('api.v1.auth.google');
     });
+    Route::post('/auth/guest', [GuestController::class, 'store'])->middleware('throttle:guest')->name('api.v1.auth.guest');
 
     Route::middleware('throttle:password-reset')->group(function (): void {
         Route::post('/auth/forgot-password', [PasswordController::class, 'forgot'])->name('api.v1.auth.password.forgot');
@@ -77,6 +79,8 @@ Route::prefix('v1')->group(function (): void {
 
     Route::middleware(['auth:sanctum', 'user.active', 'throttle:api'])->group(function (): void {
         Route::post('/auth/logout', [AuthController::class, 'logout'])->name('api.v1.auth.logout');
+        Route::post('/auth/guest/save', [GuestController::class, 'save'])->middleware('throttle:auth')->name('api.v1.auth.guest.save');
+        Route::post('/auth/guest/save-google', [GuestController::class, 'saveWithGoogle'])->middleware('throttle:auth')->name('api.v1.auth.guest.save-google');
         Route::post('/auth/logout-all', [AuthController::class, 'logoutAll'])->name('api.v1.auth.logout-all');
         Route::get('/me', [ProfileController::class, 'me'])->name('api.v1.me');
         Route::put('/me', [ProfileController::class, 'updateMe'])->name('api.v1.me.update');

@@ -87,6 +87,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'last_activity_date' => 'date',
         'status' => UserStatus::class,
         'is_admin' => 'boolean',
+        'is_guest' => 'boolean',
     ];
 
     /**
