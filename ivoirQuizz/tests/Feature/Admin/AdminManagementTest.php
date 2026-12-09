@@ -109,6 +109,18 @@ class AdminManagementTest extends TestCase
         $this->assertSame(100, $player->xp_total);
     }
 
+    public function test_admin_tells_guests_from_saved_accounts(): void
+    {
+        $guest = User::factory()->create(['name' => 'Joueur9001', 'email' => null]);
+        $guest->forceFill(['is_guest' => true])->save();
+        User::factory()->create(['name' => 'Awa Sauvegardée']);
+
+        $this->get(route('admin.users.index', ['account' => 'guest']))->assertOk()
+            ->assertSee('Joueur9001')->assertSee('Invité')->assertDontSee('Awa Sauvegardée');
+        $this->get(route('admin.users.index', ['account' => 'saved']))->assertOk()
+            ->assertSee('Awa Sauvegardée')->assertDontSee('Joueur9001');
+    }
+
     public function test_admin_sees_searches_and_edits_the_public_pseudo(): void
     {
         $player = User::factory()->create(['name' => 'Awa Koné', 'pseudo' => 'AwaK225']);

@@ -10,6 +10,7 @@ use App\Services\Auth\AuthService;
 use App\Services\Auth\GoogleAuthService;
 use App\Support\PasswordRule;
 use App\Support\Pseudo;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -21,9 +22,21 @@ class GuestController extends Controller
 {
     use ApiResponse;
 
-    public function store(AuthService $service): JsonResponse
+    public function store(Request $request, AuthService $service): JsonResponse
     {
-        $result = $service->createGuest();
+        // Facultative : l'app la garde jusqu'à la réponse et la renvoie si elle réessaie (délai dépassé).
+        $requestKey = trim((string) $request->header('Idempotency-Key', ''));
+        if ($requestKey !== '' && preg_match('/^[A-Za-z0-9_-]{16,128}$/', $requestKey) !== 1) {
+            return $this->error('Clé de requête invalide.', [
+                'idempotency_key' => ['La clé doit compter 16 à 128 caractères : lettres, chiffres, - ou _.'],
+            ], 422);
+        }
+
+        try {
+            $result = $service->createGuest($requestKey === '' ? null : $requestKey);
+        } catch (LockTimeoutException) {
+            return $this->error('Ton compte est en cours de création. Réessaie dans un instant.', ['reason' => 'request_in_progress'], 409);
+        }
 
         return $this->success('Compte invité créé.', [
             'user' => new UserResource($result['user']),

@@ -11,6 +11,7 @@
             <input id="q" name="q" type="search" value="{{ request('q') }}" placeholder="Nom, pseudo, nom d’utilisateur, email, code ami…" class="form-input">
         </div>
         <x-admin.select name="status" label="Statut" :options="\App\Support\AdminLabels::options('user_status')" :value="request('status')" placeholder="Tous" class="w-40" />
+        <x-admin.select name="account" label="Compte" :options="['saved' => 'Comptes sauvegardés', 'guest' => 'Invités']" :value="request('account')" placeholder="Tous" class="w-48" />
         <x-admin.select name="role" label="Rôle" :options="['admin' => 'Administrateurs']" :value="request('role')" placeholder="Tous" class="w-44" />
         <x-admin.select name="sort" label="Tri" :options="['recent' => 'Plus récents', 'xp' => 'XP', 'score' => 'Score', 'login' => 'Dernière connexion', 'name' => 'Nom']" :value="request('sort', 'recent')" class="w-44" />
     </x-admin.filters>
@@ -40,6 +41,9 @@
                                 @endif
                                 @if ($user->is_admin)
                                     <x-admin.badge color="orange" class="ml-1">Admin</x-admin.badge>
+                                @endif
+                                @if ($user->is_guest)
+                                    <x-admin.badge class="ml-1" title="Compte non sauvegardé : ni e-mail ni Google">Invité</x-admin.badge>
                                 @endif
                                 <p class="text-xs text-slate-500">{{ $user->username ? '@'.$user->username.' · ' : '' }}{{ $user->email }}</p>
                             </td>

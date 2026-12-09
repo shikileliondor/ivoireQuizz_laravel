@@ -10,6 +10,21 @@ use Illuminate\Support\Str;
 
 class AccountService
 {
+    /**
+     * Déconnexion. Un invité n'a pas d'autre clé que ce jeton : une fois déconnecté, son compte est perdu pour de
+     * bon, il est donc supprimé tout de suite au lieu d'attendre le nettoyage des invités abandonnés.
+     */
+    public function logout(User $user, bool $allDevices = false): void
+    {
+        if ($user->is_guest) {
+            $this->delete($user);
+        } elseif ($allDevices) {
+            $user->tokens()->delete();
+        } else {
+            $user->currentAccessToken()?->delete();
+        }
+    }
+
     public function delete(User $user): void
     {
         DB::transaction(function () use ($user): void {

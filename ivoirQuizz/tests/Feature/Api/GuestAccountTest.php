@@ -4,10 +4,12 @@ namespace Tests\Feature\Api;
 
 use App\Models\GameSession;
 use App\Models\User;
+use App\Services\Auth\AuthService;
 use App\Services\Auth\GoogleAuthService;
 use App\Services\Game\ProgressionService;
 use App\Services\Game\RewardService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
 use Mockery;
 use Tests\TestCase;
@@ -31,6 +33,70 @@ class GuestAccountTest extends TestCase
         $this->getJson('/api/v1/lives', $headers)->assertOk()->assertJsonPath('data.lives', 5);
         $this->getJson('/api/friends', $headers)->assertForbidden()->assertJsonPath('errors.reason', 'guest_account');
         $this->postJson('/api/challenges', [], $headers)->assertForbidden()->assertJsonPath('errors.reason', 'guest_account');
+    }
+
+    public function test_a_retry_with_the_same_key_gets_the_same_guest_instead_of_a_second_one(): void
+    {
+        // La première réponse s'est perdue (délai dépassé) : l'app réessaie avec la même clé.
+        $headers = ['Idempotency-Key' => 'cle-essai-0123456789'];
+        $first = $this->postJson('/api/v1/auth/guest', [], $headers)->assertCreated()->json('data');
+        $again = $this->postJson('/api/v1/auth/guest', [], $headers)->assertCreated()
+            ->assertJsonPath('data.user.id', $first['user']['id'])
+            ->assertJsonPath('data.token_type', 'Bearer')
+            ->json('data');
+
+        $this->assertNull(PersonalAccessToken::findToken($first['token']), 'Le jeton jamais reçu est remplacé.');
+        $this->assertNotNull(PersonalAccessToken::findToken($again['token']));
+        $this->assertSame(1, User::query()->where('is_guest', true)->count());
+        $this->assertNotNull(User::query()->find($first['user']['id'])->last_login_at);
+
+        // Autre clé, ou pas de clé (anciennes versions de l'app) : un nouvel invité, comme avant.
+        $this->postJson('/api/v1/auth/guest', [], ['Idempotency-Key' => 'autre-cle-0123456789'])->assertCreated();
+        $this->postJson('/api/v1/auth/guest')->assertCreated();
+        $this->postJson('/api/v1/auth/guest')->assertCreated();
+        $this->assertSame(4, User::query()->where('is_guest', true)->count());
+    }
+
+    public function test_the_key_expires_and_never_hands_out_a_saved_account(): void
+    {
+        $headers = ['Idempotency-Key' => 'cle-essai-0123456789'];
+        $first = $this->postJson('/api/v1/auth/guest', [], $headers)->json('data.user.id');
+        User::query()->whereKey($first)->update(['is_guest' => false, 'email' => 'awa@test.com']);
+
+        $second = $this->postJson('/api/v1/auth/guest', [], $headers)->assertCreated()
+            ->assertJsonPath('data.user.is_guest', true)->json('data.user.id');
+        $this->assertNotSame($first, $second);
+
+        $this->travel(AuthService::GUEST_REQUEST_MINUTES + 1)->minutes();
+        $third = $this->postJson('/api/v1/auth/guest', [], $headers)->assertCreated()->json('data.user.id');
+        $this->assertNotSame($second, $third);
+    }
+
+    public function test_a_malformed_key_is_refused_without_creating_a_guest(): void
+    {
+        $this->postJson('/api/v1/auth/guest', [], ['Idempotency-Key' => 'court'])
+            ->assertStatus(422)->assertJsonStructure(['errors' => ['idempotency_key']]);
+        $this->assertSame(0, User::query()->where('is_guest', true)->count());
+    }
+
+    public function test_a_guest_who_quits_is_deleted_at_once_but_a_saved_account_only_loses_its_token(): void
+    {
+        // « Quitter quand même » : l'app appelle /api/auth/logout ; la route v1 fait de même.
+        foreach (['/api/auth/logout', '/api/v1/auth/logout', '/api/v1/auth/logout-all'] as $route) {
+            $guest = $this->postJson('/api/v1/auth/guest')->json('data');
+            $this->postJson($route, [], ['Authorization' => 'Bearer '.$guest['token']])->assertOk();
+            $this->assertSoftDeleted('users', ['id' => $guest['user']['id']]);
+            $this->assertNull(PersonalAccessToken::findToken($guest['token']));
+            $this->app['auth']->forgetGuards();
+        }
+
+        $player = User::factory()->create();
+        $token = $player->createToken('mobile')->plainTextToken;
+        $other = $player->createToken('tablette')->plainTextToken;
+        $this->postJson('/api/auth/logout', [], ['Authorization' => 'Bearer '.$token])->assertOk();
+        $this->assertNotSoftDeleted('users', ['id' => $player->id]);
+        $this->assertNull(PersonalAccessToken::findToken($token));
+        $this->assertNotNull(PersonalAccessToken::findToken($other));
     }
 
     public function test_saving_with_an_email_keeps_the_same_account_and_pays_the_gift_once(): void

@@ -12,6 +12,7 @@ use App\Models\UserStreak;
 use App\Services\Game\ProgressionService;
 use App\Services\Game\RewardService;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -19,15 +20,50 @@ use Throwable;
 
 class AuthService
 {
+    public const GUEST_REQUEST_MINUTES = 15;
+
     public function __construct(private ProgressionService $progression, private RewardService $rewards) {}
 
     /**
      * Compte invité : on joue tout de suite, sans e-mail ni mot de passe. Le jeton est sa seule clé ;
      * le cadeau de bienvenue attend la sauvegarde du compte.
      *
+     * Avec une clé de requête (en-tête Idempotency-Key) : si l'app n'a pas reçu la réponse et réessaie avec la
+     * même clé, elle retrouve le même invité au lieu d'en créer un second, pendant GUEST_REQUEST_MINUTES minutes.
+     *
      * @return array{user: User, token: string}
      */
-    public function createGuest(): array
+    public function createGuest(?string $requestKey = null): array
+    {
+        if ($requestKey === null) {
+            return $this->newGuest();
+        }
+        $cacheKey = 'guest-request:'.hash('sha256', $requestKey);
+
+        // Le verrou couvre la requête lente encore en cours : la seconde attend sa fin puis reprend son invité.
+        return Cache::lock($cacheKey.':lock', 60)->block(20, function () use ($cacheKey): array {
+            $guestId = Cache::get($cacheKey);
+            $guest = $guestId === null ? null : User::query()->whereKey($guestId)
+                ->where('is_guest', true)->where('status', UserStatus::Active)->first();
+            if ($guest === null) {
+                $result = $this->newGuest();
+                Cache::put($cacheKey, $result['user']->id, now()->addMinutes(self::GUEST_REQUEST_MINUTES));
+
+                return $result;
+            }
+
+            return DB::transaction(function () use ($guest): array {
+                // Le jeton de la première réponse n'est jamais arrivé : il est remplacé, l'invité garde un seul jeton.
+                $guest->tokens()->delete();
+                $guest->forceFill(['last_login_at' => now()])->save();
+
+                return ['user' => $guest->refresh(), 'token' => $guest->createToken('mobile')->plainTextToken];
+            });
+        });
+    }
+
+    /** @return array{user: User, token: string} */
+    private function newGuest(): array
     {
         return DB::transaction(function (): array {
             $user = new User;
@@ -39,6 +75,7 @@ class AuthService
                 'friend_code' => User::generateFriendCode(),
                 'status' => UserStatus::Active,
                 'last_activity_date' => today(),
+                'last_login_at' => now(),
             ])->save();
             $pseudo = Pseudo::fallback((int) $user->id);
             $user->forceFill(['name' => $pseudo, 'pseudo' => $pseudo])->save();

@@ -9,6 +9,7 @@ use App\Http\Requests\Api\V1\Auth\RegisterRequest;
 use App\Http\Resources\Api\V1\UserResource;
 use App\Services\Auth\AuthService;
 use App\Services\Auth\GoogleAuthService;
+use App\Services\User\AccountService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -71,16 +72,16 @@ class AuthController extends Controller
         }
     }
 
-    public function logout(Request $request): JsonResponse
+    public function logout(Request $request, AccountService $accounts): JsonResponse
     {
-        $request->user()->currentAccessToken()?->delete();
+        $accounts->logout($request->user());
 
         return $this->success('Déconnexion réussie.');
     }
 
-    public function logoutAll(Request $request): JsonResponse
+    public function logoutAll(Request $request, AccountService $accounts): JsonResponse
     {
-        $request->user()->tokens()->delete();
+        $accounts->logout($request->user(), allDevices: true);
 
         return $this->success('Déconnexion effectuée sur tous les appareils.');
     }

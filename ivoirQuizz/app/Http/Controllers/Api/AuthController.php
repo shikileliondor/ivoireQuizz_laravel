@@ -6,6 +6,7 @@ use App\Support\PasswordRule;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\Game\RewardService;
+use App\Services\User\AccountService;
 use App\Services\User\PlayerLevelService;
 use App\Support\Pseudo;
 use Illuminate\Http\JsonResponse;
@@ -98,9 +99,10 @@ class AuthController extends Controller
     /**
      * Revoke current user token.
      */
-    public function logout(Request $request): JsonResponse
+    public function logout(Request $request, AccountService $accounts): JsonResponse
     {
-        $request->user()?->currentAccessToken()?->delete();
+        // L'app appelle cette route (/api/auth/logout), y compris pour « Quitter quand même » d'un invité.
+        $accounts->logout($request->user());
 
         return $this->successResponse(null, 'Déconnexion réussie.');
     }

@@ -43,6 +43,7 @@ class UserController extends Controller
             })
             ->when($request->filled('status'), fn ($query) => $query->where('status', $request->query('status')))
             ->when($request->query('role') === 'admin', fn ($query) => $query->where('is_admin', true))
+            ->when(in_array($request->query('account'), ['guest', 'saved'], true), fn ($query) => $query->where('is_guest', $request->query('account') === 'guest'))
             ->orderBy($column, $direction)
             ->orderByDesc('id')
             ->paginate(25)
