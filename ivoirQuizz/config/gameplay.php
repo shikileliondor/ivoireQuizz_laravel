@@ -35,8 +35,14 @@ return [
         'league_promotion_count' => 7,
         'league_relegation_count' => 5,
         'league_questions_per_game' => 10,
-        'league_seconds_per_question' => 10,
         'league_points_per_correct' => 10,
+        // Chrono partagé (saisons ouvertes depuis son arrivée) : temps de départ pour toute la partie,
+        // secondes ajoutées par bonne réponse, points par seconde restante à la fin.
+        'league_start_seconds' => 10,
+        'league_bonus_seconds' => 5,
+        'league_points_per_second' => 1,
+        // Chrono par question : seulement la saison déjà ouverte à l'arrivée du chrono partagé.
+        'league_seconds_per_question' => 10,
         'league_speed_bonus_max' => 5,
     ],
 ];

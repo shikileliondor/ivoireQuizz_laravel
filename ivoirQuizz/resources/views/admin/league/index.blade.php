@@ -13,11 +13,12 @@
   <x-admin.input name="league_relegation_count" label="Relégués par groupe" type="number" min="0" max="100" :value="$settings['league_relegation_count']" required hint="Les derniers descendent (sauf en Bronze). Groupe incomplet : nombres réduits en proportion." />
  </section>
  <section class="card space-y-5 p-6">
-  <div><h2 class="font-semibold text-slate-900">Parties et points</h2><p class="text-sm text-slate-500">Copiés dans chaque nouvelle partie. Le serveur vérifie les réponses et le temps.</p></div>
+  <div><h2 class="font-semibold text-slate-900">Parties et points</h2><p class="text-sm text-slate-500">Un seul chrono pour toute la partie, rallongé à chaque bonne réponse. Copiés dans chaque nouvelle partie. Le serveur vérifie les réponses et le temps.</p></div>
   <x-admin.input name="league_questions_per_game" label="Questions par partie" type="number" min="1" max="30" :value="$settings['league_questions_per_game']" required />
-  <x-admin.input name="league_seconds_per_question" label="Secondes par question" type="number" min="5" max="60" :value="$settings['league_seconds_per_question']" required />
+  <x-admin.input name="league_start_seconds" label="Chrono de départ (secondes)" type="number" min="5" max="120" :value="$settings['league_start_seconds']" required hint="Pour toute la partie. À 0, la partie s’arrête et les questions restantes comptent fausses." />
+  <x-admin.input name="league_bonus_seconds" label="Secondes ajoutées par bonne réponse" type="number" min="0" max="60" :value="$settings['league_bonus_seconds']" required hint="Mauvaise réponse : rien n’est retiré en plus du temps passé." />
   <x-admin.input name="league_points_per_correct" label="Points par bonne réponse" type="number" min="0" max="1000" :value="$settings['league_points_per_correct']" required />
-  <x-admin.input name="league_speed_bonus_max" label="Bonus de rapidité maximum" type="number" min="0" max="1000" :value="$settings['league_speed_bonus_max']" required hint="Proportionnel au temps restant. Mauvaise réponse ou temps dépassé : 0 point." />
+  <x-admin.input name="league_points_per_second" label="Points par seconde restante" type="number" min="0" max="100" :value="$settings['league_points_per_second']" required hint="À la fin, seulement si le joueur a répondu à toutes les questions avant la fin du chrono." />
  </section>
  <div class="flex justify-end lg:col-span-2"><button class="btn btn-primary" type="submit">Enregistrer</button></div>
 </form>

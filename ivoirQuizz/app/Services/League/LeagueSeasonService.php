@@ -12,6 +12,7 @@ use App\Models\WeeklyLeagueSeason;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -189,7 +190,8 @@ class LeagueSeasonService
 
             $answers = $game->answers()->get();
             $credited = $season->isActive();
-            $points = $credited ? (int) $answers->sum('points') : 0;
+            $timeBonus = $credited ? $this->timeBonus($game, $answers) : 0;
+            $points = $credited ? (int) $answers->sum('points') + $timeBonus : 0;
             $rankBefore = $credited ? $player->currentRank() : ($player->final_rank ?? $player->currentRank());
             if ($points > 0) {
                 $player->update(['points' => $player->points + $points, 'points_reached_at' => now()]);
@@ -200,6 +202,7 @@ class LeagueSeasonService
                 // Une question sans réponse compte comme fausse.
                 'correct_answers' => $answers->where('is_correct', true)->count(),
                 'league_points' => $points,
+                'time_bonus_points' => $timeBonus,
                 'total_points' => $player->points,
                 'rank_before' => $rankBefore,
                 'rank_after' => $credited ? $player->currentRank() : $rankBefore,
@@ -213,6 +216,19 @@ class LeagueSeasonService
 
             return $game;
         });
+    }
+
+    /**
+     * Chrono partagé : les secondes restantes rapportent des points, seulement si le joueur a répondu à toutes
+     * les questions avant la fin du chrono (une partie abandonnée ou au chrono épuisé n'a pas de bonus).
+     */
+    private function timeBonus(WeeklyLeagueGame $game, Collection $answers): int
+    {
+        if (! $game->usesSharedTimer() || (int) $game->remaining_ms <= 0 || $answers->contains(fn ($answer): bool => $answer->answered_at === null)) {
+            return 0;
+        }
+
+        return intdiv((int) $game->remaining_ms, 1000) * (int) $game->points_per_second;
     }
 
     /** Données de GET /api/v1/league. */
@@ -275,6 +291,8 @@ class LeagueSeasonService
                 'starts_at' => ($previous === 0 ? $start : CarbonImmutable::instance($now))->setTimezone(config('app.timezone')),
                 'ends_at' => $end->setTimezone(config('app.timezone')),
                 'status' => WeeklyLeagueSeason::ACTIVE,
+                // Toute la saison joue avec le même chrono : il change à l'ouverture d'une saison, jamais pendant.
+                'timer' => WeeklyLeagueGame::TIMER_SHARED,
             ],
         );
     }

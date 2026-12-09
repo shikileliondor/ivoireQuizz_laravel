@@ -54,28 +54,28 @@ class PlayerStatsConsistencyTest extends TestCase
         Friendship::query()->create(['requester_id' => $friend->id, 'receiver_id' => $me->id, 'status' => 'accepted']);
         Sanctum::actingAs($me);
 
-        // Ligue : 4 bonnes réponses immédiates sur 10 (15 points chacune).
-        $this->leagueGame(4)->assertJsonPath('data.league_points', 60);
+        // Ligue : 4 bonnes réponses immédiates sur 10 (10 points chacune, pas de bonus de temps sans toutes les réponses).
+        $this->leagueGame(4)->assertJsonPath('data.league_points', 40);
         // Partie rapide : 1 bonne réponse sur 2 (10 points).
         $this->quickGame(1, 2)->assertCreated();
 
         $this->getJson('/api/profile/stats')->assertOk()
             ->assertJsonPath('data.total_games_played', 2)
-            ->assertJsonPath('data.best_score', 60)
+            ->assertJsonPath('data.best_score', 40)
             ->assertJsonPath('data.success_rate', 41.67)
-            ->assertJsonPath('data.total_score', 70)
+            ->assertJsonPath('data.total_score', 50)
             ->assertJsonPath('data.by_category', [[
                 'id' => $this->category->id, 'name' => 'Culture', 'games_played' => 2,
-                'correct_answers' => 5, 'total_questions' => 12, 'best_score' => 60, 'success_rate' => 41.67,
+                'correct_answers' => 5, 'total_questions' => 12, 'best_score' => 40, 'success_rate' => 41.67,
             ]]);
         $this->assertSame(2, $me->fresh()->games_played);
 
         $global = $this->getJson('/api/leaderboard/global')->assertOk()->json('data');
-        $this->assertSame([1, 70], [$global['current_user_rank'], $global['current_score']]);
+        $this->assertSame([1, 50], [$global['current_user_rank'], $global['current_score']]);
         $this->assertSame([$me->id], array_column($global['leaderboard']['data'], 'id'));
         $this->getJson('/api/leaderboard/weekly')->assertOk()
             ->assertJsonPath('data.current_user_rank', 1)
-            ->assertJsonPath('data.weekly_points', 70);
+            ->assertJsonPath('data.weekly_points', 50);
 
         $achievements = $this->getJson('/api/achievements')->assertOk()->json('data');
         $badges = collect($achievements['badges'])->keyBy('id');
@@ -86,8 +86,8 @@ class PlayerStatsConsistencyTest extends TestCase
         // L'ami voit le même score dans le classement des amis et dans sa liste d'amis.
         Sanctum::actingAs($friend);
         $friends = $this->getJson('/api/leaderboard/friends')->assertOk()->json('data.leaderboard');
-        $this->assertSame([[$me->id, 70, 1], [$friend->id, 0, 2]], array_map(fn (array $row): array => [$row['id'], $row['total_score'], $row['rank']], $friends));
-        $this->getJson('/api/friends')->assertOk()->assertJsonPath('data.friends.0.total_score', 70);
+        $this->assertSame([[$me->id, 50, 1], [$friend->id, 0, 2]], array_map(fn (array $row): array => [$row['id'], $row['total_score'], $row['rank']], $friends));
+        $this->getJson('/api/friends')->assertOk()->assertJsonPath('data.friends.0.total_score', 50);
 
         // La semaine suivante : la semaine repart de zéro, le général garde tout.
         $this->travelTo(CarbonImmutable::parse('2026-12-14 10:00:00'));
@@ -95,7 +95,7 @@ class PlayerStatsConsistencyTest extends TestCase
         $this->getJson('/api/leaderboard/weekly')->assertOk()
             ->assertJsonPath('data.weekly_points', 0)
             ->assertJsonPath('data.leaderboard.data', []);
-        $this->getJson('/api/leaderboard/global')->assertOk()->assertJsonPath('data.current_score', 70);
+        $this->getJson('/api/leaderboard/global')->assertOk()->assertJsonPath('data.current_score', 50);
         $this->assertSame(0, collect($this->getJson('/api/achievements')->json('data.objectives'))->firstWhere('id', 'weekly_games')['progress']);
     }
 
@@ -168,8 +168,8 @@ class PlayerStatsConsistencyTest extends TestCase
 
         $history = $this->getJson('/api/v1/league/games')->assertOk()->json('data');
         $this->assertSame(1, $history['total'], 'La partie sans réponse n’est pas une partie jouée.');
-        $this->assertSame(['game_id', 'finished_at', 'correct_answers', 'total_questions', 'league_points', 'total_points', 'rank_before', 'rank_after', 'group_size'], array_keys($history['games'][0]));
-        $this->assertSame([4, 10, 60], [$history['games'][0]['correct_answers'], $history['games'][0]['total_questions'], $history['games'][0]['league_points']]);
+        $this->assertSame(['game_id', 'finished_at', 'correct_answers', 'total_questions', 'league_points', 'total_points', 'rank_before', 'rank_after', 'group_size', 'timer', 'time_bonus_points', 'remaining_seconds'], array_keys($history['games'][0]));
+        $this->assertSame([4, 10, 40], [$history['games'][0]['correct_answers'], $history['games'][0]['total_questions'], $history['games'][0]['league_points']]);
         $this->assertSame($played['total_points'], $history['games'][0]['total_points']);
         $this->assertSame('2026-12-09T12:00:0', substr($history['games'][0]['finished_at'], 0, 18));
 

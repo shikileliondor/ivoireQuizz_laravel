@@ -14,6 +14,9 @@ class WeeklyLeagueAnswer extends Model
         'is_correct' => 'boolean',
         'time_ms' => 'integer',
         'server_elapsed_ms' => 'integer',
+        // Chrono partagé : temps retiré du chrono pour cette question, et chrono restant juste après.
+        'charged_ms' => 'integer',
+        'remaining_ms' => 'integer',
         'points' => 'integer',
         'answered_at' => 'datetime',
     ];

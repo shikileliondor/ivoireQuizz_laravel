@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\GameplaySetting;
 use App\Models\Question;
 use App\Models\User;
+use App\Models\WeeklyLeagueAnswer;
 use App\Models\WeeklyLeagueGame;
 use App\Models\WeeklyLeagueGroup;
 use App\Models\WeeklyLeaguePlayer;
@@ -86,18 +87,21 @@ class WeeklyLeagueTest extends TestCase
         $response = $this->postJson('/api/v1/league/games')->assertCreated();
         $data = $response->json('data');
 
-        $this->assertSame(['game_id', 'seconds_per_question', 'questions'], array_keys($data));
-        $this->assertSame(10, $data['seconds_per_question']);
+        $this->assertSame(['game_id', 'seconds_per_question', 'timer', 'start_seconds', 'bonus_seconds', 'points_per_correct', 'points_per_second', 'questions'], array_keys($data));
+        // Chrono partagé : 10 s pour toute la partie, +5 s par bonne réponse, 10 points par bonne réponse et 1 par seconde restante.
+        $this->assertSame([10, 'shared', 10, 5, 10, 1], [$data['seconds_per_question'], $data['timer'], $data['start_seconds'], $data['bonus_seconds'], $data['points_per_correct'], $data['points_per_second']]);
         $this->assertCount(10, $data['questions']);
         $this->assertSame(['id', 'text', 'image_url', 'options'], array_keys($data['questions'][0]));
         $this->assertSame(['id', 'text'], array_keys($data['questions'][0]['options'][0]));
         $this->assertStringNotContainsString('is_correct', $response->getContent());
     }
 
-    public function test_points_reward_right_and_fast_answers_only_within_the_time_limit(): void
+    public function test_a_season_opened_before_the_shared_timer_keeps_a_timer_per_question(): void
     {
+        // Saison ouverte avant le chrono partagé : ses parties gardent 10 s par question et le bonus de rapidité.
+        app(LeagueSeasonService::class)->current()->update(['timer' => null]);
         Sanctum::actingAs(User::factory()->create());
-        $game = $this->postJson('/api/v1/league/games')->assertCreated()->json('data');
+        $game = $this->postJson('/api/v1/league/games')->assertCreated()->assertJsonPath('data.timer', 'per_question')->json('data');
         $q = array_column($game['questions'], 'id');
 
         // Bonne réponse en 4,2 s sur 10 : 10 points + bonus 5 × 5,8/10 = 2,9, arrondi à 3.
@@ -130,6 +134,110 @@ class WeeklyLeagueTest extends TestCase
             ->assertJsonPath('data.total_questions', 10);
     }
 
+    public function test_the_shared_timer_runs_for_the_whole_game_and_grows_with_each_right_answer(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+        $game = $this->postJson('/api/v1/league/games')->assertCreated()->json('data');
+        $q = array_column($game['questions'], 'id');
+
+        // Bonne réponse en 3 s : 10 points, 10 - 3 + 5 = 12 s restantes.
+        $this->travel(3000)->milliseconds();
+        $this->answer($game, $q[0], $this->right($q[0]), 3000)->assertOk()
+            ->assertExactJson(['success' => true, 'message' => 'Réponse enregistrée.', 'data' => [
+                'is_correct' => true, 'correct_option_id' => $this->right($q[0]), 'points_earned' => 10,
+                'seconds_added' => 5, 'remaining_ms' => 12000, 'time_over' => false,
+            ]]);
+        // Mauvaise réponse en 4 s : pas de pénalité au-delà du temps passé, pas de bonus.
+        $this->travel(4000)->milliseconds();
+        $this->answer($game, $q[1], $this->wrong($q[1]), 4000)
+            ->assertJsonPath('data.is_correct', false)->assertJsonPath('data.points_earned', 0)
+            ->assertJsonPath('data.seconds_added', 0)->assertJsonPath('data.remaining_ms', 8000);
+        // L'app annonce 0,5 s alors que le serveur en a mesuré 6 : il retire 6 - 3 = 3 s (marge réseau).
+        $this->travel(6000)->milliseconds();
+        $this->answer($game, $q[2], $this->right($q[2]), 500)
+            ->assertJsonPath('data.points_earned', 10)->assertJsonPath('data.remaining_ms', 10000);
+        // L'app annonce 5 s alors que le serveur n'en a mesuré qu'une : ni points ni bonus.
+        $this->travel(1000)->milliseconds();
+        $this->answer($game, $q[3], $this->right($q[3]), 5000)
+            ->assertJsonPath('data.points_earned', 0)->assertJsonPath('data.seconds_added', 0)->assertJsonPath('data.remaining_ms', 5000);
+        // Chrono épuisé : la bonne option ne compte plus.
+        $this->travel(20000)->milliseconds();
+        $this->answer($game, $q[4], $this->right($q[4]), 20000)
+            ->assertJsonPath('data.is_correct', false)->assertJsonPath('data.points_earned', 0)
+            ->assertJsonPath('data.remaining_ms', 0)->assertJsonPath('data.time_over', true);
+        // Après la fin du chrono, plus rien ne rapporte, même une réponse immédiate.
+        $this->travel(500)->milliseconds();
+        $this->answer($game, $q[5], $this->right($q[5]), 500)
+            ->assertJsonPath('data.is_correct', false)->assertJsonPath('data.points_earned', 0)->assertJsonPath('data.time_over', true);
+
+        $this->postJson("/api/v1/league/games/{$game['game_id']}/finish")->assertOk()
+            ->assertJsonPath('data.league_points', 20)
+            ->assertJsonPath('data.time_bonus_points', 0)
+            ->assertJsonPath('data.remaining_seconds', 0);
+        $this->assertSame([3000, 4000, 3000, 5000, 20000, 500], WeeklyLeagueAnswer::query()->where('game_id', $game['game_id'])->whereNotNull('answered_at')->orderBy('position')->pluck('charged_ms')->all());
+    }
+
+    public function test_answering_every_question_in_time_adds_a_point_per_second_left(): void
+    {
+        $me = User::factory()->create();
+        Sanctum::actingAs($me);
+        $game = $this->postJson('/api/v1/league/games')->assertCreated()->json('data');
+
+        // 10 bonnes réponses en 1 s : 10 + 10 × (5 - 1) = 50 s restantes à la fin.
+        foreach ($game['questions'] as $question) {
+            $this->travel(1000)->milliseconds();
+            $this->answer($game, $question['id'], $this->right($question['id']), 1000)->assertJsonPath('data.points_earned', 10);
+        }
+
+        $data = $this->postJson("/api/v1/league/games/{$game['game_id']}/finish")->assertOk()
+            ->assertJsonPath('data.correct_answers', 10)
+            ->assertJsonPath('data.league_points', 150)
+            ->assertJsonPath('data.time_bonus_points', 50)
+            ->assertJsonPath('data.remaining_seconds', 50)
+            ->json('data');
+        $this->assertSame(['question_id', 'text', 'image_url', 'answered', 'is_correct', 'points', 'your_option', 'correct_option'], array_keys($data['recap'][0]));
+        $this->assertSame(array_column($game['questions'], 'id'), array_column($data['recap'], 'question_id'));
+        $this->assertSame($data['recap'][0]['correct_option'], $data['recap'][0]['your_option']);
+
+        // Le bonus de temps compte partout comme les points des réponses.
+        $this->getJson('/api/v1/league')->assertOk()->assertJsonPath('data.me.points', 150);
+        $this->getJson('/api/leaderboard/weekly')->assertOk()->assertJsonPath('data.weekly_points', 150);
+        $this->getJson('/api/leaderboard/global')->assertOk()->assertJsonPath('data.current_score', 150);
+        $this->getJson('/api/v1/league/games')->assertOk()->assertJsonPath('data.games.0.time_bonus_points', 50);
+    }
+
+    public function test_the_shared_timer_starts_when_the_app_is_ready_within_thirty_seconds(): void
+    {
+        // Images chargées en 12 s : le chrono part au signal, ces 12 s ne comptent pas.
+        Sanctum::actingAs(User::factory()->create());
+        $game = $this->postJson('/api/v1/league/games')->assertCreated()->json('data');
+        $this->travel(12)->seconds();
+        $this->postJson("/api/v1/league/games/{$game['game_id']}/ready")->assertOk()
+            ->assertExactJson(['success' => true, 'message' => 'Chrono démarré.', 'data' => ['game_id' => $game['game_id'], 'remaining_ms' => 10000]]);
+        $this->travel(2)->seconds();
+        $id = $game['questions'][0]['id'];
+        $this->answer($game, $id, $this->right($id), 2000)->assertJsonPath('data.remaining_ms', 13000);
+
+        // Un signal après la première réponse ne remet pas le chrono à zéro.
+        $this->travel(20)->seconds();
+        $this->postJson("/api/v1/league/games/{$game['game_id']}/ready")->assertOk()->assertJsonPath('data.remaining_ms', 13000);
+        $id = $game['questions'][1]['id'];
+        $this->answer($game, $id, $this->right($id), 0)->assertJsonPath('data.time_over', true)->assertJsonPath('data.points_earned', 0);
+
+        // Signal envoyé 45 s après le démarrage : le chrono est parti au plus tard à 30 s.
+        Sanctum::actingAs(User::factory()->create());
+        $late = $this->postJson('/api/v1/league/games')->assertCreated()->json('data');
+        $this->travel(45)->seconds();
+        $this->postJson("/api/v1/league/games/{$late['game_id']}/ready")->assertOk();
+        $this->travel(1)->seconds();
+        $id = $late['questions'][0]['id'];
+        // 16 s mesurées - 3 s de marge réseau = 13 s retirées sur 10 : temps écoulé.
+        $this->answer($late, $id, $this->right($id), 1000)->assertJsonPath('data.time_over', true)->assertJsonPath('data.is_correct', false);
+
+        // La partie d'un autre joueur reste introuvable.
+        $this->postJson("/api/v1/league/games/{$game['game_id']}/ready")->assertNotFound();
+    }
+
     public function test_a_question_is_answered_once_and_answers_are_validated(): void
     {
         Sanctum::actingAs(User::factory()->create());
@@ -155,31 +263,36 @@ class WeeklyLeagueTest extends TestCase
             $this->postJson('/api/v1/league/games')->assertCreated();
         }
         WeeklyLeaguePlayer::query()->where('user_id', $leader->id)->update(['points' => 100]);
-        WeeklyLeaguePlayer::query()->where('user_id', $second->id)->update(['points' => 50]);
+        WeeklyLeaguePlayer::query()->where('user_id', $second->id)->update(['points' => 30]);
 
         Sanctum::actingAs($me);
         $game = $this->postJson('/api/v1/league/games')->json('data');
-        // 4 bonnes réponses immédiates (15 points chacune), 6 questions sans réponse comptées fausses.
+        // 4 bonnes réponses immédiates (10 points chacune), 6 questions sans réponse comptées fausses.
         foreach (array_slice(array_column($game['questions'], 'id'), 0, 4) as $id) {
             $this->travel(200)->milliseconds();
-            $this->answer($game, $id, $this->right($id), 0)->assertJsonPath('data.points_earned', 15);
+            $this->answer($game, $id, $this->right($id), 0)->assertJsonPath('data.points_earned', 10);
         }
 
-        $result = $this->postJson("/api/v1/league/games/{$game['game_id']}/finish")->assertOk()
-            ->assertExactJson(['success' => true, 'message' => 'Partie de Ligue terminée.', 'data' => [
-                'correct_answers' => 4, 'total_questions' => 10, 'league_points' => 60, 'total_points' => 60,
-                'rank_before' => 3, 'rank_after' => 2, 'group_size' => 3,
-                // Une partie de Ligue jouée compte comme les autres : c'est sa première partie.
-                'unlocked_badges' => [['id' => 'first_quiz', 'name' => 'Premier quiz', 'description' => 'Première partie terminée']],
-                'streak' => ['current' => 1, 'longest' => 1, 'extended_today' => true], 'city_completed' => null,
-            ]])->json();
+        $response = $this->postJson("/api/v1/league/games/{$game['game_id']}/finish")->assertOk()->assertJsonPath('message', 'Partie de Ligue terminée.');
+        $data = $response->json('data');
+        // Questions sans réponse : pas de points pour les 30 s restantes.
+        $this->assertSame(
+            ['correct_answers' => 4, 'total_questions' => 10, 'league_points' => 40, 'total_points' => 40, 'rank_before' => 3, 'rank_after' => 2, 'group_size' => 3, 'timer' => 'shared', 'time_bonus_points' => 0, 'remaining_seconds' => 30],
+            array_slice($data, 0, 10),
+        );
+        // Une partie de Ligue jouée compte comme les autres : c'est sa première partie.
+        $this->assertSame([['id' => 'first_quiz', 'name' => 'Premier quiz', 'description' => 'Première partie terminée']], $data['unlocked_badges']);
+        $this->assertSame(['current' => 1, 'longest' => 1, 'extended_today' => true], $data['streak']);
+        $this->assertNull($data['city_completed']);
+        $this->assertCount(10, $data['recap']);
+        $result = $response->json();
         $this->assertSame($result, $this->postJson("/api/v1/league/games/{$game['game_id']}/finish")->assertOk()->json());
-        $this->assertSame(60, (int) WeeklyLeaguePlayer::query()->where('user_id', $me->id)->value('points'), 'Payée une seule fois.');
+        $this->assertSame(40, (int) WeeklyLeaguePlayer::query()->where('user_id', $me->id)->value('points'), 'Payée une seule fois.');
         $this->answer($game, $game['questions'][9]['id'], $this->right($game['questions'][9]['id']), 0)
             ->assertStatus(409)->assertJsonPath('errors.reason', 'game_finished');
 
         $this->getJson('/api/v1/league')->assertOk()
-            ->assertJsonPath('data.me', ['points' => 60, 'rank' => 2])
+            ->assertJsonPath('data.me', ['points' => 40, 'rank' => 2])
             ->assertJsonPath('data.group.players.1.is_me', true)
             ->assertJsonPath('data.group.players.0.points', 100)
             // Groupe de 3 : 7 × 3 / 30 = 0,7, arrondi à 0, relevé à 1 montée.
@@ -253,15 +366,15 @@ class WeeklyLeagueTest extends TestCase
         $game = $this->postJson('/api/v1/league/games')->json('data');
         $id = $game['questions'][0]['id'];
         $this->travel(1)->seconds();
-        $this->answer($game, $id, $this->right($id), 0)->assertJsonPath('data.points_earned', 15);
+        $this->answer($game, $id, $this->right($id), 0)->assertJsonPath('data.points_earned', 10);
 
         $this->travelTo(CarbonImmutable::parse('2026-12-14 00:03:00'));
         $this->artisan('league:close-seasons')->assertSuccessful();
 
         $this->assertSame(WeeklyLeagueGame::FINISHED, WeeklyLeagueGame::query()->value('status'));
         $player = WeeklyLeaguePlayer::query()->where('user_id', $user->id)->first();
-        $this->assertSame([15, 1, 'stayed'], [$player->points, $player->final_rank, $player->outcome]);
-        $this->postJson("/api/v1/league/games/{$game['game_id']}/finish")->assertOk()->assertJsonPath('data.league_points', 15);
+        $this->assertSame([10, 1, 'stayed'], [$player->points, $player->final_rank, $player->outcome]);
+        $this->postJson("/api/v1/league/games/{$game['game_id']}/finish")->assertOk()->assertJsonPath('data.league_points', 10);
     }
 
     public function test_guests_and_a_disabled_league_are_refused(): void

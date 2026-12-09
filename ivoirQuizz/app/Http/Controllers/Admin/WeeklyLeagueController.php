@@ -55,17 +55,19 @@ class WeeklyLeagueController extends Controller
             'league_promotion_count' => ['required', 'integer', 'min:0'],
             'league_relegation_count' => ['required', 'integer', 'min:0'],
             'league_questions_per_game' => ['required', 'integer', 'between:1,30'],
-            'league_seconds_per_question' => ['required', 'integer', 'between:5,60'],
+            'league_start_seconds' => ['required', 'integer', 'between:5,120'],
+            'league_bonus_seconds' => ['required', 'integer', 'between:0,60'],
             'league_points_per_correct' => ['required', 'integer', 'between:0,1000'],
-            'league_speed_bonus_max' => ['required', 'integer', 'between:0,1000'],
+            'league_points_per_second' => ['required', 'integer', 'between:0,100'],
         ], [], [
             'league_group_size' => 'taille des groupes',
             'league_promotion_count' => 'nombre de promus',
             'league_relegation_count' => 'nombre de relégués',
             'league_questions_per_game' => 'questions par partie',
-            'league_seconds_per_question' => 'secondes par question',
+            'league_start_seconds' => 'chrono de départ',
+            'league_bonus_seconds' => 'secondes par bonne réponse',
             'league_points_per_correct' => 'points par bonne réponse',
-            'league_speed_bonus_max' => 'bonus de rapidité',
+            'league_points_per_second' => 'points par seconde restante',
         ]);
         if ($validated['league_promotion_count'] + $validated['league_relegation_count'] > $validated['league_group_size']) {
             throw ValidationException::withMessages(['league_relegation_count' => 'Promus et relégués ensemble ne peuvent pas dépasser la taille des groupes.']);

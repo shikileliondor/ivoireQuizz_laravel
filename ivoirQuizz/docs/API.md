@@ -59,7 +59,7 @@ Codes principaux : `200`, `201`, `401`, `403`, `404`, `422`, `429`.
 Tous les écrans comptent les mêmes parties et les mêmes points (`App\Services\Game\PlayerStatsService`).
 
 - **Partie terminée** : partie rapide, quiz du jour, étape de Campagne jouée jusqu'au bout (gagnée ou perdue), défi entre amis joué, et partie de Ligue terminée avec au moins une réponse. Le badge « Vainqueur » et l'objectif « Terminer un défi entre amis » gardent en plus leurs propres règles.
-- **Points d'une semaine** (lundi-dimanche) : pour chaque question, les meilleurs points de la semaine en partie rapide, quiz du jour, Campagne ou défi entre amis (une question rejouée ne rapporte pas deux fois), plus les points de Ligue versés au classement de la Ligue.
+- **Points d'une semaine** (lundi-dimanche) : pour chaque question, les meilleurs points de la semaine en partie rapide, quiz du jour, Campagne ou défi entre amis (une question rejouée ne rapporte pas deux fois), plus les points de Ligue versés au classement de la Ligue (bonus de temps compris).
 - Un défi entre amis joué est enregistré comme partie `mode: friend_challenge`. Il prolonge la série. Il n'apparaît ni dans `GET /api/sessions`, ni dans `GET /api/v1/game-sessions/history`, ni dans `last_session` de `GET /api/home` : sa liste reste `GET /api/challenges`.
 - **Points du classement général** : la somme de toutes les semaines. Ce n'est plus le total de la Campagne : celui-ci reste dans `GET /api/leaderboard/cities/{city}`.
 
@@ -90,12 +90,61 @@ Parties de Ligue jouées (au moins une réponse), la plus récente d'abord. `?pe
   "data": {
     "games": [
       { "game_id": 12, "finished_at": "2026-12-09T12:00:01Z", "correct_answers": 4, "total_questions": 10,
-        "league_points": 60, "total_points": 60, "rank_before": 3, "rank_after": 2, "group_size": 3 }
+        "league_points": 40, "total_points": 40, "rank_before": 3, "rank_after": 2, "group_size": 3,
+        "timer": "shared", "time_bonus_points": 0, "remaining_seconds": 30 }
     ],
     "current_page": 1, "last_page": 1, "total": 1
   }
 }
 ```
+
+### Ligue : chrono partagé
+
+À partir de la saison suivant le déploiement, une partie de Ligue n'a plus 10 secondes par question : un seul chrono court pour toute la partie.
+
+- Le chrono part à **10 s** (`start_seconds`).
+- Une bonne réponse rapporte **10 points** (`points_per_correct`) et ajoute **5 s** (`bonus_seconds`).
+- Une mauvaise réponse ne retire que le temps passé dessus.
+- Chrono à 0 : les questions suivantes ne rapportent plus rien, même avec la bonne option.
+- **Bonus de temps** : si le joueur a répondu aux 10 questions avant la fin du chrono, chaque seconde restante rapporte **1 point** (`points_per_second`). Ce bonus compte au classement de la Ligue, à la semaine et au classement général, comme les points des réponses.
+- Les quatre valeurs se règlent dans l'admin (Ligue › Réglages). Chaque partie garde les valeurs du moment où elle a démarré.
+- **Bascule** : la saison en cours au déploiement garde l'ancien chrono, `timer: "per_question"` (10 s par question et bonus de rapidité). Les saisons ouvertes ensuite ont le chrono partagé, `timer: "shared"`. Pour basculer tout de suite, l'admin peut utiliser « Clôturer la saison maintenant ».
+
+**`POST /api/v1/league/games`** : la réponse contient les champs habituels, plus les règles de la partie.
+
+```json
+{ "game_id": 12, "seconds_per_question": 10, "timer": "shared", "start_seconds": 10, "bonus_seconds": 5,
+  "points_per_correct": 10, "points_per_second": 1, "questions": [ { "id": 1, "text": "…", "image_url": null, "options": [ { "id": 3, "text": "…" } ] } ] }
+```
+
+Avec `timer: "shared"`, `seconds_per_question` vaut le temps de départ. Une ancienne version de l'app qui le lit comme un temps par question continue de fonctionner.
+
+**`POST /api/v1/league/games/{game}/ready`** (nouveau) : l'app l'appelle quand les images sont chargées et que la première question est affichée. Le chrono du serveur part à ce moment-là.
+- Sans cet appel, le chrono part au démarrage de la partie.
+- L'appel est sans effet après la première réponse ou s'il est répété.
+- Le chrono part au plus tard 30 s après le démarrage, même si l'appel arrive plus tard.
+- Réponse : `{ "game_id": 12, "remaining_ms": 10000 }`.
+
+**`POST /api/v1/league/games/{game}/answers`** : le corps ne change pas (`question_id`, `option_id`, `time_ms` = temps passé sur la question). Avec le chrono partagé, la réponse a trois champs de plus.
+
+```json
+{ "is_correct": true, "correct_option_id": 3, "points_earned": 10, "seconds_added": 5, "remaining_ms": 12000, "time_over": false }
+```
+
+- `remaining_ms` est le chrono tenu par le serveur : l'app recale son affichage sur cette valeur à chaque réponse.
+- Le serveur retire `time_ms`, ou le temps qu'il a mesuré depuis la réponse précédente moins 3 s de marge réseau si c'est plus.
+- Si `time_ms` dépasse de plus d'1 s le temps mesuré par le serveur, la réponse ne rapporte ni points ni secondes.
+- `time_over: true` : le chrono est à 0 et l'app termine la partie (`/finish`).
+- Les réponses s'envoient dans l'ordre des questions, l'une après l'autre. Le joueur passe à la question suivante sans attendre le verdict.
+
+**`POST /api/v1/league/games/{game}/finish`** et **`GET /api/v1/league/games`** : chaque partie renvoie aussi `timer`, `time_bonus_points` (inclus dans `league_points`) et `remaining_seconds`. Pour une partie avec l'ancien chrono, `time_bonus_points` vaut `0` et `remaining_seconds` vaut `null`. `/finish` ajoute `recap`, une entrée par question dans l'ordre de la partie :
+
+```json
+{ "question_id": 1, "text": "…", "image_url": null, "answered": true, "is_correct": false, "points": 0,
+  "your_option": { "id": 4, "text": "…" }, "correct_option": { "id": 3, "text": "…" } }
+```
+
+`your_option` vaut `null` pour une question sans réponse.
 
 ## Pseudo public
 

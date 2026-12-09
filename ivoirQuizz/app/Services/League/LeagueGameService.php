@@ -33,6 +33,15 @@ class LeagueGameService
     /** L'app ne peut pas annoncer plus de temps que le serveur n'en a mesuré (marge d'arrondi). */
     public const CLOCK_TOLERANCE_MS = 1000;
 
+    /**
+     * Chrono partagé : écart toléré entre le temps annoncé par l'app et celui mesuré par le serveur (réseau,
+     * réponses envoyées l'une après l'autre). Au-delà, c'est le temps du serveur, moins cette marge, qui est retiré.
+     */
+    public const NETWORK_ALLOWANCE_MS = 3000;
+
+    /** Chrono partagé : temps laissé à l'app pour charger les images avant que le chrono parte de toute façon. */
+    public const PRELOAD_MAX_MS = 30000;
+
     public function __construct(
         private LeagueSeasonService $seasons,
         private StreakService $streaks,
@@ -62,14 +71,21 @@ class LeagueGameService
                     throw LeagueGameException::noQuestions();
                 }
 
+                // Les règles de la partie sont celles de sa saison, copiées pour ne plus bouger même si l'admin les change.
+                $shared = ($season->timer ?? WeeklyLeagueGame::TIMER_PER_QUESTION) === WeeklyLeagueGame::TIMER_SHARED;
                 $game = WeeklyLeagueGame::query()->create([
                     'user_id' => $user->id,
                     'season_id' => $season->id,
                     'player_id' => $player->id,
                     'status' => WeeklyLeagueGame::STARTED,
-                    'seconds_per_question' => (int) $settings['league_seconds_per_question'],
+                    'timer' => $shared ? WeeklyLeagueGame::TIMER_SHARED : WeeklyLeagueGame::TIMER_PER_QUESTION,
+                    // Chrono partagé : temps de départ de la partie (lu tel quel par une ancienne version de l'app).
+                    'seconds_per_question' => (int) $settings[$shared ? 'league_start_seconds' : 'league_seconds_per_question'],
                     'points_per_correct' => (int) $settings['league_points_per_correct'],
-                    'speed_bonus_max' => (int) $settings['league_speed_bonus_max'],
+                    'speed_bonus_max' => $shared ? 0 : (int) $settings['league_speed_bonus_max'],
+                    'bonus_ms' => $shared ? (int) $settings['league_bonus_seconds'] * 1000 : null,
+                    'points_per_second' => $shared ? (int) $settings['league_points_per_second'] : null,
+                    'remaining_ms' => $shared ? (int) $settings['league_start_seconds'] * 1000 : null,
                     'total_questions' => $questions->count(),
                     'clock_ms' => now()->getTimestampMs(),
                 ]);
@@ -88,7 +104,12 @@ class LeagueGameService
         throw new RuntimeException('No open league season.');
     }
 
-    /** @return array{is_correct: bool, correct_option_id: int|null, points_earned: int} */
+    /**
+     * Chrono par question : is_correct, correct_option_id, points_earned. Chrono partagé : en plus seconds_added,
+     * remaining_ms et time_over (answerOnSharedTimer).
+     *
+     * @return array<string, mixed>
+     */
     public function answer(User $user, int $gameId, array $data): array
     {
         $game = WeeklyLeagueGame::query()->where('user_id', $user->id)->findOrFail($gameId);
@@ -111,8 +132,11 @@ class LeagueGameService
 
             $nowMs = now()->getTimestampMs();
             $elapsed = max(0, $nowMs - $game->clock_ms);
-            $limit = $game->seconds_per_question * 1000;
             $time = (int) $data['time_ms'];
+            if ($game->usesSharedTimer()) {
+                return $this->answerOnSharedTimer($game, $row, $option, $optionId, $correctOptionId, $time, $elapsed, $nowMs);
+            }
+            $limit = $game->seconds_per_question * 1000;
             // Option null = temps écoulé ; temps dépassé = réponse fausse.
             $isCorrect = $option !== null && (bool) $option->is_correct && $time <= $limit;
             // Le serveur a mesuré trop de temps depuis la question précédente, ou moins que ce que l'app annonce.
@@ -132,6 +156,69 @@ class LeagueGameService
             $game->update(['clock_ms' => $nowMs]);
 
             return ['is_correct' => $isCorrect, 'correct_option_id' => $correctOptionId, 'points_earned' => $points];
+        });
+    }
+
+    /**
+     * Chrono partagé. Le temps retiré du chrono est celui annoncé par l'app, ou celui mesuré par le serveur
+     * depuis la réponse précédente moins NETWORK_ALLOWANCE_MS s'il est plus grand : annoncer 0 ms ne fige pas
+     * le chrono. Une bonne réponse donnée à temps rapporte points_per_correct et rallonge le chrono de bonus_ms.
+     * Chrono épuisé : la réponse est fausse et ne rapporte rien, même si l'option était la bonne.
+     *
+     * @return array{is_correct: bool, correct_option_id: int|null, points_earned: int, seconds_added: int, remaining_ms: int, time_over: bool}
+     */
+    private function answerOnSharedTimer(WeeklyLeagueGame $game, WeeklyLeagueAnswer $row, ?Answer $option, ?int $optionId, ?int $correctOptionId, int $time, int $elapsed, int $nowMs): array
+    {
+        $remaining = (int) $game->remaining_ms;
+        $charged = max($time, $elapsed - self::NETWORK_ALLOWANCE_MS);
+        $inTime = $remaining > 0 && $charged <= $remaining;
+        $isCorrect = $option !== null && (bool) $option->is_correct && $inTime;
+        // L'app ne peut pas annoncer plus de temps que le serveur n'en a mesuré.
+        $paid = $isCorrect && $time <= $elapsed + self::CLOCK_TOLERANCE_MS;
+        $added = $paid ? (int) $game->bonus_ms : 0;
+        $remaining = max(0, $remaining - $charged) + $added;
+        $points = $paid ? (int) $game->points_per_correct : 0;
+
+        $row->update([
+            'option_id' => $optionId,
+            'is_correct' => $isCorrect,
+            'time_ms' => $time,
+            'server_elapsed_ms' => $elapsed,
+            'charged_ms' => $charged,
+            'remaining_ms' => $remaining,
+            'points' => $points,
+            'answered_at' => now(),
+        ]);
+        $game->update(['clock_ms' => $nowMs, 'remaining_ms' => $remaining]);
+
+        return [
+            'is_correct' => $isCorrect,
+            'correct_option_id' => $correctOptionId,
+            'points_earned' => $points,
+            'seconds_added' => intdiv($added, 1000),
+            'remaining_ms' => $remaining,
+            'time_over' => $remaining === 0,
+        ];
+    }
+
+    /**
+     * Chrono partagé : l'app a chargé les images et affiche la première question, le chrono part maintenant.
+     * Sans effet après la première réponse ou un second appel ; au plus tard PRELOAD_MAX_MS après le démarrage.
+     */
+    public function ready(User $user, int $gameId): WeeklyLeagueGame
+    {
+        $game = WeeklyLeagueGame::query()->where('user_id', $user->id)->findOrFail($gameId);
+
+        return DB::transaction(function () use ($game): WeeklyLeagueGame {
+            $game = WeeklyLeagueGame::query()->whereKey($game->id)->lockForUpdate()->firstOrFail();
+            $answered = WeeklyLeagueAnswer::query()->where('game_id', $game->id)->whereNotNull('answered_at')->exists();
+            if ($game->isFinished() || $game->ready_at !== null || $answered) {
+                return $game;
+            }
+            // Avant toute réponse, clock_ms vaut encore l'heure du démarrage.
+            $game->update(['ready_at' => now(), 'clock_ms' => min(now()->getTimestampMs(), $game->clock_ms + self::PRELOAD_MAX_MS)]);
+
+            return $game;
         });
     }
 

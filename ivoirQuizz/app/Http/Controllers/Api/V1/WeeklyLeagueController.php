@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\V1\Concerns\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\Game\AnswerLeagueQuestionRequest;
 use App\Models\Question;
+use App\Models\WeeklyLeagueAnswer;
 use App\Models\WeeklyLeagueGame;
 use App\Services\Game\GameCelebrationService;
 use App\Services\Game\PlayerStatsService;
@@ -38,7 +39,9 @@ class WeeklyLeagueController extends Controller
 
         return $this->success('Partie de Ligue démarrée.', [
             'game_id' => $game->id,
+            // Chrono partagé : temps de départ de toute la partie ; chrono par question : temps de chaque question.
             'seconds_per_question' => $game->seconds_per_question,
+            ...$this->rules($game),
             // Jamais la bonne réponse ici : le serveur la donne après la réponse du joueur.
             'questions' => $game->questions->map(fn (Question $question): array => [
                 'id' => $question->id,
@@ -61,6 +64,14 @@ class WeeklyLeagueController extends Controller
         }
     }
 
+    /** Chrono partagé : images chargées, première question affichée, le chrono part (LeagueGameService::ready). */
+    public function ready(Request $request, int $game, LeagueGameService $games): JsonResponse
+    {
+        $ready = $games->ready($request->user(), $game);
+
+        return $this->success('Chrono démarré.', ['game_id' => $ready->id, 'remaining_ms' => $ready->remaining_ms]);
+    }
+
     public function finish(Request $request, int $game, LeagueGameService $games, GameCelebrationService $celebrations): JsonResponse
     {
         $result = $games->finish($request->user(), $game);
@@ -69,6 +80,7 @@ class WeeklyLeagueController extends Controller
             ...$this->result($result),
             // Partie close par la saison avant que le joueur la termine : rien à fêter.
             ...($result->celebration ?? $celebrations->none($request->user())),
+            'recap' => $this->recap($result),
         ]);
     }
 
@@ -104,7 +116,44 @@ class WeeklyLeagueController extends Controller
             'rank_before' => $game->rank_before,
             'rank_after' => $game->rank_after,
             'group_size' => $game->group_size,
+            'timer' => $game->timer,
+            // Chrono partagé : points des secondes restantes (compris dans league_points) et secondes restantes.
+            'time_bonus_points' => (int) $game->time_bonus_points,
+            'remaining_seconds' => $game->usesSharedTimer() ? intdiv((int) $game->remaining_ms, 1000) : null,
         ];
+    }
+
+    /** Règles de la partie, pour l'app : chrono partagé ou par question. */
+    private function rules(WeeklyLeagueGame $game): array
+    {
+        return [
+            'timer' => $game->timer,
+            'start_seconds' => $game->usesSharedTimer() ? intdiv((int) $game->remaining_ms, 1000) : null,
+            'bonus_seconds' => $game->usesSharedTimer() ? intdiv((int) $game->bonus_ms, 1000) : null,
+            'points_per_correct' => $game->points_per_correct,
+            'points_per_second' => $game->points_per_second,
+        ];
+    }
+
+    /** Récapitulatif de fin : chaque question dans l'ordre, la réponse du joueur et la bonne réponse. */
+    private function recap(WeeklyLeagueGame $game): array
+    {
+        return $game->answers()->with('question.answers')->orderBy('position')->get()->map(function (WeeklyLeagueAnswer $row): array {
+            $options = $row->question?->answers ?? collect();
+            $correct = $options->where('is_correct', true)->sortBy([['order', 'asc'], ['id', 'asc']])->first();
+            $chosen = $row->option_id ? $options->firstWhere('id', $row->option_id) : null;
+
+            return [
+                'question_id' => $row->question_id,
+                'text' => $row->question?->question_text,
+                'image_url' => $row->question?->imageUrl(),
+                'answered' => $row->answered_at !== null,
+                'is_correct' => (bool) $row->is_correct,
+                'points' => (int) $row->points,
+                'your_option' => $chosen ? ['id' => $chosen->id, 'text' => $chosen->answer_text] : null,
+                'correct_option' => $correct ? ['id' => $correct->id, 'text' => $correct->answer_text] : null,
+            ];
+        })->all();
     }
 
     private function refuse(LeagueGameException $e): JsonResponse

@@ -60,6 +60,7 @@ class PlayerStatsService
             ->when($userIds !== null, fn (QueryBuilder $query) => $query->whereIn('sessions.user_id', $userIds))
             ->select('sessions.user_id')
             ->selectRaw('MAX(answers.points_earned) as points')
+            ->selectRaw('1 as answers')
             ->selectRaw('MIN(answers.response_time) as response_time')
             ->groupBy('sessions.user_id')
             ->groupByRaw($this->weekNumber('sessions.finished_at'))
@@ -76,13 +77,27 @@ class PlayerStatsService
             ->when($userIds !== null, fn (QueryBuilder $query) => $query->whereIn('games.user_id', $userIds))
             ->select('games.user_id')
             ->selectRaw('answers.points as points')
+            ->selectRaw('1 as answers')
             ->selectRaw($this->secondsFromMs('answers.time_ms').' as response_time');
 
+        // Chrono partagé : points des secondes restantes, comptés à la fin de la partie (sans réponse associée).
+        $timeBonus = DB::table('weekly_league_games as games')
+            ->where('games.status', WeeklyLeagueGame::FINISHED)
+            ->where('games.league_points', '>', 0)
+            ->where('games.time_bonus_points', '>', 0)
+            ->when($from, fn (QueryBuilder $query) => $query->where('games.finished_at', '>=', $from))
+            ->when($to, fn (QueryBuilder $query) => $query->where('games.finished_at', '<', $to))
+            ->when($userIds !== null, fn (QueryBuilder $query) => $query->whereIn('games.user_id', $userIds))
+            ->select('games.user_id')
+            ->selectRaw('games.time_bonus_points as points')
+            ->selectRaw('0 as answers')
+            ->selectRaw('0 as response_time');
+
         return DB::query()
-            ->fromSub($sessions->unionAll($league), 'scored_answers')
+            ->fromSub($sessions->unionAll($league)->unionAll($timeBonus), 'scored_answers')
             ->select('user_id')
             ->selectRaw('SUM(points) as score')
-            ->selectRaw('COUNT(*) as correct_answers')
+            ->selectRaw('SUM(answers) as correct_answers')
             ->selectRaw('SUM(COALESCE(response_time, 0)) as response_time')
             ->groupBy('user_id');
     }
