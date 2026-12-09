@@ -3,6 +3,9 @@
 namespace Tests\Feature\Api;
 
 use App\Models\Friendship;
+use App\Models\GameSession;
+use App\Models\GameSessionAnswer;
+use App\Models\Question;
 use App\Models\User;
 use App\Services\Auth\GoogleAuthService;
 use App\Services\Game\ProgressionService;
@@ -223,6 +226,12 @@ class PseudoTest extends TestCase
         $me = User::factory()->create(['pseudo' => 'Moi225']);
         $friend = User::factory()->create(['pseudo' => 'Ami-07']);
         Friendship::query()->create(['requester_id' => $me->id, 'receiver_id' => $friend->id, 'status' => 'accepted']);
+        // Seuls les joueurs qui ont marqué figurent aux classements général et de la semaine.
+        $question = Question::query()->create(['question_text' => 'Question', 'points' => 10, 'is_active' => true]);
+        foreach ([$me, $friend] as $player) {
+            $session = GameSession::query()->create(['user_id' => $player->id, 'mode' => 'chrono', 'status' => 'completed', 'total_questions' => 1, 'finished_at' => now()]);
+            GameSessionAnswer::query()->create(['game_session_id' => $session->id, 'question_id' => $question->id, 'points_earned' => 10, 'is_correct' => true, 'response_time' => 3]);
+        }
         Sanctum::actingAs($me);
 
         foreach (['/api/leaderboard/global', '/api/leaderboard/weekly'] as $url) {

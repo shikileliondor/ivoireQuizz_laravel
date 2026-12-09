@@ -206,6 +206,10 @@ class LeagueSeasonService
                 'group_size' => WeeklyLeaguePlayer::query()->where('group_id', $player->group_id)->count(),
                 'finished_at' => now(),
             ]);
+            // Partie jouée (au moins une réponse) : comptée avec les autres modes (PlayerStatsService::finishedLeagueGames).
+            if ($answers->whereNotNull('answered_at')->isNotEmpty()) {
+                User::query()->whereKey($game->user_id)->increment('games_played');
+            }
 
             return $game;
         });

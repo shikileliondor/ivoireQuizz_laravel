@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\GameConstants;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\StoreGameSessionRequest;
 use App\Models\GameplaySetting;
@@ -188,7 +189,9 @@ class GameSessionController extends Controller
 
     public function index(Request $request): JsonResponse
     {
+        // Les défis entre amis ont leur propre liste (GET /api/challenges) : l'app ne connaît pas ce mode ici.
         $sessions = GameSession::where('user_id', $request->user()->id)
+            ->where('mode', '!=', GameConstants::MODE_FRIEND_CHALLENGE)
             ->with('category:id,name')->latest()->limit(50)->get();
 
         return response()->json(['success' => true, 'data' => $sessions]);

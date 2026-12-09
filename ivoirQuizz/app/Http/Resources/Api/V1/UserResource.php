@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Api\V1;
 
+use App\Services\Game\PlayerStatsService;
 use App\Services\User\PlayerLevelService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -19,6 +20,8 @@ class UserResource extends JsonResource
             'username' => $this->username,
             'email' => $this->email,
             'is_guest' => (bool) $this->is_guest,
+            // Code à partager pour être ajouté en ami (écran Profil).
+            'friend_code' => $this->friend_code,
             'phone' => $this->phone,
             'avatar' => $this->avatar,
             'city' => $this->city,
@@ -27,7 +30,8 @@ class UserResource extends JsonResource
             'xp' => $progress['current_xp'],
             'coins' => (int) $this->coins,
             'gems' => (int) $this->gems,
-            'total_score' => (int) $this->total_score,
+            // Score du classement général, comme partout ailleurs.
+            'total_score' => app(PlayerStatsService::class)->totals([(int) $this->id])[(int) $this->id],
             'games_played' => (int) $this->games_played,
             'games_won' => (int) $this->games_won,
             'status' => $this->status?->value ?? (string) $this->status,

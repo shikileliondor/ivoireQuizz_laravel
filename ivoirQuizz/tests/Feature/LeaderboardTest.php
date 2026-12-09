@@ -5,10 +5,8 @@ namespace Tests\Feature;
 use App\Models\City;
 use App\Models\GameSession;
 use App\Models\GameSessionAnswer;
-use App\Models\Level;
 use App\Models\Question;
 use App\Models\User;
-use App\Models\UserLevelProgress;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -19,39 +17,58 @@ class LeaderboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_global_leaderboard_uses_best_campaign_scores_and_reports_personal_rank(): void
+    public function test_global_leaderboard_adds_up_the_points_of_every_week_and_reports_personal_rank(): void
+    {
+        CarbonImmutable::setTestNow('2026-10-22 12:00:00');
+        try {
+            GameWorld::build();
+            // Le compteur users.total_score n'entre plus dans le classement.
+            $leader = User::factory()->create(['total_score' => 50]);
+            $currentUser = User::factory()->create(['total_score' => 50000]);
+            $city = City::query()->where('slug', 'yopougon')->firstOrFail();
+            [$first, $second] = Question::query()->whereHas('level', fn ($query) => $query->where('city_id', $city->id))->orderBy('id')->take(2)->get();
+
+            // Semaine du 19 : la même question rejouée compte une fois, avec ses meilleurs points (30).
+            $this->recordAnswer($leader, $first, 10, '2026-10-20 12:00:00');
+            $this->recordAnswer($leader, $first, 30, '2026-10-21 12:00:00');
+            $this->recordAnswer($leader, $second, 15, '2026-10-22 11:00:00');
+            // Semaines précédentes : chaque semaine s'ajoute, même pour une question déjà jouée.
+            $this->recordAnswer($leader, $second, 100, '2026-10-18 12:00:00');
+            $this->recordAnswer($leader, $first, 10, '2026-10-12 12:00:00');
+            $this->recordAnswer($currentUser, $first, 20, '2026-10-22 10:00:00');
+
+            Sanctum::actingAs($currentUser);
+            $payload = $this->getJson('/api/leaderboard/global')->assertOk()->json('data');
+
+            $this->assertSame([$leader->id, $currentUser->id], array_column($payload['leaderboard']['data'], 'id'));
+            $this->assertSame([155, 20], array_map('intval', array_column($payload['leaderboard']['data'], 'score')));
+            $this->assertSame(2, $payload['current_user_rank']);
+            $this->assertSame(20, $payload['current_score']);
+            // Cette semaine : la part de la semaine en cours du classement général.
+            $this->assertSame(45, (int) $this->getJson('/api/leaderboard/weekly')->json('data.leaderboard.data.0.score'));
+        } finally {
+            CarbonImmutable::setTestNow();
+        }
+    }
+
+    public function test_players_without_points_are_left_out_and_share_the_rank_after_the_others(): void
     {
         GameWorld::build();
-        $leader = User::factory()->create(['total_score' => 50]);
-        $currentUser = User::factory()->create(['total_score' => 50000]);
-        $levels = Level::query()->whereHas('city', fn ($query) => $query->where('slug', 'korhogo'))->orderBy('order')->take(2)->get();
+        $scorer = User::factory()->create();
+        [$early, $late] = User::factory()->count(2)->create();
+        $question = Question::query()->whereNotNull('level_id')->orderBy('id')->firstOrFail();
+        $this->recordAnswer($scorer, $question, 40, now()->toDateTimeString());
 
-        UserLevelProgress::query()->create([
-            'user_id' => $leader->id,
-            'level_id' => $levels[0]->id,
-            'best_score' => 100,
-            'is_completed' => true,
-        ]);
-        UserLevelProgress::query()->create([
-            'user_id' => $leader->id,
-            'level_id' => $levels[1]->id,
-            'best_score' => 150,
-            'is_completed' => true,
-        ]);
-        UserLevelProgress::query()->create([
-            'user_id' => $currentUser->id,
-            'level_id' => $levels[0]->id,
-            'best_score' => 200,
-            'is_completed' => true,
-        ]);
-
-        Sanctum::actingAs($currentUser);
-        $payload = $this->getJson('/api/leaderboard/global')->assertOk()->json('data');
-
-        $this->assertSame($leader->id, $payload['leaderboard']['data'][0]['id']);
-        $this->assertSame(250, (int) $payload['leaderboard']['data'][0]['score']);
-        $this->assertSame(2, $payload['current_user_rank']);
-        $this->assertSame(200, $payload['current_score']);
+        foreach ([$early, $late] as $user) {
+            Sanctum::actingAs($user);
+            foreach (['global' => 'current_score', 'weekly' => 'weekly_points'] as $board => $scoreKey) {
+                $data = $this->getJson("/api/leaderboard/{$board}")->assertOk()->json('data');
+                $this->assertSame([$scorer->id], array_column($data['leaderboard']['data'], 'id'), $board);
+                // Sans point, l'ancienneté du compte ne départage plus : tous deux 2es.
+                $this->assertSame(2, $data['current_user_rank'], $board);
+                $this->assertSame(0, (int) $data[$scoreKey], $board);
+            }
+        }
     }
 
     public function test_weekly_leaderboard_counts_each_stable_question_once_and_resets_by_week(): void

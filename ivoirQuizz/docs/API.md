@@ -54,6 +54,49 @@ Erreur :
 
 Codes principaux : `200`, `201`, `401`, `403`, `404`, `422`, `429`.
 
+## Parties et points : une seule définition
+
+Tous les écrans comptent les mêmes parties et les mêmes points (`App\Services\Game\PlayerStatsService`).
+
+- **Partie terminée** : partie rapide, quiz du jour, étape de Campagne jouée jusqu'au bout (gagnée ou perdue), défi entre amis joué, et partie de Ligue terminée avec au moins une réponse. Le badge « Vainqueur » et l'objectif « Terminer un défi entre amis » gardent en plus leurs propres règles.
+- **Points d'une semaine** (lundi-dimanche) : pour chaque question, les meilleurs points de la semaine en partie rapide, quiz du jour, Campagne ou défi entre amis (une question rejouée ne rapporte pas deux fois), plus les points de Ligue versés au classement de la Ligue.
+- Un défi entre amis joué est enregistré comme partie `mode: friend_challenge`. Il prolonge la série. Il n'apparaît ni dans `GET /api/sessions`, ni dans `GET /api/v1/game-sessions/history`, ni dans `last_session` de `GET /api/home` : sa liste reste `GET /api/challenges`.
+- **Points du classement général** : la somme de toutes les semaines. Ce n'est plus le total de la Campagne : celui-ci reste dans `GET /api/leaderboard/cities/{city}`.
+
+| Endpoint | Champ | Contenu |
+| --- | --- | --- |
+| `GET /api/leaderboard/global` | `current_score`, `leaderboard.data[].score` | points du classement général, **tous modes** (l'app ne doit plus l'appeler « score campagne ») |
+| `GET /api/leaderboard/weekly` | `weekly_points`, `leaderboard.data[].score` | points de la semaine en cours |
+| `GET /api/leaderboard/friends`, `GET /api/friends` | `total_score` | points du classement général |
+| `GET /api/profile/stats` | `total_games_played`, `success_rate`, `best_score`, `by_category` | parties terminées de tous les modes ; une question de Ligue sans réponse compte comme fausse |
+| `GET /api/profile/stats` | `total_score` | points du classement général |
+| `GET /api/achievements` | badges, objectif `weekly_games` | parties terminées de tous les modes |
+| `GET /api/home` (`data.user`), `GET /api/v1/me`, `GET /api/auth/me` | `total_score` | points du classement général |
+| `GET /api/home`, `GET /api/v1/me`, `GET /api/auth/me`, classements | `games_played` | parties terminées de tous les modes (recalculé par la migration `2026_12_11_000001`) |
+| `GET /api/v1/me` | `friend_code` | code ami à partager |
+
+Classements général et de la semaine : seuls les joueurs qui ont des points figurent dans `leaderboard.data`. Un joueur sans point reçoit `current_user_rank` = nombre de joueurs classés + 1 : tous les joueurs sans point sont à égalité, derrière les autres.
+
+La colonne `users.total_score` reste un compteur brut interne (tri de l'admin). Les endpoints ci-dessus ne la renvoient plus ; elle peut encore apparaître dans les réponses de connexion et d'inscription, où l'app ne doit pas l'afficher comme score.
+
+### Historique des parties de Ligue : `GET /api/v1/league/games`
+
+Parties de Ligue jouées (au moins une réponse), la plus récente d'abord. `?per_page=` de 1 à 50, 15 par défaut. Reste disponible si la Ligue est désactivée.
+
+```json
+{
+  "success": true,
+  "message": "Historique des parties de Ligue.",
+  "data": {
+    "games": [
+      { "game_id": 12, "finished_at": "2026-12-09T12:00:01Z", "correct_answers": 4, "total_questions": 10,
+        "league_points": 60, "total_points": 60, "rank_before": 3, "rank_after": 2, "group_size": 3 }
+    ],
+    "current_page": 1, "last_page": 1, "total": 1
+  }
+}
+```
+
 ## Pseudo public
 
 Chaque joueur a un `pseudo` : le nom affiché aux autres joueurs (accueil, classements, amis, défis, ligue, notifications d'amis). L'app l'affiche partout et retombe sur le prénom (premier mot de `name`) s'il vaut `null`.

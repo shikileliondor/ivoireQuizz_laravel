@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\GameSession;
+use App\Services\Game\PlayerStatsService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class ProfileController extends Controller
 {
@@ -32,50 +31,25 @@ class ProfileController extends Controller
     }
 
     /**
-     * Return aggregated statistics for authenticated user.
+     * Statistiques du profil, tous modes confondus (Ligue comprise) : mêmes parties que les badges et
+     * les objectifs, même score total que le classement général (PlayerStatsService).
      */
-    public function stats(Request $request): JsonResponse
+    public function stats(Request $request, PlayerStatsService $stats): JsonResponse
     {
         $user = $request->user();
-
-        $stats = GameSession::query()
-            ->where('user_id', $user->id)
-            ->where('status', 'completed')
-            ->selectRaw('COUNT(*) as total_games_played')
-            ->selectRaw('COALESCE(SUM(correct_answers), 0) as correct_answers')
-            ->selectRaw('COALESCE(SUM(total_questions), 0) as total_questions')
-            ->selectRaw('COALESCE(MAX(score), 0) as best_score')
-            ->selectRaw('COALESCE(SUM(total_score), 0) as total_score')
-            ->first();
-
-        $totalQuestions = (int) $stats->total_questions;
-        $successRate = $totalQuestions > 0
-            ? round(((int) $stats->correct_answers / $totalQuestions) * 100, 2)
+        $summary = $stats->summary($user);
+        $successRate = $summary['total_questions'] > 0
+            ? round($summary['correct_answers'] / $summary['total_questions'] * 100, 2)
             : 0;
-        $byCategory = DB::table('game_sessions')
-            ->join('categories', 'categories.id', '=', 'game_sessions.category_id')
-            ->where('game_sessions.user_id', $user->id)
-            ->where('game_sessions.status', 'completed')
-            ->groupBy('categories.id', 'categories.name')
-            ->orderByDesc(DB::raw('COUNT(game_sessions.id)'))
-            ->get([
-                'categories.id',
-                'categories.name',
-                DB::raw('COUNT(game_sessions.id) as games_played'),
-                DB::raw('SUM(game_sessions.correct_answers) as correct_answers'),
-                DB::raw('SUM(game_sessions.total_questions) as total_questions'),
-                DB::raw('MAX(game_sessions.total_score) as best_score'),
-                DB::raw('ROUND(AVG(game_sessions.accuracy), 2) as success_rate'),
-            ]);
 
         return response()->json([
             'success' => true,
             'data' => [
-                'total_games_played' => (int) $stats->total_games_played,
-                'best_score' => (int) $stats->best_score,
+                'total_games_played' => $summary['games'],
+                'best_score' => $summary['best_score'],
                 'success_rate' => $successRate,
-                'total_score' => (int) $stats->total_score,
-                'by_category' => $byCategory,
+                'total_score' => $stats->totals([(int) $user->id])[(int) $user->id],
+                'by_category' => $stats->byCategory($user),
             ],
             'message' => 'Statistiques du profil récupérées.',
         ]);

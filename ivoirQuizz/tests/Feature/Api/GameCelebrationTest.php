@@ -177,9 +177,13 @@ class GameCelebrationTest extends TestCase
         $bouake1 = $this->level($bouake, 1, boss: true);
         Sanctum::actingAs(User::factory()->create());
 
+        // Une étape de Campagne compte comme partie : la première, sans faute, débloque deux badges.
         $this->playLevel($bingerville1)->assertJsonPath('data.status', 'completed')
             ->assertJsonPath('data.city_completed', null)
-            ->assertJsonPath('data.unlocked_badges', self::EMPTY_BADGES)
+            ->assertJsonPath('data.unlocked_badges', [
+                ['id' => 'first_quiz', 'name' => 'Premier quiz', 'description' => 'Première partie terminée'],
+                ['id' => 'perfect_score', 'name' => 'Sans faute', 'description' => 'Une partie sans aucune erreur'],
+            ])
             ->assertJsonPath('data.streak', ['current' => 1, 'longest' => 1, 'extended_today' => true]);
         $this->playLevel($bingerville2)->assertJsonPath('data.city_completed', ['name' => 'Bingerville', 'next_city_name' => 'Dabou'])
             ->assertJsonPath('data.streak.extended_today', false)

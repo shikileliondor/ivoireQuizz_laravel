@@ -169,7 +169,9 @@ class WeeklyLeagueTest extends TestCase
             ->assertExactJson(['success' => true, 'message' => 'Partie de Ligue terminée.', 'data' => [
                 'correct_answers' => 4, 'total_questions' => 10, 'league_points' => 60, 'total_points' => 60,
                 'rank_before' => 3, 'rank_after' => 2, 'group_size' => 3,
-                'unlocked_badges' => [], 'streak' => ['current' => 1, 'longest' => 1, 'extended_today' => true], 'city_completed' => null,
+                // Une partie de Ligue jouée compte comme les autres : c'est sa première partie.
+                'unlocked_badges' => [['id' => 'first_quiz', 'name' => 'Premier quiz', 'description' => 'Première partie terminée']],
+                'streak' => ['current' => 1, 'longest' => 1, 'extended_today' => true], 'city_completed' => null,
             ]])->json();
         $this->assertSame($result, $this->postJson("/api/v1/league/games/{$game['game_id']}/finish")->assertOk()->json());
         $this->assertSame(60, (int) WeeklyLeaguePlayer::query()->where('user_id', $me->id)->value('points'), 'Payée une seule fois.');

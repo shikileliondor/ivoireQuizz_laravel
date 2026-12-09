@@ -2,7 +2,6 @@
 
 namespace App\Services\Game;
 
-use App\Models\GameSession;
 use App\Models\User;
 use App\Models\UserStreak;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +23,8 @@ class BadgeService
         'category_master' => ['name' => 'Expert catégorie', 'description' => '80 % de réussite moyenne dans 3 catégories', 'icon' => 'menu_book', 'target' => 3],
         'challenge_winner' => ['name' => 'Vainqueur', 'description' => 'Un défi entre amis gagné', 'icon' => 'emoji_events', 'target' => 1],
     ];
+
+    public function __construct(private PlayerStatsService $stats) {}
 
     /**
      * Badges de l'écran des badges, dans l'ordre et le format lus par l'app.
@@ -82,19 +83,18 @@ class BadgeService
     }
 
     /**
-     * Progression de chaque badge, plafonnée à son objectif. Seules les parties du lancement rapide
-     * (completed_at renseigné) comptent comme parties.
+     * Progression de chaque badge, plafonnée à son objectif. Toutes les parties terminées comptent, quel
+     * que soit le mode (partie rapide, quiz du jour, Campagne, Ligue) : PlayerStatsService.
      *
      * @return array<string, int>
      */
     private function progress(User $user): array
     {
-        $sessions = GameSession::query()->where('user_id', $user->id)->whereNotNull('completed_at');
-        $games = (clone $sessions)->count();
-        $perfect = (clone $sessions)->whereColumn('correct_answers', 'total_questions')->where('total_questions', '>', 0)->exists();
+        $summary = $this->stats->summary($user);
+        $games = $summary['games'];
+        $perfect = $summary['perfect'];
         $streak = (int) (UserStreak::query()->where('user_id', $user->id)->value('current_streak') ?? 0);
-        $mastered = (clone $sessions)->whereNotNull('category_id')->select('category_id')
-            ->groupBy('category_id')->havingRaw('AVG(accuracy) >= 80')->get()->count();
+        $mastered = $this->stats->byCategory($user)->where('success_rate', '>=', 80)->count();
         $challengeWins = DB::table('friend_challenges')->where('status', 'completed')
             ->where(fn ($q) => $q->where('challenger_id', $user->id)->orWhere('opponent_id', $user->id))
             ->where(fn ($q) => $q->whereRaw('(challenger_id = ? AND challenger_score > opponent_score)', [$user->id])

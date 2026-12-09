@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Support\PasswordRule;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Game\PlayerStatsService;
 use App\Services\Game\RewardService;
 use App\Services\User\AccountService;
 use App\Services\User\PlayerLevelService;
@@ -119,6 +120,8 @@ class AuthController extends Controller
         $userData = $user->toArray();
         $userData['friends_count'] = $user->friends->count();
         $userData['game_sessions_count'] = $user->game_sessions_count;
+        // Score du classement général, comme partout ailleurs.
+        $userData['total_score'] = app(PlayerStatsService::class)->totals([(int) $user->id])[(int) $user->id];
         // Niveau du joueur (1 au départ), calculé sur l'XP : l'app félicite un passage de niveau.
         $userData['level'] = $levels->levelForXp(max(0, (int) $user->xp_total));
 

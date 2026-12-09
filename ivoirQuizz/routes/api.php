@@ -119,6 +119,9 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/league/current', [LeagueController::class, 'current'])->name('api.v1.league.current');
         Route::get('/league/ranking', [LeagueController::class, 'ranking'])->name('api.v1.league.ranking');
 
+        // Parties de Ligue déjà jouées : lisibles même si la Ligue est désactivée depuis.
+        Route::get('/league/games', [WeeklyLeagueController::class, 'history'])->name('api.v1.league.games.history');
+
         // Mode Ligue : saisons d'une semaine en groupes de joueurs. Fermé si désactivé dans l'admin, et aux invités.
         Route::middleware('league')->group(function (): void {
             Route::get('/league', [WeeklyLeagueController::class, 'show'])->name('api.v1.league.show');

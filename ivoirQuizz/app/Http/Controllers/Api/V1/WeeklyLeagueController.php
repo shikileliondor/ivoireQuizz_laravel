@@ -9,6 +9,7 @@ use App\Http\Requests\Api\V1\Game\AnswerLeagueQuestionRequest;
 use App\Models\Question;
 use App\Models\WeeklyLeagueGame;
 use App\Services\Game\GameCelebrationService;
+use App\Services\Game\PlayerStatsService;
 use App\Services\League\LeagueGameService;
 use App\Services\League\LeagueSeasonService;
 use Illuminate\Http\JsonResponse;
@@ -68,6 +69,28 @@ class WeeklyLeagueController extends Controller
             ...$this->result($result),
             // Partie close par la saison avant que le joueur la termine : rien à fêter.
             ...($result->celebration ?? $celebrations->none($request->user())),
+        ]);
+    }
+
+    /**
+     * Historique des parties de Ligue jouées (au moins une réponse), la plus récente d'abord. Reste lisible
+     * si la Ligue est désactivée ensuite : ces parties comptent toujours dans les statistiques du profil.
+     */
+    public function history(Request $request, PlayerStatsService $stats): JsonResponse
+    {
+        $games = $stats->finishedLeagueGames($request->user())
+            ->orderByDesc('weekly_league_games.finished_at')->orderByDesc('weekly_league_games.id')
+            ->paginate(min(max((int) $request->query('per_page', 15), 1), 50));
+
+        return $this->success('Historique des parties de Ligue.', [
+            'games' => $games->getCollection()->map(fn (WeeklyLeagueGame $game): array => [
+                'game_id' => $game->id,
+                'finished_at' => $game->finished_at?->utc()->toIso8601ZuluString(),
+                ...$this->result($game),
+            ])->all(),
+            'current_page' => $games->currentPage(),
+            'last_page' => $games->lastPage(),
+            'total' => $games->total(),
         ]);
     }
 

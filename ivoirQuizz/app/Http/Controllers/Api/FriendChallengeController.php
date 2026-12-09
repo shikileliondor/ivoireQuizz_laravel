@@ -2,12 +2,16 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\GameConstants;
 use App\Http\Controllers\Controller;
 use App\Models\Friendship;
 use App\Models\GameplaySetting;
+use App\Models\GameSession;
+use App\Models\GameSessionAnswer;
 use App\Models\Question;
 use App\Models\User;
 use App\Services\Game\RewardService;
+use App\Services\Game\StreakService;
 use App\Services\Notifications\PushSender;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -108,7 +112,7 @@ class FriendChallengeController extends Controller
         ] : null;
     }
 
-    public function submit(Request $request, string $code, RewardService $rewards): JsonResponse
+    public function submit(Request $request, string $code, RewardService $rewards, StreakService $streaks): JsonResponse
     {
         $data = Validator::make($request->all(), [
             'answers' => ['required', 'array', 'size:10'],
@@ -117,7 +121,7 @@ class FriendChallengeController extends Controller
             'answers.*.response_time' => ['required', 'integer', 'min:0', 'max:30'],
         ])->validate();
 
-        return DB::transaction(function () use ($request, $code, $data, $rewards): JsonResponse {
+        return DB::transaction(function () use ($request, $code, $data, $rewards, $streaks): JsonResponse {
             $challenge = DB::table('friend_challenges')->where('code', strtoupper($code))->lockForUpdate()->first();
             if (! $challenge) {
                 return response()->json(['success' => false, 'message' => 'Défi introuvable.'], 404);
@@ -137,13 +141,17 @@ class FriendChallengeController extends Controller
             }
             $correct = 0;
             $score = 0;
+            $rows = [];
             $questionPoints = Question::query()->whereIn('id', $questionIds)->pluck('points', 'id');
             foreach ($data['answers'] as $answer) {
                 $option = ! empty($answer['answer_id']) ? DB::table('answers')->where('id', $answer['answer_id'])->where('question_id', $answer['question_id'])->first() : null;
-                if ($option && $option->is_correct) {
+                $isCorrect = $option && $option->is_correct;
+                $points = $isCorrect ? (int) ($questionPoints[$answer['question_id']] ?? 0) : 0;
+                if ($isCorrect) {
                     $correct++;
-                    $score += (int) ($questionPoints[$answer['question_id']] ?? 0);
+                    $score += $points;
                 }
+                $rows[] = ['question_id' => (int) $answer['question_id'], 'answer_id' => $option?->id, 'is_correct' => $isCorrect, 'response_time' => (int) $answer['response_time'], 'points_earned' => $points];
             }
             $updates = [$scoreColumn => $score, $isChallenger ? 'challenger_correct' : 'opponent_correct' => $correct, $isChallenger ? 'challenger_answers' : 'opponent_answers' => json_encode($data['answers']), 'updated_at' => now()];
             $otherScore = $isChallenger ? $challenge->opponent_score : $challenge->challenger_score;
@@ -154,6 +162,9 @@ class FriendChallengeController extends Controller
             }
             DB::table('friend_challenges')->where('id', $challenge->id)->update($updates);
             $updated = DB::table('friend_challenges')->where('id', $challenge->id)->first();
+            $this->recordGame($request->user(), $updated, $rows, $correct, $score);
+            // Comme une partie de Ligue : la série avance, sans pièces de série.
+            $streaks->updateAfterGame($request->user());
             // Pièces de sa partie (bonnes réponses, sans-faute), dès qu'on a joué.
             $coins = $rewards->addCappedGameCoins($request->user(), $rewards->gameCoins($correct, count($data['answers']), 0), 'friend_challenge', (int) $updated->id);
             if ($updated->status === 'completed') {
@@ -168,6 +179,36 @@ class FriendChallengeController extends Controller
 
             return response()->json(['success' => true, 'data' => ['code' => $updated->code, 'status' => $updated->status, 'your_score' => $score, 'your_correct' => $correct, 'coins_earned' => $coins, 'challenger_score' => $updated->challenger_score, 'opponent_score' => $updated->opponent_score, 'winner_id' => $updated->status === 'completed' ? ((int) $updated->challenger_score === (int) $updated->opponent_score ? null : ((int) $updated->challenger_score > (int) $updated->opponent_score ? (int) $updated->challenger_id : (int) $updated->opponent_id)) : null]]);
         });
+    }
+
+    /**
+     * Le défi joué compte comme une partie : profil, badges, objectifs et classements (PlayerStatsService).
+     * Rien n'est versé ici : les pièces du défi sont données par submit().
+     *
+     * @param  list<array{question_id: int, answer_id: int|null, is_correct: bool, response_time: int, points_earned: int}>  $rows
+     */
+    private function recordGame(User $user, object $challenge, array $rows, int $correct, int $score): void
+    {
+        $total = count($rows);
+        $session = GameSession::query()->create([
+            'user_id' => $user->id,
+            'category_id' => $challenge->category_id,
+            'mode' => GameConstants::MODE_FRIEND_CHALLENGE,
+            'status' => GameConstants::STATUS_COMPLETED,
+            'total_questions' => $total,
+            'correct_answers' => $correct,
+            'wrong_answers' => $total - $correct,
+            'accuracy' => round($correct / max(1, $total) * 100, 2),
+            'score' => $score,
+            'points_earned' => $score,
+            'total_score' => $score,
+            'started_at' => now()->subSeconds(array_sum(array_column($rows, 'response_time'))),
+            'finished_at' => now(),
+        ]);
+        foreach ($rows as $row) {
+            GameSessionAnswer::query()->create(['game_session_id' => $session->id, ...$row]);
+        }
+        $user->increment('games_played');
     }
 
     /** Le défi est terminé : l'autre joueur apprend le résultat, vu de son côté. */

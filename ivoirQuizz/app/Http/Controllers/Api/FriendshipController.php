@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\AddFriendRequest;
 use App\Models\Friendship;
 use App\Models\User;
+use App\Services\Game\PlayerStatsService;
 use App\Services\Notifications\PushSender;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class FriendshipController extends Controller
     /**
      * Return all accepted friends of authenticated user.
      */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request, PlayerStatsService $stats): JsonResponse
     {
         $userId = $request->user()->id;
 
@@ -26,10 +27,15 @@ class FriendshipController extends Controller
                 $query->where('requester_id', $userId)
                     ->orWhere('receiver_id', $userId);
             })
-            ->with(['requester:id,name,pseudo,avatar_id,total_score', 'receiver:id,name,pseudo,avatar_id,total_score'])
+            ->with(['requester:id,name,pseudo,avatar_id', 'receiver:id,name,pseudo,avatar_id'])
             ->get();
 
-        $friends = $friendships->map(function (Friendship $friendship) use ($userId) {
+        // Même score que le classement général et le classement des amis.
+        $scores = $stats->totals($friendships
+            ->map(fn (Friendship $friendship): int => (int) ($friendship->requester_id === $userId ? $friendship->receiver_id : $friendship->requester_id))
+            ->unique()->values()->all());
+
+        $friends = $friendships->map(function (Friendship $friendship) use ($userId, $scores) {
             $friend = $friendship->requester_id === $userId ? $friendship->receiver : $friendship->requester;
 
             return [
@@ -37,7 +43,7 @@ class FriendshipController extends Controller
                 'name' => $friend?->name,
                 'pseudo' => $friend?->pseudo,
                 'avatar_id' => $friend?->avatar_id,
-                'total_score' => $friend?->total_score,
+                'total_score' => $friend ? $scores[(int) $friend->id] : null,
             ];
         })->values();
 

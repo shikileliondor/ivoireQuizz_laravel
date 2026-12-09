@@ -9,6 +9,8 @@ final class GameConstants
     public const MODE_DAILY_CHALLENGE = 'daily_challenge';
     public const MODE_MIXED = 'mixed';
     public const MODE_CHRONO = 'chrono';
+    /** Défi entre amis joué, enregistré pour les statistiques ; absent des historiques (l'app ne connaît pas ce mode). */
+    public const MODE_FRIEND_CHALLENGE = 'friend_challenge';
 
     public const STATUS_STARTED = 'started';
     public const STATUS_COMPLETED = 'completed';

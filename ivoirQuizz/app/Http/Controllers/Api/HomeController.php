@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\GameConstants;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\GameSession;
+use App\Services\Game\PlayerStatsService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -13,7 +15,7 @@ class HomeController extends Controller
     /**
      * Return all home screen data in a single payload.
      */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request, PlayerStatsService $stats): JsonResponse
     {
         $user = $request->user();
 
@@ -23,7 +25,9 @@ class HomeController extends Controller
             }])
             ->get();
 
+        // Un défi entre amis n'est pas une partie à reprendre : l'app ne connaît pas ce mode.
         $lastSession = GameSession::where('user_id', $user->id)
+            ->where('mode', '!=', GameConstants::MODE_FRIEND_CHALLENGE)
             ->with('category:id,name')
             ->latest()
             ->first();
@@ -38,7 +42,8 @@ class HomeController extends Controller
                     'email' => $user->email,
                     'friend_code' => $user->friend_code,
                     'avatar_id' => $user->avatar_id,
-                    'total_score' => $user->total_score,
+                    // Score du classement général, comme partout ailleurs.
+                    'total_score' => $stats->totals([(int) $user->id])[(int) $user->id],
                     'games_played' => $user->games_played,
                 ],
                 'categories' => $categories,
