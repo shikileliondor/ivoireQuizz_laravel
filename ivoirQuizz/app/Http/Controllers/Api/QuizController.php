@@ -4,15 +4,23 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\GetQuizQuestionsRequest;
+use App\Models\GameplaySetting;
 use App\Models\GameSession;
 use App\Models\Question;
-use App\Models\GameplaySetting;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class QuizController extends Controller
 {
+    /** @var array<string, int> */
+    private const CATEGORY_DIFFICULTY_QUOTAS = [
+        'easy' => 3,
+        'medium' => 4,
+        'hard' => 3,
+    ];
+
     public function getQuestions(GetQuizQuestionsRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -31,6 +39,8 @@ class QuizController extends Controller
             // Same ten questions for every player throughout the local calendar day.
             $questions = $query->with('answers:id,question_id,answer_text,is_correct,order')
                 ->orderBy('id')->get()->shuffle((int) now()->format('Ymd'))->take(10)->values();
+        } elseif ($validated['mode'] === 'category' && empty($validated['difficulty'])) {
+            $questions = $this->progressiveCategoryQuestions($query);
         } else {
             $questions = $query->with('answers:id,question_id,answer_text,is_correct,order')
                 ->inRandomOrder()->limit(10)->get();
@@ -81,6 +91,70 @@ class QuizController extends Controller
                 ? 'Questions du jour récupérées.'
                 : 'Questions récupérées avec succès.',
         ]);
+    }
+
+    /**
+     * Build a category game that gets progressively harder: 3 easy, 4 medium, 3 hard.
+     * Missing slots are filled from the nearest available difficulty, without ever
+     * leaving the selected category. Questions remain random inside each tier.
+     */
+    private function progressiveCategoryQuestions(Builder $query): Collection
+    {
+        $candidates = (clone $query)->get(['id', 'difficulty'])->shuffle()->values();
+        $selected = collect();
+
+        foreach (self::CATEGORY_DIFFICULTY_QUOTAS as $difficulty => $quota) {
+            $selected = $selected->concat(
+                $candidates->where('difficulty', $difficulty)->take($quota),
+            );
+        }
+
+        $fallbacks = [
+            'easy' => ['medium', 'hard', 'expert'],
+            'medium' => ['easy', 'hard', 'expert'],
+            'hard' => ['expert', 'medium', 'easy'],
+        ];
+
+        foreach (self::CATEGORY_DIFFICULTY_QUOTAS as $difficulty => $quota) {
+            $missing = max(0, $quota - $candidates->where('difficulty', $difficulty)->count());
+
+            foreach ($fallbacks[$difficulty] as $fallback) {
+                if ($missing === 0) {
+                    break;
+                }
+
+                $alreadySelected = $selected->pluck('id');
+                $replacements = $candidates
+                    ->where('difficulty', $fallback)
+                    ->whereNotIn('id', $alreadySelected)
+                    ->take($missing);
+                $selected = $selected->concat($replacements);
+                $missing -= $replacements->count();
+            }
+        }
+
+        // Defensive fallback for legacy rows with an unexpected/null difficulty.
+        if ($selected->count() < 10) {
+            $selected = $selected->concat(
+                $candidates->whereNotIn('id', $selected->pluck('id'))->take(10 - $selected->count()),
+            );
+        }
+
+        $difficultyOrder = ['easy' => 0, 'medium' => 1, 'hard' => 2, 'expert' => 3];
+        $ids = $selected
+            ->unique('id')
+            ->sortBy(fn (Question $question): int => $difficultyOrder[$question->difficulty] ?? 4)
+            ->take(10)
+            ->pluck('id')
+            ->values();
+
+        $questions = (clone $query)
+            ->whereIn('id', $ids)
+            ->with('answers:id,question_id,answer_text,is_correct,order')
+            ->get()
+            ->keyBy('id');
+
+        return $ids->map(fn (int $id): ?Question => $questions->get($id))->filter()->values();
     }
 
     /**

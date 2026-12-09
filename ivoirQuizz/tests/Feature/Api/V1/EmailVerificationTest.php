@@ -68,6 +68,23 @@ class EmailVerificationTest extends TestCase
         $this->assertStringStartsWith('https://laravelquizz.studiobeyam.net/auth/verify-email/', $url);
     }
 
+    public function test_verification_notification_uses_the_branded_email_template(): void
+    {
+        config(['app.url' => 'https://ivoirquizz.example']);
+        $user = User::factory()->unverified()->create();
+        $message = (new VerifyEmailNotification)->toMail($user);
+        $html = (string) $message->render();
+
+        $this->assertSame([
+            'html' => 'mail.verify-email',
+            'text' => 'mail.verify-email-text',
+        ], $message->view);
+        $this->assertStringContainsString('Logo IvoirQuizz', $html);
+        $this->assertStringContainsString('https://ivoirquizz.example/images/app_icon.png', $html);
+        $this->assertStringContainsString('Votre compte est presque prêt', $html);
+        $this->assertStringContainsString(e($message->actionUrl), $html);
+    }
+
     public function test_signed_link_verifies_email_and_is_idempotent(): void
     {
         $user = User::factory()->unverified()->create();

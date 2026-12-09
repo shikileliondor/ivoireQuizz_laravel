@@ -18,9 +18,11 @@ class VerifyEmailNotification extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
+        $expiresInMinutes = (int) config('auth_links.verification_expire', 60);
+        $homeUrl = rtrim((string) config('app.url'), '/');
         $path = URL::temporarySignedRoute(
             'site.email.verify',
-            now()->addMinutes(config('auth_links.verification_expire', 60)),
+            now()->addMinutes($expiresInMinutes),
             ['id' => $notifiable->getKey(), 'hash' => sha1($notifiable->getEmailForVerification())],
             false,
         );
@@ -31,7 +33,16 @@ class VerifyEmailNotification extends Notification
             ->greeting('Bienvenue sur IvoirQuizz !')
             ->line('Votre compte est déjà accessible. Confirmez simplement votre adresse email pour la sécuriser.')
             ->action('Vérifier mon adresse', $url)
-            ->line('Ce lien expirera dans '.config('auth_links.verification_expire', 60).' minutes.')
-            ->line('Ignorez ce message si vous n’êtes pas à l’origine de cette inscription.');
+            ->line("Ce lien expirera dans {$expiresInMinutes} minutes.")
+            ->line('Ignorez ce message si vous n’êtes pas à l’origine de cette inscription.')
+            ->view([
+                'html' => 'mail.verify-email',
+                'text' => 'mail.verify-email-text',
+            ], [
+                'verificationUrl' => $url,
+                'expiresInMinutes' => $expiresInMinutes,
+                'logoUrl' => $homeUrl.'/images/app_icon.png',
+                'homeUrl' => $homeUrl,
+            ]);
     }
 }
