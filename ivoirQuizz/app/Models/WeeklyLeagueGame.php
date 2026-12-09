@@ -26,6 +26,9 @@ class WeeklyLeagueGame extends Model
         'speed_bonus_max' => 'integer',
         'bonus_ms' => 'integer',
         'points_per_second' => 'integer',
+        // Indice : prix en pièces et pause du chrono à la lecture ; null si pas d'indice dans cette partie.
+        'hint_cost' => 'integer',
+        'hint_pause_ms' => 'integer',
         'remaining_ms' => 'integer',
         'ready_at' => 'datetime',
         'time_bonus_points' => 'integer',

@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Exceptions\Game\InsufficientCoinsException;
 use App\Exceptions\Game\LeagueGameException;
 use App\Http\Controllers\Api\V1\Concerns\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\Game\AnswerLeagueQuestionRequest;
+use App\Models\GameplaySetting;
 use App\Models\Question;
 use App\Models\WeeklyLeagueAnswer;
 use App\Models\WeeklyLeagueGame;
@@ -42,11 +44,15 @@ class WeeklyLeagueController extends Controller
             // Chrono partagé : temps de départ de toute la partie ; chrono par question : temps de chaque question.
             'seconds_per_question' => $game->seconds_per_question,
             ...$this->rules($game),
-            // Jamais la bonne réponse ici : le serveur la donne après la réponse du joueur.
+            'helpers' => $this->helpers($game),
+            // Solde affiché dès le départ : l'app sait sans appel si un indice est payable.
+            'coins_balance' => (int) $request->user()->coins,
+            // Jamais la bonne réponse ni le texte de l'indice ici : le serveur les donne à la demande.
             'questions' => $game->questions->map(fn (Question $question): array => [
                 'id' => $question->id,
                 'text' => $question->question_text,
                 'image_url' => $question->imageUrl(),
+                'has_hint' => filled($question->hint),
                 'options' => $question->answers->shuffle()->values()->map(fn ($option): array => [
                     'id' => $option->id,
                     'text' => $option->answer_text,
@@ -61,6 +67,18 @@ class WeeklyLeagueController extends Controller
             return $this->success('Réponse enregistrée.', $games->answer($request->user(), $game, $request->validated()));
         } catch (LeagueGameException $e) {
             return $this->refuse($e);
+        }
+    }
+
+    /** Chrono partagé : indice d'une question, payé en pièces ; le chrono s'arrête pendant la lecture. */
+    public function hint(Request $request, int $game, int $question, LeagueGameService $games): JsonResponse
+    {
+        try {
+            return $this->success('Indice acheté.', $games->hint($request->user(), $game, $question));
+        } catch (LeagueGameException $e) {
+            return $this->refuse($e);
+        } catch (InsufficientCoinsException $e) {
+            return $this->error($e->getMessage(), ['reason' => 'insufficient_coins'], 422);
         }
     }
 
@@ -135,6 +153,24 @@ class WeeklyLeagueController extends Controller
         ];
     }
 
+    /**
+     * Aides de la partie, au format des autres modes. Chrono partagé seulement. Indice payant avec pause du chrono,
+     * sur les questions qui en ont un (has_hint). « Passer » est gratuit : l'app renvoie la question en fin de
+     * partie, le joueur y revient s'il reste du temps.
+     */
+    private function helpers(WeeklyLeagueGame $game): array
+    {
+        $shared = $game->usesSharedTimer();
+        $hint = $shared && $game->hint_cost !== null && $game->questions->contains(fn (Question $question): bool => filled($question->hint));
+
+        return [
+            'hint' => ['available' => $hint, 'price' => (int) $game->hint_cost],
+            'skip' => ['available' => $shared && (bool) GameplaySetting::valueOf('skip_enabled'), 'price' => 0],
+            'pause_on_hint' => $hint && (int) $game->hint_pause_ms > 0,
+            'pause_seconds' => $hint ? intdiv((int) $game->hint_pause_ms, 1000) : 0,
+        ];
+    }
+
     /** Récapitulatif de fin : chaque question dans l'ordre, la réponse du joueur et la bonne réponse. */
     private function recap(WeeklyLeagueGame $game): array
     {
@@ -150,6 +186,7 @@ class WeeklyLeagueController extends Controller
                 'answered' => $row->answered_at !== null,
                 'is_correct' => (bool) $row->is_correct,
                 'points' => (int) $row->points,
+                'hint_used' => $row->hint_at !== null,
                 'your_option' => $chosen ? ['id' => $chosen->id, 'text' => $chosen->answer_text] : null,
                 'correct_option' => $correct ? ['id' => $correct->id, 'text' => $correct->answer_text] : null,
             ];

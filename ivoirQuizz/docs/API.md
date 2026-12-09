@@ -114,7 +114,8 @@ Parties de Ligue jouées (au moins une réponse), la plus récente d'abord. `?pe
 
 ```json
 { "game_id": 12, "seconds_per_question": 10, "timer": "shared", "start_seconds": 10, "bonus_seconds": 5,
-  "points_per_correct": 10, "points_per_second": 1, "questions": [ { "id": 1, "text": "…", "image_url": null, "options": [ { "id": 3, "text": "…" } ] } ] }
+  "points_per_correct": 10, "points_per_second": 1, "helpers": { … }, "coins_balance": 100,
+  "questions": [ { "id": 1, "text": "…", "image_url": null, "has_hint": true, "options": [ { "id": 3, "text": "…" } ] } ] }
 ```
 
 Avec `timer: "shared"`, `seconds_per_question` vaut le temps de départ. Une ancienne version de l'app qui le lit comme un temps par question continue de fonctionner.
@@ -132,15 +133,41 @@ Avec `timer: "shared"`, `seconds_per_question` vaut le temps de départ. Une anc
 ```
 
 - `remaining_ms` est le chrono tenu par le serveur : l'app recale son affichage sur cette valeur à chaque réponse.
-- Le serveur retire `time_ms`, ou le temps qu'il a mesuré depuis la réponse précédente moins 3 s de marge réseau si c'est plus.
-- Si `time_ms` dépasse de plus d'1 s le temps mesuré par le serveur, la réponse ne rapporte ni points ni secondes.
+- Le serveur mesure en cumulé, depuis le départ du chrono (`ready`). Le temps consommé est la somme des `time_ms` reçus, ou le temps mesuré par le serveur moins 5 s de marge pour toute la partie si c'est plus. Il ne baisse jamais. Chaque réponse retire ce qu'elle ajoute au temps consommé.
+- Des réponses qui arrivent groupées derrière un verdict lent gardent donc leur `time_ms`. Annoncer 0 ms ne fait gagner que les 5 s de marge, une seule fois par partie. Annoncer plus que le temps mesuré n'est pas refusé : cela vide seulement le chrono plus vite.
 - `time_over: true` : le chrono est à 0 et l'app termine la partie (`/finish`).
-- Les réponses s'envoient dans l'ordre des questions, l'une après l'autre. Le joueur passe à la question suivante sans attendre le verdict.
+- Les réponses s'envoient l'une après l'autre, dans l'ordre où le joueur répond. Le joueur passe à la question suivante sans attendre le verdict.
+- Avec un indice, `time_ms` ne compte pas la pause (voir « Aides en Ligue »).
+
+**Aides en Ligue** (chrono partagé seulement ; aucune avec l'ancien chrono). `POST /api/v1/league/games` renvoie `helpers` au format des autres modes, et `has_hint` sur chaque question :
+
+```json
+"helpers": { "hint": { "available": true, "price": 30 }, "skip": { "available": true, "price": 0 }, "pause_on_hint": true, "pause_seconds": 5 }
+```
+
+- **Passer** est gratuit et ne demande aucun appel. L'app renvoie la question en fin de partie et le joueur y revient s'il reste du temps. Les réponses peuvent donc arriver dans un autre ordre que les questions. Le `time_ms` d'une question passée cumule le temps de ses deux passages. Une question restée sans réponse compte comme fausse, et la partie n'a alors pas de bonus de temps. `skip.available` suit le réglage « Passer » des aides.
+- `coins_balance` (au démarrage) : solde de pièces du joueur, pour savoir sans appel si un indice est payable.
+- **Indice** : `POST /api/v1/league/games/{game}/questions/{question}/hint`, seulement sur une question avec `has_hint: true` et pas encore répondue. Une seule fois par question. Le prix suit le réglage « Indice » des aides (30 pièces par défaut), copié au démarrage de la partie.
+- Réponse : `{ "hint": "…", "cost": 30, "coins_balance": 70, "pause_seconds": 5 }`.
+- Le chrono s'arrête `pause_seconds` après l'achat, pendant la lecture. Le serveur retire cette pause de son propre temps mesuré. L'app la déduit du `time_ms` de la question, au plus `pause_seconds` par indice.
+- La pause se règle dans l'admin, Ligue › Réglages, 5 s par défaut.
+- Refus, avec `errors.reason` :
+
+  | Code | `errors.reason` | Cause |
+  | --- | --- | --- |
+  | `409` | `hint_unavailable` | indices désactivés, ou ancien chrono |
+  | `409` | `no_hint` | la question n'a pas d'indice |
+  | `409` | `hint_already_used` | indice déjà acheté pour cette question |
+  | `409` | `already_answered` | la question a déjà une réponse |
+  | `409` | `time_over` | le chrono est à 0 |
+  | `409` | `game_finished` | la partie est terminée |
+  | `422` | `insufficient_coins` | pas assez de pièces |
+
 
 **`POST /api/v1/league/games/{game}/finish`** et **`GET /api/v1/league/games`** : chaque partie renvoie aussi `timer`, `time_bonus_points` (inclus dans `league_points`) et `remaining_seconds`. Pour une partie avec l'ancien chrono, `time_bonus_points` vaut `0` et `remaining_seconds` vaut `null`. `/finish` ajoute `recap`, une entrée par question dans l'ordre de la partie :
 
 ```json
-{ "question_id": 1, "text": "…", "image_url": null, "answered": true, "is_correct": false, "points": 0,
+{ "question_id": 1, "text": "…", "image_url": null, "answered": true, "is_correct": false, "points": 0, "hint_used": false,
   "your_option": { "id": 4, "text": "…" }, "correct_option": { "id": 3, "text": "…" } }
 ```
 

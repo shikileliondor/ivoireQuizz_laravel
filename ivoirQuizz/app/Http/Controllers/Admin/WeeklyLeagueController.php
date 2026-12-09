@@ -59,6 +59,7 @@ class WeeklyLeagueController extends Controller
             'league_bonus_seconds' => ['required', 'integer', 'between:0,60'],
             'league_points_per_correct' => ['required', 'integer', 'between:0,1000'],
             'league_points_per_second' => ['required', 'integer', 'between:0,100'],
+            'league_hint_pause_seconds' => ['required', 'integer', 'between:0,30'],
         ], [], [
             'league_group_size' => 'taille des groupes',
             'league_promotion_count' => 'nombre de promus',
@@ -68,6 +69,7 @@ class WeeklyLeagueController extends Controller
             'league_bonus_seconds' => 'secondes par bonne réponse',
             'league_points_per_correct' => 'points par bonne réponse',
             'league_points_per_second' => 'points par seconde restante',
+            'league_hint_pause_seconds' => 'pause pendant un indice',
         ]);
         if ($validated['league_promotion_count'] + $validated['league_relegation_count'] > $validated['league_group_size']) {
             throw ValidationException::withMessages(['league_relegation_count' => 'Promus et relégués ensemble ne peuvent pas dépasser la taille des groupes.']);

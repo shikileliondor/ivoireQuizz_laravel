@@ -2,6 +2,7 @@
 
 namespace App\Services\League;
 
+use App\Exceptions\Game\InsufficientCoinsException;
 use App\Exceptions\Game\LeagueGameException;
 use App\Models\Answer;
 use App\Models\GameplaySetting;
@@ -12,6 +13,7 @@ use App\Models\WeeklyLeagueGame;
 use App\Models\WeeklyLeagueSeason;
 use App\Services\Game\GameCelebrationService;
 use App\Services\Game\StreakService;
+use App\Services\Game\WalletService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -34,10 +36,11 @@ class LeagueGameService
     public const CLOCK_TOLERANCE_MS = 1000;
 
     /**
-     * Chrono partagé : écart toléré entre le temps annoncé par l'app et celui mesuré par le serveur (réseau,
-     * réponses envoyées l'une après l'autre). Au-delà, c'est le temps du serveur, moins cette marge, qui est retiré.
+     * Chrono partagé : écart toléré, sur toute la partie, entre la somme des temps annoncés par l'app et le temps
+     * mesuré par le serveur depuis le départ du chrono (réseau, réponses envoyées l'une après l'autre, affichage).
+     * Au-delà, c'est le temps du serveur moins cette marge qui est retiré : annoncer 0 ms ne fait gagner que cette marge.
      */
-    public const NETWORK_ALLOWANCE_MS = 3000;
+    public const NETWORK_ALLOWANCE_MS = 5000;
 
     /** Chrono partagé : temps laissé à l'app pour charger les images avant que le chrono parte de toute façon. */
     public const PRELOAD_MAX_MS = 30000;
@@ -46,6 +49,7 @@ class LeagueGameService
         private LeagueSeasonService $seasons,
         private StreakService $streaks,
         private GameCelebrationService $celebrations,
+        private WalletService $wallet,
     ) {}
 
     /** Démarre une partie ; la première de la semaine place le joueur dans un groupe. */
@@ -56,10 +60,12 @@ class LeagueGameService
             ->get()->each(fn (WeeklyLeagueGame $game) => $this->seasons->settle($game));
 
         $settings = GameplaySetting::section('league');
+        // Indice : activé et payé comme dans les autres modes (réglages des aides).
+        $hintCost = GameplaySetting::valueOf('hint_enabled') ? (int) GameplaySetting::valueOf('hint_cost') : null;
         // Deux essais : la saison peut se clore entre sa lecture et la transaction.
         for ($attempt = 0; $attempt < 2; $attempt++) {
             $season = $this->seasons->current();
-            $game = DB::transaction(function () use ($user, $season, $settings): ?WeeklyLeagueGame {
+            $game = DB::transaction(function () use ($user, $season, $settings, $hintCost): ?WeeklyLeagueGame {
                 $season = WeeklyLeagueSeason::query()->whereKey($season->id)->sharedLock()->first();
                 if (! $season?->isActive() || $season->ends_at->isPast()) {
                     return null;
@@ -85,6 +91,8 @@ class LeagueGameService
                     'speed_bonus_max' => $shared ? 0 : (int) $settings['league_speed_bonus_max'],
                     'bonus_ms' => $shared ? (int) $settings['league_bonus_seconds'] * 1000 : null,
                     'points_per_second' => $shared ? (int) $settings['league_points_per_second'] : null,
+                    'hint_cost' => $shared ? $hintCost : null,
+                    'hint_pause_ms' => $shared && $hintCost !== null ? (int) $settings['league_hint_pause_seconds'] * 1000 : null,
                     'remaining_ms' => $shared ? (int) $settings['league_start_seconds'] * 1000 : null,
                     'total_questions' => $questions->count(),
                     'clock_ms' => now()->getTimestampMs(),
@@ -134,7 +142,8 @@ class LeagueGameService
             $elapsed = max(0, $nowMs - $game->clock_ms);
             $time = (int) $data['time_ms'];
             if ($game->usesSharedTimer()) {
-                return $this->answerOnSharedTimer($game, $row, $option, $optionId, $correctOptionId, $time, $elapsed, $nowMs);
+                // clock_ms reste le départ du chrono : elapsed est mesuré depuis ce départ.
+                return $this->answerOnSharedTimer($game, $row, $option, $optionId, $correctOptionId, $time, $elapsed);
             }
             $limit = $game->seconds_per_question * 1000;
             // Option null = temps écoulé ; temps dépassé = réponse fausse.
@@ -160,24 +169,31 @@ class LeagueGameService
     }
 
     /**
-     * Chrono partagé. Le temps retiré du chrono est celui annoncé par l'app, ou celui mesuré par le serveur
-     * depuis la réponse précédente moins NETWORK_ALLOWANCE_MS s'il est plus grand : annoncer 0 ms ne fige pas
-     * le chrono. Une bonne réponse donnée à temps rapporte points_per_correct et rallonge le chrono de bonus_ms.
+     * Chrono partagé, mesuré en cumulé depuis le départ du chrono. Le temps consommé est le plus grand de la somme
+     * des temps annoncés par l'app (pause des indices déduite) et du temps mesuré par le serveur moins les pauses
+     * des indices achetés et NETWORK_ALLOWANCE_MS ; il ne baisse jamais.
+     * Chaque réponse retire du chrono ce qu'elle ajoute au temps consommé. En cumulé, des réponses qui arrivent
+     * groupées derrière une réponse lente gardent leur temps annoncé, et annoncer 0 ms ne fige pas le chrono.
+     * Annoncer plus de temps que mesuré ne fait que vider le chrono plus vite : ce n'est pas refusé.
+     * Une bonne réponse donnée à temps rapporte points_per_correct et rallonge le chrono de bonus_ms.
      * Chrono épuisé : la réponse est fausse et ne rapporte rien, même si l'option était la bonne.
      *
      * @return array{is_correct: bool, correct_option_id: int|null, points_earned: int, seconds_added: int, remaining_ms: int, time_over: bool}
      */
-    private function answerOnSharedTimer(WeeklyLeagueGame $game, WeeklyLeagueAnswer $row, ?Answer $option, ?int $optionId, ?int $correctOptionId, int $time, int $elapsed, int $nowMs): array
+    private function answerOnSharedTimer(WeeklyLeagueGame $game, WeeklyLeagueAnswer $row, ?Answer $option, ?int $optionId, ?int $correctOptionId, int $time, int $elapsed): array
     {
+        $before = WeeklyLeagueAnswer::query()->toBase()->where('game_id', $game->id)->whereNotNull('answered_at')
+            ->selectRaw('COALESCE(SUM(time_ms), 0) as claimed')->selectRaw('COALESCE(SUM(charged_ms), 0) as consumed')->first();
+        // Pauses des indices achetés jusqu'ici, sur cette question ou une autre : le chrono ne tournait pas.
+        $paused = (int) WeeklyLeagueAnswer::query()->where('game_id', $game->id)->sum('hint_pause_ms');
+        $consumed = max((int) $before->consumed, (int) $before->claimed + $time, $elapsed - $paused - self::NETWORK_ALLOWANCE_MS);
+        $charged = $consumed - (int) $before->consumed;
         $remaining = (int) $game->remaining_ms;
-        $charged = max($time, $elapsed - self::NETWORK_ALLOWANCE_MS);
         $inTime = $remaining > 0 && $charged <= $remaining;
         $isCorrect = $option !== null && (bool) $option->is_correct && $inTime;
-        // L'app ne peut pas annoncer plus de temps que le serveur n'en a mesuré.
-        $paid = $isCorrect && $time <= $elapsed + self::CLOCK_TOLERANCE_MS;
-        $added = $paid ? (int) $game->bonus_ms : 0;
+        $added = $isCorrect ? (int) $game->bonus_ms : 0;
         $remaining = max(0, $remaining - $charged) + $added;
-        $points = $paid ? (int) $game->points_per_correct : 0;
+        $points = $isCorrect ? (int) $game->points_per_correct : 0;
 
         $row->update([
             'option_id' => $optionId,
@@ -189,7 +205,7 @@ class LeagueGameService
             'points' => $points,
             'answered_at' => now(),
         ]);
-        $game->update(['clock_ms' => $nowMs, 'remaining_ms' => $remaining]);
+        $game->update(['remaining_ms' => $remaining]);
 
         return [
             'is_correct' => $isCorrect,
@@ -199,6 +215,53 @@ class LeagueGameService
             'remaining_ms' => $remaining,
             'time_over' => $remaining === 0,
         ];
+    }
+
+    /**
+     * Indice d'une question pas encore répondue (chrono partagé), payé en pièces : une fois par question.
+     * Le chrono s'arrête hint_pause_ms pendant la lecture ; l'app déduit cette pause du time_ms de la question.
+     *
+     * @return array{hint: string, cost: int, coins_balance: int, pause_seconds: int}
+     *
+     * @throws InsufficientCoinsException
+     */
+    public function hint(User $user, int $gameId, int $questionId): array
+    {
+        $game = WeeklyLeagueGame::query()->where('user_id', $user->id)->findOrFail($gameId);
+
+        return DB::transaction(function () use ($user, $game, $questionId): array {
+            $game = WeeklyLeagueGame::query()->whereKey($game->id)->lockForUpdate()->firstOrFail();
+            if ($game->isFinished()) {
+                throw LeagueGameException::gameFinished();
+            }
+            if (! $game->usesSharedTimer() || $game->hint_cost === null) {
+                throw LeagueGameException::hintUnavailable();
+            }
+            $row = WeeklyLeagueAnswer::query()->with('question')->where('game_id', $game->id)->where('question_id', $questionId)->first()
+                ?? throw ValidationException::withMessages(['question_id' => 'Cette question ne fait pas partie de la partie.']);
+            if ($row->answered_at !== null) {
+                throw LeagueGameException::alreadyAnswered();
+            }
+            if ($row->hint_at !== null) {
+                throw LeagueGameException::hintAlreadyUsed();
+            }
+            if (blank($row->question?->hint)) {
+                throw LeagueGameException::noHint();
+            }
+            if ((int) $game->remaining_ms === 0) {
+                throw LeagueGameException::timeOver();
+            }
+
+            $transaction = $this->wallet->debitLocked($user, (int) $game->hint_cost, 'hint_purchase', $row);
+            $row->update(['hint_cost' => $game->hint_cost, 'hint_pause_ms' => (int) $game->hint_pause_ms, 'hint_at' => now()]);
+
+            return [
+                'hint' => $row->question->hint,
+                'cost' => (int) $game->hint_cost,
+                'coins_balance' => (int) $transaction->balance_after,
+                'pause_seconds' => intdiv((int) $game->hint_pause_ms, 1000),
+            ];
+        });
     }
 
     /**

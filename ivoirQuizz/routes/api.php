@@ -127,6 +127,7 @@ Route::prefix('v1')->group(function (): void {
             Route::get('/league', [WeeklyLeagueController::class, 'show'])->name('api.v1.league.show');
             Route::post('/league/games', [WeeklyLeagueController::class, 'start'])->middleware('throttle:start-game')->name('api.v1.league.games.start');
             Route::post('/league/games/{game}/ready', [WeeklyLeagueController::class, 'ready'])->whereNumber('game')->middleware('throttle:quiz-answer')->name('api.v1.league.games.ready');
+            Route::post('/league/games/{game}/questions/{question}/hint', [WeeklyLeagueController::class, 'hint'])->whereNumber(['game', 'question'])->middleware('throttle:quiz-answer')->name('api.v1.league.games.hint');
             Route::post('/league/games/{game}/answers',[WeeklyLeagueController::class, 'answer'])->whereNumber('game')->middleware('throttle:quiz-answer')->name('api.v1.league.games.answer');
             Route::post('/league/games/{game}/finish', [WeeklyLeagueController::class, 'finish'])->whereNumber('game')->name('api.v1.league.games.finish');
         });

@@ -17,6 +17,10 @@ class WeeklyLeagueAnswer extends Model
         // Chrono partagé : temps retiré du chrono pour cette question, et chrono restant juste après.
         'charged_ms' => 'integer',
         'remaining_ms' => 'integer',
+        // Indice acheté sur cette question : prix payé et pause accordée au chrono (null : pas d'indice).
+        'hint_cost' => 'integer',
+        'hint_pause_ms' => 'integer',
+        'hint_at' => 'datetime',
         'points' => 'integer',
         'answered_at' => 'datetime',
     ];

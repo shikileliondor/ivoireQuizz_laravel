@@ -19,6 +19,7 @@
   <x-admin.input name="league_bonus_seconds" label="Secondes ajoutées par bonne réponse" type="number" min="0" max="60" :value="$settings['league_bonus_seconds']" required hint="Mauvaise réponse : rien n’est retiré en plus du temps passé." />
   <x-admin.input name="league_points_per_correct" label="Points par bonne réponse" type="number" min="0" max="1000" :value="$settings['league_points_per_correct']" required />
   <x-admin.input name="league_points_per_second" label="Points par seconde restante" type="number" min="0" max="100" :value="$settings['league_points_per_second']" required hint="À la fin, seulement si le joueur a répondu à toutes les questions avant la fin du chrono." />
+  <x-admin.input name="league_hint_pause_seconds" label="Pause du chrono pendant un indice (secondes)" type="number" min="0" max="30" :value="$settings['league_hint_pause_seconds']" required hint="Prix de l’indice et activation : réglages des aides (comme les autres modes). « Passer » est gratuit en Ligue : la question revient en fin de partie." />
  </section>
  <div class="flex justify-end lg:col-span-2"><button class="btn btn-primary" type="submit">Enregistrer</button></div>
 </form>

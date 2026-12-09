@@ -22,6 +22,26 @@ class LeagueGameException extends RuntimeException
         return new self('Cette partie est terminée.', 'game_finished', 409);
     }
 
+    public static function hintUnavailable(): self
+    {
+        return new self('Pas d’indice dans cette partie.', 'hint_unavailable', 409);
+    }
+
+    public static function noHint(): self
+    {
+        return new self('Aucun indice pour cette question.', 'no_hint', 409);
+    }
+
+    public static function hintAlreadyUsed(): self
+    {
+        return new self('Tu as déjà l’indice de cette question.', 'hint_already_used', 409);
+    }
+
+    public static function timeOver(): self
+    {
+        return new self('Le chrono est écoulé.', 'time_over', 409);
+    }
+
     public static function noQuestions(): self
     {
         return new self('Aucune question disponible pour la Ligue.', 'no_questions', 422);

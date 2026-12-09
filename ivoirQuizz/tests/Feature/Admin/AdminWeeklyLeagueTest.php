@@ -56,12 +56,14 @@ class AdminWeeklyLeagueTest extends TestCase
         $form = [
             'league_enabled' => '1', 'league_group_size' => 20, 'league_promotion_count' => 5, 'league_relegation_count' => 3,
             'league_questions_per_game' => 12, 'league_start_seconds' => 15, 'league_bonus_seconds' => 4, 'league_points_per_correct' => 20, 'league_points_per_second' => 2,
+            'league_hint_pause_seconds' => 3,
         ];
         $this->actingAs($this->admin)->put(route('admin.league.settings'), $form)->assertRedirect()->assertSessionHasNoErrors();
         $this->assertDatabaseHas('gameplay_settings', ['key' => 'league_group_size', 'value' => '20']);
         $this->assertDatabaseHas('gameplay_settings', ['key' => 'league_start_seconds', 'value' => '15']);
         $this->assertDatabaseHas('gameplay_settings', ['key' => 'league_bonus_seconds', 'value' => '4']);
         $this->assertDatabaseHas('gameplay_settings', ['key' => 'league_points_per_second', 'value' => '2']);
+        $this->assertDatabaseHas('gameplay_settings', ['key' => 'league_hint_pause_seconds', 'value' => '3']);
         $this->getJson('/api/v1/app-config')->assertJsonPath('data.league_enabled', true);
 
         $this->actingAs($this->admin)->put(route('admin.league.settings'), ['league_enabled' => '0'] + $form)->assertSessionHasNoErrors();

@@ -41,6 +41,8 @@ return [
         'league_start_seconds' => 10,
         'league_bonus_seconds' => 5,
         'league_points_per_second' => 1,
+        // Indice (prix et activation : hint_cost et hint_enabled des aides) : pause du chrono pendant la lecture.
+        'league_hint_pause_seconds' => 5,
         // Chrono par question : seulement la saison déjà ouverte à l'arrivée du chrono partagé.
         'league_seconds_per_question' => 10,
         'league_speed_bonus_max' => 5,
