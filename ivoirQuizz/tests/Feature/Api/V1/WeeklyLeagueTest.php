@@ -88,7 +88,9 @@ class WeeklyLeagueTest extends TestCase
         $response = $this->postJson('/api/v1/league/games')->assertCreated();
         $data = $response->json('data');
 
-        $this->assertSame(['game_id', 'seconds_per_question', 'timer', 'start_seconds', 'bonus_seconds', 'points_per_correct', 'points_per_second', 'helpers', 'coins_balance', 'questions'], array_keys($data));
+        $this->assertSame(['game_id', 'seconds_per_question', 'timer', 'start_seconds', 'bonus_seconds', 'points_per_correct', 'points_per_second', 'helpers', 'coins_balance', 'next_card', 'questions'], array_keys($data));
+        // Aucune carte de Collection en base dans ce test : rien à viser.
+        $this->assertNull($data['next_card']);
         // Chrono partagé : 10 s pour toute la partie, +5 s par bonne réponse, 10 points par bonne réponse et 1 par seconde restante.
         $this->assertSame([10, 'shared', 10, 5, 10, 1], [$data['seconds_per_question'], $data['timer'], $data['start_seconds'], $data['bonus_seconds'], $data['points_per_correct'], $data['points_per_second']]);
         $this->assertCount(10, $data['questions']);
@@ -111,7 +113,7 @@ class WeeklyLeagueTest extends TestCase
         // Bonne réponse en 4,2 s sur 10 : 10 points + bonus 5 × 5,8/10 = 2,9, arrondi à 3.
         $this->travel(4300)->milliseconds();
         $this->answer($game, $q[0], $this->right($q[0]), 4200)->assertOk()
-            ->assertExactJson(['success' => true, 'message' => 'Réponse enregistrée.', 'data' => ['is_correct' => true, 'correct_option_id' => $this->right($q[0]), 'points_earned' => 13]]);
+            ->assertExactJson(['success' => true, 'message' => 'Réponse enregistrée.', 'data' => ['is_correct' => true, 'correct_option_id' => $this->right($q[0]), 'points_earned' => 13, 'card' => null]]);
         // Réponse immédiate : bonus complet.
         $this->travel(500)->milliseconds();
         $this->answer($game, $q[1], $this->right($q[1]), 0)->assertJsonPath('data.points_earned', 15);
@@ -149,7 +151,7 @@ class WeeklyLeagueTest extends TestCase
         $this->answer($game, $q[0], $this->right($q[0]), 3000)->assertOk()
             ->assertExactJson(['success' => true, 'message' => 'Réponse enregistrée.', 'data' => [
                 'is_correct' => true, 'correct_option_id' => $this->right($q[0]), 'points_earned' => 10,
-                'seconds_added' => 5, 'remaining_ms' => 12000, 'time_over' => false,
+                'seconds_added' => 5, 'remaining_ms' => 12000, 'time_over' => false, 'card' => null,
             ]]);
         // Mauvaise réponse en 4 s : pas de pénalité au-delà du temps passé, pas de bonus.
         $this->travel(4000)->milliseconds();
@@ -205,7 +207,7 @@ class WeeklyLeagueTest extends TestCase
             ->assertJsonPath('data.time_bonus_points', 50)
             ->assertJsonPath('data.remaining_seconds', 50)
             ->json('data');
-        $this->assertSame(['question_id', 'text', 'image_url', 'answered', 'is_correct', 'points', 'hint_used', 'your_option', 'correct_option'], array_keys($data['recap'][0]));
+        $this->assertSame(['question_id', 'text', 'image_url', 'answered', 'is_correct', 'points', 'hint_used', 'your_option', 'correct_option', 'card'], array_keys($data['recap'][0]));
         $this->assertSame(array_column($game['questions'], 'id'), array_column($data['recap'], 'question_id'));
         $this->assertSame($data['recap'][0]['correct_option'], $data['recap'][0]['your_option']);
 
@@ -427,6 +429,9 @@ class WeeklyLeagueTest extends TestCase
                 'from_division' => ['key' => 'bronze', 'name' => 'Bronze', 'level' => 1],
                 'to_division' => ['key' => 'silver', 'name' => 'Argent', 'level' => 2],
                 'rank' => 3,
+                // Aucune carte de Collection en base dans ce test.
+                'unlocked_cards' => [],
+                'completed_albums' => [],
             ]);
         // Sa première partie le place dans un groupe Argent.
         $this->postJson('/api/v1/league/games')->assertCreated();

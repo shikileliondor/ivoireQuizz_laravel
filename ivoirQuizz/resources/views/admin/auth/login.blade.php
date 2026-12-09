@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>Connexion · IvoireQuizz Admin</title>
+    <title>Connexion · IvoireQuiz Admin</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
@@ -13,7 +13,7 @@
     <div class="w-full max-w-sm">
         <div class="mb-8 text-center">
             <span class="mx-auto grid size-12 place-items-center rounded-xl bg-brand-500 text-lg font-bold text-white">IQ</span>
-            <h1 class="mt-4 text-xl font-bold text-white">IvoireQuizz Admin</h1>
+            <h1 class="mt-4 text-xl font-bold text-white">IvoireQuiz Admin</h1>
             <p class="mt-1 text-sm text-slate-400">Espace réservé aux administrateurs</p>
         </div>
 

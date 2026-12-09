@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="supported-color-schemes" content="light">
-    <title>Vérifiez votre adresse email IvoirQuizz</title>
+    <title>Vérifiez votre adresse email IvoireQuiz</title>
     <style>
         @media only screen and (max-width: 620px) {
             .email-shell { width: 100% !important; }
@@ -18,7 +18,7 @@
 </head>
 <body style="margin:0; padding:0; background-color:#f7f3ed; color:#292524; font-family:Arial,Helvetica,sans-serif; -webkit-text-size-adjust:100%;">
 <div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">
-    Confirmez votre adresse email pour sécuriser votre compte IvoirQuizz.
+    Confirmez votre adresse email pour sécuriser votre compte IvoireQuiz.
 </div>
 
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; background-color:#f7f3ed;">
@@ -32,9 +32,9 @@
                 </tr>
                 <tr>
                     <td colspan="3" align="center" class="email-header" style="padding:34px 40px 30px; background-color:#fff8ef; border-right:1px solid #eadfd1; border-left:1px solid #eadfd1;">
-                        <a href="{{ $homeUrl }}" style="text-decoration:none; color:#1c1917;" aria-label="IvoirQuizz">
-                            <img src="{{ $logoUrl }}" width="92" height="92" alt="Logo IvoirQuizz" style="display:block; width:92px; height:92px; margin:0 auto 14px; border:0; border-radius:24px; object-fit:cover;">
-                            <span style="display:block; font-size:24px; line-height:30px; font-weight:800; letter-spacing:-0.5px; color:#1c1917;">IvoirQuizz</span>
+                        <a href="{{ $homeUrl }}" style="text-decoration:none; color:#1c1917;" aria-label="IvoireQuiz">
+                            <img src="{{ $logoUrl }}" width="92" height="92" alt="Logo IvoireQuiz" style="display:block; width:92px; height:92px; margin:0 auto 14px; border:0; border-radius:24px; object-fit:cover;">
+                            <span style="display:block; font-size:24px; line-height:30px; font-weight:800; letter-spacing:-0.5px; color:#1c1917;">IvoireQuiz</span>
                             <span style="display:block; margin-top:5px; font-size:13px; line-height:20px; color:#78716c;">Le quiz qui fait voyager en Côte d’Ivoire</span>
                         </a>
                     </td>
@@ -44,7 +44,7 @@
                         <p style="margin:0 0 9px; font-size:13px; line-height:20px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#c45f00;">Bienvenue dans l’aventure</p>
                         <h1 class="email-title" style="margin:0 0 18px; font-size:32px; line-height:39px; letter-spacing:-0.8px; color:#1c1917;">Votre compte est presque prêt !</h1>
                         <p style="margin:0 0 28px; font-size:17px; line-height:28px; color:#57534e;">
-                            Confirmez simplement votre adresse email pour sécuriser votre compte et profiter pleinement d’IvoirQuizz.
+                            Confirmez simplement votre adresse email pour sécuriser votre compte et profiter pleinement d’IvoireQuiz.
                         </p>
 
                         <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 30px;">
@@ -73,14 +73,14 @@
 
                         <div style="height:1px; margin:30px 0 24px; background-color:#eee7df; font-size:0; line-height:0;">&nbsp;</div>
                         <p style="margin:0; font-size:13px; line-height:21px; color:#78716c;">
-                            Vous n’avez pas créé de compte IvoirQuizz ? Ignorez simplement cet email : aucune action ne sera effectuée.
+                            Vous n’avez pas créé de compte IvoireQuiz ? Ignorez simplement cet email : aucune action ne sera effectuée.
                         </p>
                     </td>
                 </tr>
                 <tr>
                     <td colspan="3" align="center" style="padding:24px 20px 0;">
                         <p style="margin:0 0 6px; font-size:12px; line-height:18px; color:#78716c;">Envoyé avec fierté depuis la Côte d’Ivoire 🇨🇮</p>
-                        <p style="margin:0; font-size:11px; line-height:17px; color:#a8a29e;">© {{ now()->year }} IvoirQuizz · Email automatique, merci de ne pas répondre.</p>
+                        <p style="margin:0; font-size:11px; line-height:17px; color:#a8a29e;">© {{ now()->year }} IvoireQuiz · Email automatique, merci de ne pas répondre.</p>
                     </td>
                 </tr>
             </table>

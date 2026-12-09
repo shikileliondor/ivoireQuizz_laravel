@@ -32,7 +32,7 @@ class CampaignUnlockChainTest extends TestCase
     {
         GameWorld::build();
         // Seules les récompenses des étapes comptent ici ; les autres bonus ont leurs propres tests.
-        foreach (['coins_per_correct', 'perfect_game_coins', 'streak_coins_per_day', 'level_up_coins'] as $key) {
+        foreach (['coins_per_correct', 'perfect_game_coins', 'streak_coins_per_day', 'level_up_coins', 'collection_album_coins'] as $key) {
             GameplaySetting::query()->create(['key' => $key, 'value' => '0']);
         }
         Sanctum::actingAs($player = User::factory()->create(['coins' => 0]));

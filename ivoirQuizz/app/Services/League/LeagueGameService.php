@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Models\WeeklyLeagueAnswer;
 use App\Models\WeeklyLeagueGame;
 use App\Models\WeeklyLeagueSeason;
+use App\Services\Game\CollectionService;
 use App\Services\Game\GameCelebrationService;
 use App\Services\Game\StreakService;
 use App\Services\Game\WalletService;
@@ -50,6 +51,7 @@ class LeagueGameService
         private StreakService $streaks,
         private GameCelebrationService $celebrations,
         private WalletService $wallet,
+        private CollectionService $collection,
     ) {}
 
     /** Démarre une partie ; la première de la semaine place le joueur dans un groupe. */
@@ -114,7 +116,8 @@ class LeagueGameService
 
     /**
      * Chrono par question : is_correct, correct_option_id, points_earned. Chrono partagé : en plus seconds_added,
-     * remaining_ms et time_over (answerOnSharedTimer).
+     * remaining_ms et time_over (answerOnSharedTimer). Dans les deux cas, card : progrès vers une carte de la
+     * Collection (cardProgress).
      *
      * @return array<string, mixed>
      */
@@ -122,7 +125,7 @@ class LeagueGameService
     {
         $game = WeeklyLeagueGame::query()->where('user_id', $user->id)->findOrFail($gameId);
 
-        return DB::transaction(function () use ($game, $data): array {
+        return DB::transaction(function () use ($user, $game, $data): array {
             $game = WeeklyLeagueGame::query()->whereKey($game->id)->lockForUpdate()->firstOrFail();
             if ($game->isFinished()) {
                 throw LeagueGameException::gameFinished();
@@ -143,7 +146,9 @@ class LeagueGameService
             $time = (int) $data['time_ms'];
             if ($game->usesSharedTimer()) {
                 // clock_ms reste le départ du chrono : elapsed est mesuré depuis ce départ.
-                return $this->answerOnSharedTimer($game, $row, $option, $optionId, $correctOptionId, $time, $elapsed);
+                $result = $this->answerOnSharedTimer($game, $row, $option, $optionId, $correctOptionId, $time, $elapsed);
+
+                return [...$result, 'card' => $this->cardProgress($user, $row, $result['is_correct'])];
             }
             $limit = $game->seconds_per_question * 1000;
             // Option null = temps écoulé ; temps dépassé = réponse fausse.
@@ -164,8 +169,33 @@ class LeagueGameService
             ]);
             $game->update(['clock_ms' => $nowMs]);
 
-            return ['is_correct' => $isCorrect, 'correct_option_id' => $correctOptionId, 'points_earned' => $points];
+            return [
+                'is_correct' => $isCorrect,
+                'correct_option_id' => $correctOptionId,
+                'points_earned' => $points,
+                'card' => $this->cardProgress($user, $row, $isCorrect),
+            ];
         });
+    }
+
+    /**
+     * Bonne réponse : progrès vers la carte de sa catégorie (CollectionService::leagueProgress), gardé sur la
+     * réponse pour le récapitulatif. La carte atteinte est donnée en fin de partie.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function cardProgress(User $user, WeeklyLeagueAnswer $row, bool $isCorrect): ?array
+    {
+        if (! $isCorrect) {
+            return null;
+        }
+        $categoryId = Question::query()->whereKey($row->question_id)->value('category_id');
+        $card = $this->collection->leagueProgress($user, $categoryId === null ? null : (int) $categoryId);
+        if ($card !== null) {
+            $row->update(['collectible_id' => $card['id'], 'card_progress' => $card['current']]);
+        }
+
+        return $card;
     }
 
     /**
@@ -301,7 +331,14 @@ class LeagueGameService
         // Statut changé par cet appel : pas par un appel simultané, ni par la clôture de la saison.
         if ($game->wasChanged('status')) {
             $this->streaks->updateAfterGame($user);
-            $game->update(['celebration' => $this->celebrations->after($user, $before)]);
+            // Cartes de la Collection atteintes par les bonnes réponses de la partie : « Nouvelle carte ! », et
+            // albums qu'elles complètent (récompense déjà versée).
+            $cards = $this->collection->syncLeague($user, $game->id);
+            $game->update(['celebration' => [
+                ...$this->celebrations->after($user, $before),
+                'unlocked_cards' => $this->collection->reveal($user, $cards),
+                'completed_albums' => $this->collection->completedAlbums($user, $cards),
+            ]]);
         }
 
         return $game;

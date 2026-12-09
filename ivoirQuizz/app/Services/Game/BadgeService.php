@@ -22,6 +22,7 @@ class BadgeService
         'streak_3' => ['name' => 'Série de 3 jours', 'description' => '3 jours de jeu d’affilée', 'icon' => 'local_fire_department', 'target' => 3],
         'category_master' => ['name' => 'Expert catégorie', 'description' => '80 % de réussite moyenne dans 3 catégories', 'icon' => 'menu_book', 'target' => 3],
         'challenge_winner' => ['name' => 'Vainqueur', 'description' => 'Un défi entre amis gagné', 'icon' => 'emoji_events', 'target' => 1],
+        'collector' => ['name' => 'Collectionneur', 'description' => 'Un album de la Collection complété', 'icon' => 'collections_bookmark', 'target' => 1],
     ];
 
     public function __construct(private PlayerStatsService $stats) {}
@@ -99,6 +100,9 @@ class BadgeService
             ->where(fn ($q) => $q->where('challenger_id', $user->id)->orWhere('opponent_id', $user->id))
             ->where(fn ($q) => $q->whereRaw('(challenger_id = ? AND challenger_score > opponent_score)', [$user->id])
                 ->orWhereRaw('(opponent_id = ? AND opponent_score > challenger_score)', [$user->id]))->count();
+        // Albums récompensés : la récompense n'est versée qu'à un album complet (CollectionService).
+        $albums = DB::table('reward_transactions')->where('user_id', $user->id)->where('source_type', CollectionService::SOURCE_ALBUM)
+            ->distinct()->count('source_id');
 
         $values = [
             'first_quiz' => $games,
@@ -107,6 +111,7 @@ class BadgeService
             'streak_3' => $streak,
             'category_master' => $mastered,
             'challenge_winner' => $challengeWins,
+            'collector' => $albums,
         ];
 
         return collect(self::BADGES)->map(fn (array $badge, string $id): int => min($values[$id], $badge['target']))->all();

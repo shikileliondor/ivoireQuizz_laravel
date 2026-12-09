@@ -38,7 +38,7 @@ Créez un compte FTP restreint au dossier privé du site et à sa racine publiqu
 Créez le fichier `.env` sur le serveur par terminal ou gestionnaire de fichiers sécurisé. Il n’est jamais envoyé par GitHub Actions. Configurez au minimum :
 
 ```dotenv
-APP_NAME=IvoirQuizz
+APP_NAME=IvoireQuiz
 APP_ENV=production
 APP_KEY=base64:REMPLACER_PAR_LA_CLE_GENERÉE_SUR_LE_SERVEUR
 APP_DEBUG=false

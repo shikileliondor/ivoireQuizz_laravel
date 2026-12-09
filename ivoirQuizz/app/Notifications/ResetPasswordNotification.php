@@ -25,7 +25,7 @@ class ResetPasswordNotification extends Notification
             .'&email='.urlencode((string) $notifiable->getEmailForPasswordReset());
 
         return (new MailMessage)
-            ->subject('Réinitialisation de votre mot de passe IvoirQuizz')
+            ->subject('Réinitialisation de votre mot de passe IvoireQuiz')
             ->line('Vous recevez ce message car une réinitialisation de mot de passe a été demandée.')
             ->action('Réinitialiser mon mot de passe', $url)
             ->line('Ce lien expirera dans '.config('auth.passwords.users.expire').' minutes.')

@@ -42,7 +42,7 @@ class ActionNotificationTest extends TestCase
         $this->actingAs($awa, 'sanctum')->postJson('/api/friends/add', ['friend_code' => $koffi->friend_code])->assertCreated();
 
         $this->assertSame(
-            ['token' => 'koffi', 'notification' => ['title' => 'Nouvelle demande d’ami', 'body' => 'AwaT225 veut devenir ton ami sur IvoireQuizz.'], 'data' => ['type' => 'friend_request']],
+            ['token' => 'koffi', 'notification' => ['title' => 'Nouvelle demande d’ami', 'body' => 'AwaT225 veut devenir ton ami sur IvoireQuiz.'], 'data' => ['type' => 'friend_request']],
             $this->messageFor('koffi'),
         );
         $this->assertDatabaseHas('push_logs', ['user_id' => $koffi->id, 'type' => 'friend_request', 'is_reminder' => false]);
@@ -99,7 +99,7 @@ class ActionNotificationTest extends TestCase
         $this->post(route('admin.users.balance', $player), ['currency' => 'coin', 'amount' => -10, 'reason' => 'Retrait', 'notify' => '1'])->assertSessionHasNoErrors();
 
         Http::assertSentCount(1);
-        $this->assertSame('Tu as reçu 1 500 pièces de l’équipe IvoireQuizz.', $this->messageFor('player')['notification']['body']);
+        $this->assertSame('Tu as reçu 1 500 pièces de l’équipe IvoireQuiz.', $this->messageFor('player')['notification']['body']);
     }
 
     public function test_reporters_are_thanked_when_their_report_is_fixed(): void

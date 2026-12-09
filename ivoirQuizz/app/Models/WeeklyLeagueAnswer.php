@@ -23,6 +23,8 @@ class WeeklyLeagueAnswer extends Model
         'hint_at' => 'datetime',
         'points' => 'integer',
         'answered_at' => 'datetime',
+        // Bonne réponse : carte de catégorie qu'elle a fait avancer et bonnes réponses atteintes dans la catégorie.
+        'card_progress' => 'integer',
     ];
 
     public function game(): BelongsTo
@@ -33,5 +35,10 @@ class WeeklyLeagueAnswer extends Model
     public function question(): BelongsTo
     {
         return $this->belongsTo(Question::class);
+    }
+
+    public function collectible(): BelongsTo
+    {
+        return $this->belongsTo(Collectible::class);
     }
 }

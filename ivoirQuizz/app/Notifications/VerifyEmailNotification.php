@@ -29,8 +29,8 @@ class VerifyEmailNotification extends Notification
         $url = rtrim((string) config('auth_links.url'), '/').$path;
 
         return (new MailMessage)
-            ->subject('Vérifiez votre adresse email IvoirQuizz')
-            ->greeting('Bienvenue sur IvoirQuizz !')
+            ->subject('Vérifiez votre adresse email IvoireQuiz')
+            ->greeting('Bienvenue sur IvoireQuiz !')
             ->line('Votre compte est déjà accessible. Confirmez simplement votre adresse email pour la sécuriser.')
             ->action('Vérifier mon adresse', $url)
             ->line("Ce lien expirera dans {$expiresInMinutes} minutes.")

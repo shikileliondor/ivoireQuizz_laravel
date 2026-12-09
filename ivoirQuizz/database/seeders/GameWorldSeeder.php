@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\Category;
 use App\Models\Chest;
 use App\Models\City;
-use App\Models\Collectible;
+use App\Support\CollectionCards;
 use App\Models\League;
 use App\Models\Region;
 use App\Services\Game\GameCacheService;
@@ -43,19 +43,6 @@ class GameWorldSeeder extends Seeder
         ['name' => 'Coffre Bronze', 'type' => 'bronze', 'min_xp' => 10, 'max_xp' => 30, 'min_coins' => 20, 'max_coins' => 80, 'min_gems' => 0, 'max_gems' => 1],
         ['name' => 'Coffre Argent', 'type' => 'silver', 'min_xp' => 30, 'max_xp' => 80, 'min_coins' => 80, 'max_coins' => 180, 'min_gems' => 1, 'max_gems' => 3],
         ['name' => 'Coffre Or', 'type' => 'gold', 'min_xp' => 80, 'max_xp' => 150, 'min_coins' => 180, 'max_coins' => 350, 'min_gems' => 3, 'max_gems' => 8],
-    ];
-
-    private const COLLECTIBLES = [
-        ['type' => 'personality', 'name' => 'Félix Houphouët-Boigny', 'rarity' => 'legendary'],
-        ['type' => 'personality', 'name' => 'Didier Drogba', 'rarity' => 'epic'],
-        ['type' => 'personality', 'name' => 'Alpha Blondy', 'rarity' => 'rare'],
-        ['type' => 'personality', 'name' => 'Bernard Dadié', 'rarity' => 'rare'],
-        ['type' => 'personality', 'name' => 'Cheick Cissé', 'rarity' => 'rare'],
-        ['type' => 'monument', 'name' => 'Basilique Notre-Dame de la Paix', 'rarity' => 'legendary'],
-        ['type' => 'monument', 'name' => 'Pont Henri Konan Bédié', 'rarity' => 'epic'],
-        ['type' => 'monument', 'name' => 'Stade Alassane Ouattara d’Ebimpé', 'rarity' => 'epic'],
-        ['type' => 'monument', 'name' => 'Parc National du Banco', 'rarity' => 'rare'],
-        ['type' => 'monument', 'name' => 'Mosquée de Kong', 'rarity' => 'rare'],
     ];
 
     public function run(CampaignImporter $campaigns, GameCacheService $cache): void
@@ -103,9 +90,8 @@ class GameWorldSeeder extends Seeder
             Chest::query()->firstOrCreate(['type' => $chest['type']], $chest + ['is_active' => true]);
         }
 
-        foreach (self::COLLECTIBLES as $item) {
-            Collectible::withTrashed()->firstOrCreate(['slug' => Str::slug($item['name'])], $item + ['is_active' => true]);
-        }
+        // Cartes de la Collection, leurs textes et leurs règles de Ligue (database/data/collection_cards.php).
+        CollectionCards::apply();
 
         $cache->clearRegionsMapCache();
     }

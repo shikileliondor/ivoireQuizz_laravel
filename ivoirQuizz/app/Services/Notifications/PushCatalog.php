@@ -57,7 +57,7 @@ final class PushCatalog
             'segments' => [
                 'discovery' => [
                     'label' => 'Nouveau joueur',
-                    'title' => 'Bienvenue dans IvoireQuizz 🇨🇮',
+                    'title' => 'Bienvenue dans IvoireQuiz 🇨🇮',
                     'bodies' => [
                         '{prenom}, ta première ville t’attend. Une partie de 2 minutes ?',
                         'Prêt à découvrir la Côte d’Ivoire, {prenom} ? Tes premières questions t’attendent.',
@@ -212,9 +212,11 @@ final class PushCatalog
                 'promoted' => ['label' => 'Montée', 'title' => 'Promu en {division} ! 🎉', 'bodies' => ['Tu finis {rank} de ton groupe. Nouvelle saison, nouveaux adversaires !']],
                 'stayed' => ['label' => 'Maintien', 'title' => 'Maintenu en {division}', 'bodies' => ['Tu finis {rank} de ton groupe. Nouvelle saison : vise la montée !']],
                 'relegated' => ['label' => 'Descente', 'title' => 'Retour en {division}', 'bodies' => ['Tu finis {rank} de ton groupe. Nouvelle saison : à toi de remonter !']],
+                // Remplace les trois autres quand la fin de saison a donné une carte (montée, 1er du groupe).
+                'card' => ['label' => 'Carte gagnée', 'title' => 'Nouvelle carte : {carte} ! 🃏', 'bodies' => ['Tu finis {rank} de ton groupe et joues en {division} cette saison. Découvre son histoire dans ta Collection !']],
             ],
-            'variables' => ['prenom' => 'prénom du joueur', 'rank' => 'rang final dans le groupe (1er, 4e…)', 'division' => 'division de la nouvelle saison'],
-            'sample' => ['rank' => '3e', 'division' => 'Argent'],
+            'variables' => ['prenom' => 'prénom du joueur', 'rank' => 'rang final dans le groupe (1er, 4e…)', 'division' => 'division de la nouvelle saison', 'carte' => 'carte gagnée à la fin de la saison (variante « Carte gagnée »)'],
+            'sample' => ['rank' => '1er', 'division' => 'Argent', 'carte' => 'Pont Henri Konan Bédié'],
         ],
         'friend_request' => [
             'label' => 'Demande d’ami',
@@ -223,7 +225,7 @@ final class PushCatalog
             'data' => ['type' => 'friend_request'],
             'settings' => [],
             'segments' => [
-                'default' => ['label' => 'Message', 'title' => 'Nouvelle demande d’ami', 'bodies' => ['{ami} veut devenir ton ami sur IvoireQuizz.']],
+                'default' => ['label' => 'Message', 'title' => 'Nouvelle demande d’ami', 'bodies' => ['{ami} veut devenir ton ami sur IvoireQuiz.']],
             ],
             'variables' => ['prenom' => 'prénom du joueur', 'ami' => 'pseudo du demandeur'],
             'sample' => ['ami' => 'Awa'],
@@ -247,7 +249,7 @@ final class PushCatalog
             'data' => ['type' => 'challenge'],
             'settings' => [],
             'segments' => [
-                'default' => ['label' => 'Message', 'title' => 'Nouveau défi ! ⚔️', 'bodies' => ['{ami} te défie sur IvoireQuizz. Code : {code}']],
+                'default' => ['label' => 'Message', 'title' => 'Nouveau défi ! ⚔️', 'bodies' => ['{ami} te défie sur IvoireQuiz. Code : {code}']],
             ],
             'variables' => ['prenom' => 'prénom du joueur', 'ami' => 'pseudo du lanceur', 'code' => 'code du défi'],
             'sample' => ['ami' => 'Awa', 'code' => 'A1B2C3D4'],
@@ -285,7 +287,7 @@ final class PushCatalog
             'data' => ['type' => 'gift'],
             'settings' => [],
             'segments' => [
-                'default' => ['label' => 'Message', 'title' => 'Cadeau reçu 🎁', 'bodies' => ['Tu as reçu {montant} {monnaie} de l’équipe IvoireQuizz.']],
+                'default' => ['label' => 'Message', 'title' => 'Cadeau reçu 🎁', 'bodies' => ['Tu as reçu {montant} {monnaie} de l’équipe IvoireQuiz.']],
             ],
             'variables' => ['prenom' => 'prénom du joueur', 'montant' => 'montant', 'monnaie' => 'pièces ou gemmes'],
             'sample' => ['montant' => 100, 'monnaie' => 'pièces'],

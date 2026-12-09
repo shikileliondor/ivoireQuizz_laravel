@@ -21,7 +21,7 @@
     <div class="card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="table-base">
-                <thead><tr><th>Objet</th><th>Type</th><th>Rareté</th><th>Lieu</th><th class="text-right">Débloqué par</th><th>Statut</th><th></th></tr></thead>
+                <thead><tr><th>Objet</th><th>Type</th><th>Rareté</th><th>Comment l’obtenir</th><th class="text-right">Débloqué par</th><th>Statut</th><th></th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($collectibles as $collectible)
                         <tr>
@@ -40,7 +40,7 @@
                             </td>
                             <td><x-admin.enum group="collectible_type" :value="$collectible->type" /></td>
                             <td><x-admin.enum group="rarity" :value="$collectible->rarity" /></td>
-                            <td class="text-sm">{{ $collectible->city?->name ?? $collectible->region?->name ?? '—' }}</td>
+                            <td class="max-w-xs text-sm">{{ $collectible->howToUnlock() }}@if (! $collectible->unlock_rule && ($collectible->city || $collectible->region))<span class="block text-xs text-slate-500">{{ $collectible->city?->name ?? $collectible->region?->name }}</span>@endif</td>
                             <td class="text-right tabular-nums">{{ $collectible->user_collectibles_count }} joueur(s)</td>
                             <td><x-admin.active :active="$collectible->is_active" /></td>
                             <td class="whitespace-nowrap text-right">

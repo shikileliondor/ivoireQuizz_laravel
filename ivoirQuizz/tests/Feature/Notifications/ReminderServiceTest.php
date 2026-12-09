@@ -54,7 +54,7 @@ class ReminderServiceTest extends TestCase
 
         $this->assertSame(['morning' => 5], array_filter(app(ReminderService::class)->tick()));
 
-        $this->assertSame('Bienvenue dans IvoireQuizz 🇨🇮', $this->messageFor('new')['notification']['title']);
+        $this->assertSame('Bienvenue dans IvoireQuiz 🇨🇮', $this->messageFor('new')['notification']['title']);
         $this->assertSame('🔥 Série de 5 jours', $this->messageFor('streak')['notification']['title']);
         $this->assertSame('Bonjour Koffi ☀️', $this->messageFor('regular')['notification']['title']);
         $this->assertSame(['type' => 'daily_reminder'], $this->messageFor('regular')['data']);

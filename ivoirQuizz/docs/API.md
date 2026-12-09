@@ -173,6 +173,69 @@ Avec `timer: "shared"`, `seconds_per_question` vaut le temps de départ. Une anc
 
 `your_option` vaut `null` pour une question sans réponse.
 
+### Collection : cartes gagnées en Ligue
+
+La Collection rassemble 30 cartes ivoiriennes, en trois albums de 10 (`type`) : `personality` « Grandes figures », `monument` « Lieux et monuments », `tradition` « Traditions et saveurs ». Chaque carte a une règle de déblocage, montrée au joueur avant qu'il la gagne. Son histoire (`description` et `fun_fact`) n'est envoyée qu'une fois la carte débloquée.
+
+Un album complet rapporte des pièces (réglage admin `collection_album_coins`, 200 par défaut), une seule fois par album, et le badge `collector` « Collectionneur ».
+
+| Règle | Comment l'obtenir | Quand |
+| --- | --- | --- |
+| `league_category` | X bonnes réponses en Ligue dans une catégorie, toutes saisons comprises | à la fin de la partie qui atteint l'objectif |
+| `league_division` | monter pour la première fois dans une division | à la clôture de la saison |
+| `league_group_winner` | finir 1er de son groupe dans une division | à la clôture de la saison |
+| aucune | au hasard, en Campagne ou dans un coffre | fin d'étape ou ouverture du coffre |
+
+Les textes, les règles et les objectifs se modifient dans l'admin (Collection › Modifier). Les cartes ne rapportent aucun point. Les cartes et leurs textes de départ sont dans `database/data/collection_cards.php`.
+
+**Une carte** (même format partout) :
+
+```json
+{ "id": 4, "slug": "cheick-cisse", "type": "personality", "name": "Cheick Cissé", "rarity": "rare", "image_url": null,
+  "unlocked": false, "unlocked_at": null, "how_to_unlock": "Réponds juste à 10 questions Sport en Ligue.",
+  "progress": { "current": 6, "target": 10 }, "description": null, "fun_fact": null }
+```
+
+- `progress` n'existe que pour une règle `league_category`, sinon `null`.
+- `description` et `fun_fact` valent `null` tant que la carte est verrouillée.
+- `rarity` vaut `common`, `rare`, `epic` ou `legendary`.
+
+**`GET /api/v1/collection`** (toutes les cartes) ; `/collection/personalities`, `/collection/monuments` et `/collection/traditions` renvoient le même format, filtré par album. `albums` liste toujours les trois albums.
+
+```json
+{ "intro": "Collectionne les grandes figures, les lieux et les traditions qui font la Côte d’Ivoire. Joue en Ligue pour les débloquer.",
+  "unlocked_count": 1, "total": 30, "next_card": { … },
+  "albums": [ { "type": "personality", "name": "Grandes figures", "unlocked_count": 1, "total": 10, "completed": false, "reward_coins": 200 }, … ],
+  "cards": [ { … } ] }
+```
+
+Les cartes sont triées par rareté (rare, puis épique, puis légendaire), puis par nom. `next_card` est la prochaine carte de Ligue à viser : la carte de catégorie la plus avancée, sinon la carte de division la plus basse, sinon celle du 1er de groupe ; `null` quand tout est gagné.
+
+**`GET /api/v1/league`** ajoute :
+- `collection` : `{ "unlocked_count", "total", "next_card" }`, pour une ligne « Prochaine carte » sur la page Ligue ;
+- `last_season_result.unlocked_cards` : les cartes gagnées à cette fin de saison, avec leur histoire (« Nouvelle carte ! »).
+
+**En jouant :**
+- `POST /api/v1/league/games` ajoute `next_card` (format d'une carte, ou `null`) : la carte à viser, à montrer pendant le compte à rebours.
+- `POST /api/v1/league/games/{game}/answers` ajoute `card` : après une bonne réponse, le progrès vers la carte de la catégorie de la question ; `null` après une mauvaise réponse, ou s'il n'y a plus de carte à viser dans cette catégorie.
+
+```json
+"card": { "id": 4, "name": "Cheick Cissé", "rarity": "rare", "image_url": null, "current": 3, "target": 10, "completed": false }
+```
+
+`completed: true` : l'objectif vient d'être atteint (« Carte gagnée ! »). La carte est donnée à la fin de la partie.
+- Le récapitulatif de fin (`recap[]`) ajoute `card`, au même format, avec le compte atteint au moment de la réponse.
+
+**`POST /api/v1/league/games/{game}/finish`** ajoute :
+- `unlocked_cards` : les cartes gagnées par cette partie, avec leur histoire. Le tableau est vide le plus souvent.
+- `completed_albums` : les albums que ces cartes complètent, `[{ "type": "tradition", "name": "Traditions et saveurs", "reward_coins": 200 }]` (« Album complet ! »). `reward_coins` vaut 0 si l'album avait déjà été récompensé : il a été complété une seconde fois après l'ajout d'une carte.
+
+Un second appel renvoie les mêmes cartes et les mêmes albums. `last_season_result` (`GET /api/v1/league`) ajoute aussi `completed_albums`.
+
+Notification de fin de saison (`league_season_result`) : quand la saison a donné une carte, le texte l'annonce (« Nouvelle carte : … ! ») et `data.card_ids` liste les ids des cartes, séparés par des virgules.
+
+Une carte de catégorie dont l'objectif est atteint sans `/finish` (par exemple, partie close par la fin de saison) est débloquée au prochain `GET /api/v1/league` ou `GET /api/v1/collection`.
+
 ## Pseudo public
 
 Chaque joueur a un `pseudo` : le nom affiché aux autres joueurs (accueil, classements, amis, défis, ligue, notifications d'amis). L'app l'affiche partout et retombe sur le prénom (premier mot de `name`) s'il vaut `null`.

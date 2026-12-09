@@ -12,7 +12,7 @@ MAIL_ENCRYPTION=ssl
 MAIL_USERNAME=noreply@studiobeyam.net
 MAIL_PASSWORD='<mot de passe de la boîte>'
 MAIL_FROM_ADDRESS=noreply@studiobeyam.net
-MAIL_FROM_NAME="IvoirQuizz"
+MAIL_FROM_NAME="IvoireQuiz"
 QUEUE_CONNECTION=sync
 ```
 

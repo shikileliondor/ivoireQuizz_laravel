@@ -14,7 +14,7 @@
 return [
     // Personne ou société qui publie l'application sur Google Play.
     'publisher' => [
-        'name' => env('SITE_PUBLISHER_NAME', env('APP_NAME', 'IvoirQuizz')),
+        'name' => env('SITE_PUBLISHER_NAME', env('APP_NAME', 'IvoireQuiz')),
         'legal_form' => env('SITE_PUBLISHER_LEGAL_FORM'),
         'registration' => env('SITE_PUBLISHER_REGISTRATION'),
         'address' => env('SITE_PUBLISHER_ADDRESS'),

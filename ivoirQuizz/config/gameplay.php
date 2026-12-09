@@ -20,6 +20,8 @@ return [
         'streak_coins_max' => 70,
         'level_up_coins' => 50,
         'welcome_coins' => 300,
+        // Album de la Collection complété : une fois par album et par joueur.
+        'collection_album_coins' => 200,
     ],
 
     // Affichage dans l'app, lu par GET /api/v1/app-config. Volontairement hors de « defaults » :

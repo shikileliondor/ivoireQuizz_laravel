@@ -26,15 +26,15 @@ class AuthLinkController extends Controller
 
         return response()->view('site.auth-link', [
             'title' => 'Adresse vérifiée',
-            'message' => 'Votre adresse email est confirmée. Vous pouvez revenir dans IvoirQuizz.',
+            'message' => 'Votre adresse email est confirmée. Vous pouvez revenir dans IvoireQuiz.',
         ]);
     }
 
     public function resetPassword(): Response
     {
         return response()->view('site.auth-link', [
-            'title' => 'Ouvrir IvoirQuizz',
-            'message' => 'Ouvrez ce lien depuis un appareil sur lequel IvoirQuizz est installé pour choisir un nouveau mot de passe.',
+            'title' => 'Ouvrir IvoireQuiz',
+            'message' => 'Ouvrez ce lien depuis un appareil sur lequel IvoireQuiz est installé pour choisir un nouveau mot de passe.',
         ]);
     }
 

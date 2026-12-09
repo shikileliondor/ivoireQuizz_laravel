@@ -138,6 +138,7 @@ Route::prefix('v1')->group(function (): void {
         Route::get('/collection', [CollectionController::class, 'index'])->name('api.v1.collection.index');
         Route::get('/collection/personalities', [CollectionController::class, 'personalities'])->name('api.v1.collection.personalities');
         Route::get('/collection/monuments', [CollectionController::class, 'monuments'])->name('api.v1.collection.monuments');
+        Route::get('/collection/traditions', [CollectionController::class, 'traditions'])->name('api.v1.collection.traditions');
 
         Route::get('/passport', [PassportController::class, 'index'])->name('api.v1.passport');
 

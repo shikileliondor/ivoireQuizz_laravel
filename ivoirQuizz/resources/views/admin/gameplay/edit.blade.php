@@ -37,6 +37,7 @@
   <x-admin.input name="streak_coins_max" label="Plafond du bonus de série" type="number" min="0" max="100000" :value="$settings['streak_coins_max']" required />
   <x-admin.input name="level_up_coins" label="Montée de niveau du joueur" type="number" min="0" max="100000" :value="$settings['level_up_coins']" required />
   <x-admin.input name="welcome_coins" label="Cadeau de bienvenue (à l’inscription, 0 pour désactiver)" type="number" min="0" max="100000" :value="$settings['welcome_coins']" required />
+  <x-admin.input name="collection_album_coins" label="Album de la Collection complété (une fois par album)" type="number" min="0" max="100000" :value="$settings['collection_album_coins']" required />
  </section>
  <div class="flex justify-end lg:col-span-2"><button class="btn btn-primary" type="submit">Enregistrer</button></div>
 </form>

@@ -5,7 +5,7 @@
 @section('content')
     @php($fmt = fn ($n) => number_format($n, 0, ',', ' '))
 
-    <x-admin.page-header title="Tableau de bord" :subtitle="'Bonjour '.auth()->user()->name.', voici l’activité d’IvoireQuizz.'">
+    <x-admin.page-header title="Tableau de bord" :subtitle="'Bonjour '.auth()->user()->name.', voici l’activité d’IvoireQuiz.'">
         <x-slot:actions>
             <a href="{{ route('admin.questions.create') }}" class="btn btn-primary">
                 <x-admin.icon name="plus" class="size-4" /> Nouvelle question

@@ -9,6 +9,7 @@ use App\Models\WeeklyLeagueGame;
 use App\Models\WeeklyLeagueGroup;
 use App\Models\WeeklyLeaguePlayer;
 use App\Models\WeeklyLeagueSeason;
+use App\Services\Game\CollectionService;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -23,6 +24,8 @@ use Illuminate\Support\Facades\DB;
  */
 class LeagueSeasonService
 {
+    public function __construct(private CollectionService $collection) {}
+
     public const TIMEZONE = 'Africa/Abidjan';
 
     /** Saison en cours. Clôt d'abord une semaine finie si la tâche planifiée n'est pas encore passée. */
@@ -95,6 +98,8 @@ class LeagueSeasonService
                             default => $group->division,
                         },
                     ]);
+                    // Cartes de la Collection : division atteinte, 1er du groupe.
+                    $this->collection->grantSeasonResult($player);
                 }
             });
 
@@ -260,6 +265,7 @@ class LeagueSeasonService
         }
 
         $last = WeeklyLeaguePlayer::query()->where('user_id', $user->id)->whereNotNull('outcome')->orderByDesc('season_id')->first();
+        $seasonCards = $last ? $this->collection->sourceCards($user, CollectionService::SOURCE_LEAGUE_SEASON, (int) $last->season_id) : collect();
 
         return [
             'division' => ($player?->division ?? $this->divisionOf($user))->toArray(),
@@ -272,7 +278,12 @@ class LeagueSeasonService
                 'from_division' => $last->division->toArray(),
                 'to_division' => $last->to_division->toArray(),
                 'rank' => $last->final_rank,
+                // Cartes gagnées à cette fin de saison (montée, 1er du groupe), avec leur histoire, et albums complétés.
+                'unlocked_cards' => $this->collection->reveal($user, $seasonCards),
+                'completed_albums' => $this->collection->completedAlbums($user, $seasonCards),
             ] : null,
+            // Collection : cartes gagnées et prochaine carte à viser.
+            'collection' => $this->collection->summary($user),
         ];
     }
 

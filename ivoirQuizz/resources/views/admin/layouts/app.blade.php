@@ -33,7 +33,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <title>@yield('title', 'Administration') · IvoireQuizz Admin</title>
+    <title>@yield('title', 'Administration') · IvoireQuiz Admin</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
@@ -45,7 +45,7 @@
         <div class="flex h-16 shrink-0 items-center justify-between gap-3 px-5">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
                 <span class="grid size-8 place-items-center rounded-lg bg-brand-500 text-sm font-bold text-white">IQ</span>
-                <span class="text-sm font-semibold text-white">IvoireQuizz <span class="font-normal text-slate-400">Admin</span></span>
+                <span class="text-sm font-semibold text-white">IvoireQuiz <span class="font-normal text-slate-400">Admin</span></span>
             </a>
             <button type="button" class="rounded-md p-1 text-slate-400 hover:text-white lg:hidden" data-sidebar-toggle aria-label="Fermer le menu">
                 <x-admin.icon name="x" class="size-5" />
@@ -101,7 +101,7 @@
             <button type="button" class="rounded-md p-1.5 text-slate-600 hover:bg-slate-100" data-sidebar-toggle aria-label="Ouvrir le menu">
                 <x-admin.icon name="menu" class="size-6" />
             </button>
-            <span class="text-sm font-semibold text-slate-900">IvoireQuizz Admin</span>
+            <span class="text-sm font-semibold text-slate-900">IvoireQuiz Admin</span>
         </header>
 
         <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">

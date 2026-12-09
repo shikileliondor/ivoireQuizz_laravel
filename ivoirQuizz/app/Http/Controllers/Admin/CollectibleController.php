@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Admin\Concerns\StoresImages;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CollectibleRequest;
+use App\Enums\LeagueDivision;
+use App\Models\Category;
 use App\Models\City;
 use App\Models\Collectible;
 use App\Models\Region;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,7 +22,7 @@ class CollectibleController extends Controller
     public function index(Request $request): View
     {
         $collectibles = Collectible::query()
-            ->with(['region', 'city'])
+            ->with(['region', 'city', 'unlockCategory'])
             ->withCount('userCollectibles')
             ->when($request->filled('type'), fn ($query) => $query->where('type', $request->query('type')))
             ->when($request->filled('rarity'), fn ($query) => $query->where('rarity', $request->query('rarity')))
@@ -45,7 +48,7 @@ class CollectibleController extends Controller
 
     public function store(CollectibleRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except('image');
+        $data = Arr::except($request->validated(), 'image');
         $data['image'] = $this->storeImage($request, 'image', 'collectibles', null);
 
         Collectible::query()->create($data);
@@ -60,7 +63,7 @@ class CollectibleController extends Controller
 
     public function update(CollectibleRequest $request, Collectible $collectible): RedirectResponse
     {
-        $data = $request->safe()->except('image');
+        $data = Arr::except($request->validated(), 'image');
         $data['image'] = $this->storeImage($request, 'image', 'collectibles', $collectible->image);
 
         $collectible->update($data);
@@ -82,6 +85,9 @@ class CollectibleController extends Controller
             'cities' => City::query()->orderBy('name')->get(['id', 'name']),
             'types' => CollectibleRequest::TYPES,
             'rarities' => CollectibleRequest::RARITIES,
+            'rules' => CollectibleRequest::RULE_LABELS,
+            'divisions' => collect(LeagueDivision::cases())->mapWithKeys(fn (LeagueDivision $division): array => [$division->value => $division->label()])->all(),
+            'categories' => Category::query()->orderBy('name')->pluck('name', 'id')->all(),
         ];
     }
 }

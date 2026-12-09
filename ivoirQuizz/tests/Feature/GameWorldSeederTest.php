@@ -23,7 +23,7 @@ class GameWorldSeederTest extends TestCase
         $this->assertDatabaseCount('regions', 7);
         $this->assertDatabaseCount('cities', 10);
         $this->assertDatabaseCount('chests', 3);
-        $this->assertDatabaseCount('collectibles', 10);
+        $this->assertDatabaseCount('collectibles', 30);
         $this->assertSame(['aboisso', 'korhogo', 'yopougon'], City::query()->where('is_active', true)->orderBy('slug')->pluck('slug')->all());
         $this->assertSame(15, Level::query()->count());
         $this->assertSame(150, Question::query()->whereNotNull('level_id')->count());

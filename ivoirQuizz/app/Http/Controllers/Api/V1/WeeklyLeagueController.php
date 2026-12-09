@@ -11,6 +11,7 @@ use App\Models\GameplaySetting;
 use App\Models\Question;
 use App\Models\WeeklyLeagueAnswer;
 use App\Models\WeeklyLeagueGame;
+use App\Services\Game\CollectionService;
 use App\Services\Game\GameCelebrationService;
 use App\Services\Game\PlayerStatsService;
 use App\Services\League\LeagueGameService;
@@ -31,7 +32,7 @@ class WeeklyLeagueController extends Controller
         return $this->success('Ligue.', $seasons->standing($request->user()));
     }
 
-    public function start(Request $request, LeagueGameService $games): JsonResponse
+    public function start(Request $request, LeagueGameService $games, CollectionService $collection): JsonResponse
     {
         try {
             $game = $games->start($request->user());
@@ -47,6 +48,8 @@ class WeeklyLeagueController extends Controller
             'helpers' => $this->helpers($game),
             // Solde affiché dès le départ : l'app sait sans appel si un indice est payable.
             'coins_balance' => (int) $request->user()->coins,
+            // Carte de la Collection à viser, montrée pendant le compte à rebours (null : toutes gagnées).
+            'next_card' => $collection->summary($request->user())['next_card'],
             // Jamais la bonne réponse ni le texte de l'indice ici : le serveur les donne à la demande.
             'questions' => $game->questions->map(fn (Question $question): array => [
                 'id' => $question->id,
@@ -93,11 +96,16 @@ class WeeklyLeagueController extends Controller
     public function finish(Request $request, int $game, LeagueGameService $games, GameCelebrationService $celebrations): JsonResponse
     {
         $result = $games->finish($request->user(), $game);
+        // Partie close par la saison avant que le joueur la termine : rien à fêter.
+        $celebration = $result->celebration ?? $celebrations->none($request->user());
 
         return $this->success('Partie de Ligue terminée.', [
             ...$this->result($result),
-            // Partie close par la saison avant que le joueur la termine : rien à fêter.
-            ...($result->celebration ?? $celebrations->none($request->user())),
+            ...$celebration,
+            // Cartes de la Collection gagnées par cette partie (« Nouvelle carte ! »), avec leur histoire.
+            'unlocked_cards' => $celebration['unlocked_cards'] ?? [],
+            // Albums complétés par ces cartes, avec les pièces versées (« Album complet ! »).
+            'completed_albums' => $celebration['completed_albums'] ?? [],
             'recap' => $this->recap($result),
         ]);
     }
@@ -171,10 +179,15 @@ class WeeklyLeagueController extends Controller
         ];
     }
 
-    /** Récapitulatif de fin : chaque question dans l'ordre, la réponse du joueur et la bonne réponse. */
+    /**
+     * Récapitulatif de fin : chaque question dans l'ordre, la réponse du joueur, la bonne réponse et, pour une
+     * bonne réponse, la carte de la Collection qu'elle a fait avancer.
+     */
     private function recap(WeeklyLeagueGame $game): array
     {
-        return $game->answers()->with('question.answers')->orderBy('position')->get()->map(function (WeeklyLeagueAnswer $row): array {
+        $collection = app(CollectionService::class);
+
+        return $game->answers()->with(['question.answers', 'collectible'])->orderBy('position')->get()->map(function (WeeklyLeagueAnswer $row) use ($collection): array {
             $options = $row->question?->answers ?? collect();
             $correct = $options->where('is_correct', true)->sortBy([['order', 'asc'], ['id', 'asc']])->first();
             $chosen = $row->option_id ? $options->firstWhere('id', $row->option_id) : null;
@@ -189,6 +202,7 @@ class WeeklyLeagueController extends Controller
                 'hint_used' => $row->hint_at !== null,
                 'your_option' => $chosen ? ['id' => $chosen->id, 'text' => $chosen->answer_text] : null,
                 'correct_option' => $correct ? ['id' => $correct->id, 'text' => $correct->answer_text] : null,
+                'card' => $row->collectible && $row->card_progress !== null ? $collection->progress($row->collectible, $row->card_progress) : null,
             ];
         })->all();
     }

@@ -79,7 +79,7 @@ class EmailVerificationTest extends TestCase
             'html' => 'mail.verify-email',
             'text' => 'mail.verify-email-text',
         ], $message->view);
-        $this->assertStringContainsString('Logo IvoirQuizz', $html);
+        $this->assertStringContainsString('Logo IvoireQuiz', $html);
         $this->assertStringContainsString('https://ivoirquizz.example/images/app_icon.png', $html);
         $this->assertStringContainsString('Votre compte est presque prêt', $html);
         $this->assertStringContainsString(e($message->actionUrl), $html);

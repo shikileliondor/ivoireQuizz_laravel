@@ -13,9 +13,11 @@ use App\Models\UserChest;
 use App\Models\WeeklyLeaguePlayer;
 use App\Models\WeeklyLeagueSeason;
 use App\Services\Admin\PushNotificationService;
+use App\Services\Game\CollectionService;
 use Generator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -393,15 +395,49 @@ class ReminderService
                 ->with('user');
 
             foreach ($players->lazyById(PushSender::CHUNK)->chunk(PushSender::CHUNK) as $chunk) {
-                yield $chunk->map(fn (WeeklyLeaguePlayer $player) => [
-                    'user' => $player->user,
-                    'segment' => $player->outcome,
-                    'vars' => ['rank' => PushCatalog::ordinal($player->final_rank), 'division' => $player->to_division->label()],
-                    'data' => ['season_id' => $seasonId, 'outcome' => $player->outcome, 'rank' => $player->final_rank, 'division' => $player->to_division->value],
-                    'ref' => (string) $seasonId,
-                ])->values()->all();
+                $cards = $this->seasonCards($seasonId, $chunk->pluck('user_id')->all());
+                yield $chunk->map(function (WeeklyLeaguePlayer $player) use ($seasonId, $cards): array {
+                    $won = $cards->get($player->user_id);
+
+                    return [
+                        'user' => $player->user,
+                        // Carte gagnée à cette fin de saison : la variante « Carte gagnée » l'annonce.
+                        'segment' => $won ? 'card' : $player->outcome,
+                        'vars' => [
+                            'rank' => PushCatalog::ordinal($player->final_rank),
+                            'division' => $player->to_division->label(),
+                            'carte' => $won ? $won->pluck('name')->join(', ', ' et ') : '',
+                        ],
+                        'data' => [
+                            'season_id' => $seasonId,
+                            'outcome' => $player->outcome,
+                            'rank' => $player->final_rank,
+                            'division' => $player->to_division->value,
+                            ...($won ? ['card_ids' => $won->pluck('id')->join(',')] : []),
+                        ],
+                        'ref' => (string) $seasonId,
+                    ];
+                })->values()->all();
             }
         }
+    }
+
+    /**
+     * Cartes de la Collection gagnées à la fin de la saison (montée, 1er du groupe), par joueur.
+     *
+     * @param  list<int>  $userIds
+     * @return Collection<int|string, Collection<int, object{user_id: int, id: int, name: string}>>
+     */
+    private function seasonCards(int $seasonId, array $userIds): Collection
+    {
+        return DB::table('user_collectibles')
+            ->join('collectibles', 'collectibles.id', '=', 'user_collectibles.collectible_id')
+            ->where('user_collectibles.source_type', CollectionService::SOURCE_LEAGUE_SEASON)
+            ->where('user_collectibles.source_id', $seasonId)
+            ->whereIn('user_collectibles.user_id', $userIds)
+            ->orderBy('collectibles.id')
+            ->get(['user_collectibles.user_id', 'collectibles.id', 'collectibles.name'])
+            ->groupBy('user_id');
     }
 
     /** Retire les joueurs qui ont déjà reçu cette relance pour la même référence. */

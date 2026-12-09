@@ -3,6 +3,7 @@
 namespace Tests\Feature\Notifications;
 
 use App\Enums\LeagueDivision;
+use App\Models\Collectible;
 use App\Models\PushAutomation;
 use App\Models\PushLog;
 use App\Models\User;
@@ -203,6 +204,29 @@ class LeagueAndStreakPushTest extends TestCase
      *
      * @return Collection<int, WeeklyLeaguePlayer>
      */
+    public function test_season_result_names_the_card_won_at_the_end_of_the_season(): void
+    {
+        $card = Collectible::query()->create([
+            'type' => 'monument', 'name' => 'Pont Henri Konan Bédié', 'slug' => 'pont-henri-konan-bedie', 'rarity' => 'epic', 'is_active' => true,
+            'unlock_rule' => Collectible::RULE_LEAGUE_DIVISION, 'unlock_division' => 'silver',
+        ]);
+        $this->group(LeagueDivision::Bronze, [['bronze-1', 30], ['bronze-2', 20], [null, 10]]);
+
+        $this->travelTo(Carbon::parse('2026-12-14 07:00'));
+        $this->artisan('league:close-seasons')->assertSuccessful();
+        $this->assertSame(2, app(ReminderService::class)->tick()['league_season_result']);
+
+        // Monté en Argent : la carte de l'Argent, annoncée par la variante « Carte gagnée ».
+        $this->assertSame(
+            ['title' => 'Nouvelle carte : Pont Henri Konan Bédié ! 🃏', 'body' => 'Tu finis 1er de ton groupe et joues en Argent cette saison. Découvre son histoire dans ta Collection !'],
+            $this->messageFor('bronze-1')['notification'],
+        );
+        $this->assertSame((string) $card->id, $this->messageFor('bronze-1')['data']['card_ids']);
+        $this->assertSame('promoted', $this->messageFor('bronze-1')['data']['outcome']);
+        $this->assertSame('Maintenu en Bronze', $this->messageFor('bronze-2')['notification']['title']);
+        $this->assertArrayNotHasKey('card_ids', $this->messageFor('bronze-2')['data']);
+    }
+
     private function group(LeagueDivision $division, array $players): Collection
     {
         $group = WeeklyLeagueGroup::query()->create(['season_id' => $this->season->id, 'division' => $division, 'size' => 30]);
